@@ -1,19 +1,61 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/lib/supabase";
 
 export function WaitlistForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setLoading(false);
-    setSubmitted(true);
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const interest = formData.get('interest') as string;
+    const message = formData.get('message') as string;
+
+    // Validate required fields
+    if (!name || !email || !interest) {
+      setError('Please fill in all required fields.');
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const { error: insertError } = await supabase()
+        .from('waitlist')
+        .insert({
+          name,
+          email,
+          interest,
+          message: message || null,
+        } as any);
+
+      if (insertError) {
+        console.error('Supabase error:', insertError);
+        // Check for unique constraint violation (duplicate email)
+        if (insertError.code === '23505') {
+          setError("You're already on the waitlist.");
+        } else {
+          setError('Something went wrong. Please try again.');
+        }
+        setLoading(false);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error('Form submission error:', err);
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
@@ -52,6 +94,12 @@ export function WaitlistForm() {
           Be among the first to bring academic intelligence to your department.
         </p>
       </div>
+
+      {error && (
+        <div className="mb-6 p-4 border border-red-500/50 bg-red-500/10 rounded-md">
+          <p className="text-sm text-red-500">{error}</p>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid gap-6 md:grid-cols-2">
