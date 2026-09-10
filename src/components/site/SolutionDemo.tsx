@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 type Stage = "capture" | "understand" | "structure" | "act";
@@ -19,6 +19,25 @@ const captions: Record<Stage, string> = {
 
 export function SolutionDemo() {
   const [activeStage, setActiveStage] = useState<Stage>("understand");
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const setStage = (stage: Stage) => {
     setActiveStage(stage);
@@ -28,7 +47,7 @@ export function SolutionDemo() {
   const color = activeStage === "capture" || activeStage === "understand" ? "ember" : "violet";
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div ref={containerRef} className="max-w-4xl mx-auto">
       {/* Transcript */}
       <div className="border border-border bg-background rounded-xl p-5 md:p-6 mb-9 text-sm md:text-[14.5px] leading-relaxed">
         <div className="flex justify-between text-xs text-muted-foreground tracking-wide mb-3.5 pb-2.5 border-b border-border">
@@ -124,13 +143,13 @@ export function SolutionDemo() {
         {/* Panel Body */}
         <div className="p-6 min-h-[240px]">
           {activeStage === "capture" && (
-            <div className="text-[14.5px] leading-8 animate-in fade-in duration-400">
+            <div className={cn("text-[14.5px] leading-8", isVisible && "animate-in fade-in duration-400")}>
               Just the phone call, written down as it happened — nothing left out, nothing understood yet.
             </div>
           )}
 
           {activeStage === "understand" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 animate-in fade-in duration-400">
+            <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-3.5", isVisible && "animate-in fade-in duration-400")}>
               <div className="border border-border rounded-xl p-4 bg-[#EFE8D8]/30">
                 <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">MEDICINE</div>
                 <div className="text-[14.5px] leading-6">BP tablet, twice a day — morning and night</div>
@@ -151,7 +170,7 @@ export function SolutionDemo() {
           )}
 
           {activeStage === "structure" && (
-            <div className="border border-border rounded-xl p-5 md:p-6 bg-[#EFE8D8]/30 animate-in fade-in duration-400">
+            <div className={cn("border border-border rounded-xl p-5 md:p-6 bg-[#EFE8D8]/30", isVisible && "animate-in fade-in duration-400")}>
               <div className="flex gap-3.5 py-2.5 border-b border-border text-[14.5px]">
                 <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">MEDICINE SCHEDULE</div>
                 <div>BP tablet — 2x daily, morning & night</div>
@@ -172,7 +191,7 @@ export function SolutionDemo() {
           )}
 
           {activeStage === "act" && (
-            <div className="animate-in fade-in duration-400">
+            <div className={cn(isVisible && "animate-in fade-in duration-400")}>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
                 <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">✓</div>
                 <div>Daily medicine reminder set — morning and night</div>

@@ -6,8 +6,29 @@ export function ScrollNetwork({ className }: { className?: string }) {
   const [order, setOrder] = useState(0);
   const [isLocked, setIsLocked] = useState(true);
   const [hasCompleted, setHasCompleted] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
     let currentScroll = 0;
 
     const handleWheel = (e: WheelEvent) => {
@@ -67,10 +88,10 @@ export function ScrollNetwork({ className }: { className?: string }) {
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
     };
-  }, [isLocked, hasCompleted]);
+  }, [isLocked, hasCompleted, isVisible]);
 
   return (
-    <div className={cn("relative h-full w-full", className)}>
+    <div ref={containerRef} className={cn("relative h-full w-full", className)}>
       <KnowledgeNetwork order={order} labels={true} />
       
       {!hasCompleted && (

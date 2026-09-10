@@ -138,6 +138,7 @@ export function KnowledgeNetwork({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const orderRef = useRef(order);
   const themeRef = useRef(document.documentElement.getAttribute('data-theme'));
+  const mouseRef = useRef({ x: -1000, y: -1000 });
 
   orderRef.current = order;
 
@@ -180,6 +181,22 @@ export function KnowledgeNetwork({
     ro.observe(canvas);
 
     resize();
+
+    // Add mouse tracking for interactive drift
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouseRef.current = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      };
+    };
+
+    const handleMouseLeave = () => {
+      mouseRef.current = { x: -1000, y: -1000 };
+    };
+
+    canvas.addEventListener('mousemove', handleMouseMove);
+    canvas.addEventListener('mouseleave', handleMouseLeave);
 
     /*
      * Keep the full network visible on desktop.
@@ -225,7 +242,7 @@ export function KnowledgeNetwork({
 
         const drift = reduce
           ? 0
-          : (1 - ease) * 6;
+          : (1 - ease) * 25;
 
         const targetX = n.x;
         const targetY = n.y;
@@ -236,17 +253,30 @@ export function KnowledgeNetwork({
         const scatteredY =
           targetY + (cy - targetY) * scatterStrength;
 
-        const px =
+        let px =
           (scatteredX +
             (targetX - scatteredX) * ease) *
             w +
           Math.sin(time * 0.35 + i * 1.7) * drift;
 
-        const py =
+        let py =
           (scatteredY +
             (targetY - scatteredY) * ease) *
             h +
           Math.cos(time * 0.29 + i * 2.3) * drift;
+
+        // Mouse interaction - nodes gently move away from cursor
+        const mouse = mouseRef.current;
+        if (mouse.x > -100) {
+          const dx = mouse.x - px;
+          const dy = mouse.y - py;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 350) {
+            const pushStrength = (350 - dist) / 350 * 0.12;
+            px -= dx * pushStrength;
+            py -= dy * pushStrength;
+          }
+        }
 
         /*
          * IMPORTANT:
@@ -498,6 +528,8 @@ export function KnowledgeNetwork({
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      canvas.removeEventListener('mousemove', handleMouseMove);
+      canvas.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, [labels]);
 
