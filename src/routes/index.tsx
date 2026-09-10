@@ -6,7 +6,7 @@ import { CTABand, Pipeline, Section, StatementGrid } from "@/components/site/blo
 import { LensDemo } from "@/components/site/LensDemo";
 import { MinutesScene } from "@/components/site/MinutesScene";
 import { InformationDecay } from "@/components/site/InformationDecay";
-import { CaptureActDemo } from "@/components/site/CaptureActDemo";
+import { SolutionDemo } from "@/components/site/SolutionDemo";
 
 const title = "Audaxity Technologies — Making messy human knowledge actionable";
 const description =
@@ -178,24 +178,21 @@ function Home() {
       </Section>
 
       <Section index="02" eyebrow="The solution">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
-            <h2 className="display-lg max-w-xl">
-              The same conversation,
-              <br />
-              understood.
-            </h2>
-          </Reveal>
-          <Reveal delay={120} className="self-end">
-            <p className="lead">
-              Same exchange as above — this time run through the pattern. Tap each stage to see what
-              Audaxity extracts at that step.
-            </p>
-          </Reveal>
-        </div>
-        <Reveal delay={180} className="mt-14">
-          <CaptureActDemo />
+        <Reveal>
+          <h2 className="display-lg max-w-2xl">
+            The same conversation,
+            <br />
+            understood.
+          </h2>
         </Reveal>
+        <Reveal delay={100}>
+          <p className="lead mt-6">
+            Same exchange every time — run through the pattern. Tap a stage to see what Audaxity does with it, and watch which part of the original conversation each stage is reading.
+          </p>
+        </Reveal>
+        <div className="mt-14">
+          <SolutionDemo />
+        </div>
       </Section>
 
       <Section index="03" eyebrow="First product">
