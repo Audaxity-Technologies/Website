@@ -32,11 +32,11 @@ export function WeeklyPlanner() {
               </p>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm bg-ember flex items-center justify-center text-[0.5625rem] text-white font-semibold">✓</span>
-                <span>Self-attention</span>
+                <span>Photosynthesis</span>
               </div>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm bg-ember flex items-center justify-center text-[0.5625rem] text-white font-semibold">✓</span>
-                <span>Positional encoding</span>
+                <span>Light-dependent reactions</span>
               </div>
             </div>
             <div>
@@ -45,11 +45,11 @@ export function WeeklyPlanner() {
               </p>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm border border-border" />
-                <span>Encoder–decoder stack</span>
+                <span>Calvin cycle</span>
               </div>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm border border-border" />
-                <span>Softmax scaling</span>
+                <span>Chlorophyll structure</span>
               </div>
             </div>
           </div>
@@ -89,11 +89,11 @@ export function WeeklyPlanner() {
               </p>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm border border-border" />
-                <span>Beam search decoding</span>
+                <span>Cellular respiration</span>
               </div>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm border border-border" />
-                <span>Attention masking</span>
+                <span>ATP production</span>
               </div>
             </div>
             <div>
@@ -102,11 +102,11 @@ export function WeeklyPlanner() {
               </p>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm bg-ember flex items-center justify-center text-[0.5625rem] text-white font-semibold">✓</span>
-                <span>Encoder–decoder stack (from Week 9)</span>
+                <span>Calvin cycle (from Week 9)</span>
               </div>
               <div className="flex items-center gap-2 py-1.5 text-sm text-violet">
                 <span>⚠</span>
-                <span>Softmax scaling not yet covered — flagged as a gap before Week 10 begins</span>
+                <span>Chlorophyll structure not yet covered — flagged as a gap before Week 10 begins</span>
               </div>
             </div>
           </div>
@@ -126,11 +126,11 @@ export function WeeklyPlanner() {
               </p>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm bg-ember flex items-center justify-center text-[0.5625rem] text-white font-semibold">✓</span>
-                <span>Recurrent neural networks</span>
+                <span>Plant cell structure</span>
               </div>
               <div className="flex items-center gap-2 py-1.5 text-sm">
                 <span className="size-3.5 flex-shrink-0 rounded-sm bg-ember flex items-center justify-center text-[0.5625rem] text-white font-semibold">✓</span>
-                <span>Vanishing gradients</span>
+                <span>Cell membrane transport</span>
               </div>
             </div>
             <div>
@@ -161,9 +161,9 @@ export function WeeklyPlanner() {
       <div className="flex items-center justify-between border-b border-border px-5 py-3.5 font-mono text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-ember" />
-          <span className="font-semibold text-foreground">MINUTES · CS-402 · Semester plan</span>
+          <span className="font-semibold text-foreground">MINUTES · BIO-101 · Semester plan</span>
         </span>
-        <span>Prof. Rao</span>
+        <span>Prof. Smith</span>
       </div>
 
       <div className="flex overflow-x-auto border-b border-border scrollbar-hide">

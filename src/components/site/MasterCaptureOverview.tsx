@@ -40,6 +40,7 @@ export function MasterCaptureOverview() {
 
       return () => clearInterval(interval);
     }
+    return undefined;
   }, [isPlaying, scenes.length]);
 
   return (
@@ -98,7 +99,7 @@ export function MasterCaptureOverview() {
               ))}
             </div>
             <p className="text-sm text-muted-foreground mt-4">
-              LCS-402 · Lecture 12 · 9:14 AM
+              BIO-101 · Lecture 15 · 9:14 AM
             </p>
           </div>
         </div>
@@ -111,9 +112,9 @@ export function MasterCaptureOverview() {
             <div className="stream-box">
               <span className="live-dot" />
               <span className="live">
-                The attention mechanism allows the model to focus on different
-                parts of the input sequence when producing each output,
-                effectively weighing the importance of each word in context.
+                Photosynthesis is the process by which plants convert light
+                energy into chemical energy, using chlorophyll to absorb
+                sunlight in the chloroplasts.
               </span>
             </div>
           </div>
@@ -151,8 +152,8 @@ export function MasterCaptureOverview() {
               <div className="phone-alert">
                 <p className="pa-title">Coverage alert</p>
                 <p>
-                  You're 12% behind syllabus pace for CS-402. Consider
-                  accelerating Chapter 7 this week.
+                  You're 12% behind syllabus pace for BIO-101. Consider
+                  accelerating Chapter 8 this week.
                 </p>
               </div>
             </div>
@@ -192,11 +193,11 @@ export function MasterCaptureOverview() {
             <p className="scene-label">06</p>
             <h3 className="scene-title">Student Q&A</h3>
             <div className="mini-chat">
-              <div className="msg user">How does attention work?</div>
+              <div className="msg user">How does photosynthesis work?</div>
               <div className="msg ai">
-                Attention allows the model to weigh the importance of each word
-                in context when producing output. It's like focusing on relevant
-                parts of the input sequence.
+                Photosynthesis converts light energy into chemical energy using
+                chlorophyll. It happens in chloroplasts and produces glucose and
+                oxygen from carbon dioxide and water.
               </div>
             </div>
           </div>
@@ -208,10 +209,11 @@ export function MasterCaptureOverview() {
             <p className="scene-label">07</p>
             <h3 className="scene-title">Structured notes</h3>
             <div className="mini-note">
-              <p className="t">Attention Mechanism</p>
+              <p className="t">Photosynthesis</p>
               <p className="s">
-                Contextual weighting of input sequence elements. Enables the
-                model to focus on relevant parts when generating output.
+                Process by which plants convert light energy into chemical energy.
+                Uses chlorophyll to absorb sunlight in chloroplasts, producing
+                glucose and oxygen.
               </p>
             </div>
           </div>

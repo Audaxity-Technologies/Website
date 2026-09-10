@@ -21,8 +21,8 @@ export const Route = createFileRoute("/contact")({
 });
 
 const ROUTES = [
-  { label: "Minutes & institutions", value: "hello@audaxity.in" },
-  { label: "General", value: "hello@audaxity.in" },
+  { label: "Minutes & institutions", value: "audaxitytechnologies@gmail.com" },
+  { label: "General", value: "audaxitytechnologies@gmail.com" },
   { label: "Web", value: "audaxity.in" },
 ];
 

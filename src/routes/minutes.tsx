@@ -57,6 +57,54 @@ function MinutesPage() {
         </Reveal>
       </div>
 
+      <Section index="00" eyebrow="The problem">
+        <Reveal>
+          <h2 className="display-lg max-w-2xl">
+            Academic knowledge is lost in the classroom.
+          </h2>
+        </Reveal>
+        <Reveal delay={150} className="mt-14">
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="group relative border border-border bg-gradient-to-br from-background to-cream-soft rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-ember/50 hover:shadow-lg hover:shadow-ember/5">
+              <div className="absolute top-0 right-0 size-32 bg-ember/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-ember/10 transition-colors" />
+              <div className="relative">
+                <div className="size-14 rounded-2xl bg-gradient-to-br from-ember to-ember/80 flex items-center justify-center mb-5 shadow-lg shadow-ember/20">
+                  <span className="text-2xl">👨‍🎓</span>
+                </div>
+                <h3 className="font-semibold text-xl mb-3 text-foreground">Students</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Miss explanations, end up with incomplete/inconsistent notes
+                </p>
+              </div>
+            </div>
+            <div className="group relative border border-border bg-gradient-to-br from-background to-violet-soft/30 rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-violet/50 hover:shadow-lg hover:shadow-violet/5">
+              <div className="absolute top-0 right-0 size-32 bg-violet/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-violet/10 transition-colors" />
+              <div className="relative">
+                <div className="size-14 rounded-2xl bg-gradient-to-br from-violet to-violet/80 flex items-center justify-center mb-5 shadow-lg shadow-violet/20">
+                  <span className="text-2xl">👨‍🏫</span>
+                </div>
+                <h3 className="font-semibold text-xl mb-3 text-foreground">Teachers</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  No way to track syllabus coverage, burn time on repetitive doubts
+                </p>
+              </div>
+            </div>
+            <div className="group relative border border-border bg-gradient-to-br from-background to-signal-soft/30 rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-signal/50 hover:shadow-lg hover:shadow-signal/5">
+              <div className="absolute top-0 right-0 size-32 bg-signal/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-signal/10 transition-colors" />
+              <div className="relative">
+                <div className="size-14 rounded-2xl bg-gradient-to-br from-signal to-signal/80 flex items-center justify-center mb-5 shadow-lg shadow-signal/20">
+                  <span className="text-2xl">🏛️</span>
+                </div>
+                <h3 className="font-semibold text-xl mb-3 text-foreground">Institutions</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Zero real-time visibility into coverage, pace, or gaps
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
       <Section index="01" eyebrow="How it works">
         <Reveal>
           <h2 className="display-lg max-w-2xl">

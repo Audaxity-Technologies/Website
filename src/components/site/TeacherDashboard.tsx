@@ -4,7 +4,7 @@ export function TeacherDashboard() {
       <div className="flex items-center justify-between border-b border-border px-5 py-3.5 font-mono text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-ember" />
-          <span className="font-semibold text-foreground">MINUTES · CS-402 · Prof. Rao</span>
+          <span className="font-semibold text-foreground">MINUTES · BIO-101 · Prof. Smith</span>
         </span>
         <span>Semester 6, Week 9</span>
       </div>
@@ -48,7 +48,7 @@ export function TeacherDashboard() {
           </p>
 
           <div className="mt-4 border border-violet bg-violet-soft p-3.5 text-sm leading-relaxed">
-            <span className="font-semibold text-violet">Missed-topic alert.</span> "Backpropagation through time" was scheduled for Week 7 but hasn't appeared in any lecture transcript. Flagged for Module 4 review before Assignment 5.
+            <span className="font-semibold text-violet">Missed-topic alert.</span> "Cellular respiration" was scheduled for Week 7 but hasn't appeared in any lecture transcript. Flagged for Module 4 review before next week's exam.
           </div>
         </div>
 
@@ -59,31 +59,31 @@ export function TeacherDashboard() {
           </p>
           <ul className="space-y-0">
             <li className="flex justify-between items-center py-2.5 border-b border-border text-sm">
-              <span>Self-attention</span>
+              <span>Photosynthesis</span>
               <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-ember-soft text-ember px-2 py-1 rounded-full">
                 Covered
               </span>
             </li>
             <li className="flex justify-between items-center py-2.5 border-b border-border text-sm">
-              <span>Positional encoding</span>
+              <span>Light-dependent reactions</span>
               <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-ember-soft text-ember px-2 py-1 rounded-full">
                 Covered
               </span>
             </li>
             <li className="flex justify-between items-center py-2.5 border-b border-border text-sm">
-              <span>Backpropagation through time</span>
+              <span>Cellular respiration</span>
               <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-violet-soft text-violet px-2 py-1 rounded-full">
                 Gap
               </span>
             </li>
             <li className="flex justify-between items-center py-2.5 border-b border-border text-sm">
-              <span>Encoder–decoder stack</span>
+              <span>Calvin cycle</span>
               <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-ember-soft text-ember px-2 py-1 rounded-full">
                 Covered
               </span>
             </li>
             <li className="flex justify-between items-center py-2.5 text-sm">
-              <span>Beam search decoding</span>
+              <span>ATP production</span>
               <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-cream-2 text-muted-foreground px-2 py-1 rounded-full">
                 Upcoming
               </span>

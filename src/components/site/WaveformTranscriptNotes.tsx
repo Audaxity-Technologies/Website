@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 export function WaveformTranscriptNotes() {
   const [transcript, setTranscript] = useState("");
   const [showNotes, setShowNotes] = useState(false);
-  const fullTranscript = "The attention mechanism allows the model to focus on different parts of the input sequence when producing each output, effectively weighing the importance of each word in context.";
+  const fullTranscript = "Photosynthesis is the process by which plants convert light energy into chemical energy, using chlorophyll to absorb sunlight in the chloroplasts.";
 
   useEffect(() => {
     let index = 0;
@@ -21,10 +21,10 @@ export function WaveformTranscriptNotes() {
   }, []);
 
   const notes = [
-    { key: "Concept", value: "Attention mechanism" },
-    { key: "Function", value: "Contextual weighting" },
-    { key: "Output", value: "Sequence-aware focus" },
-    { key: "Domain", value: "Deep learning" },
+    { key: "Concept", value: "Photosynthesis" },
+    { key: "Function", value: "Light to chemical energy" },
+    { key: "Output", value: "Glucose and oxygen" },
+    { key: "Location", value: "Chloroplasts" },
   ];
 
   return (

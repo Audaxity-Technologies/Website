@@ -3,17 +3,17 @@ import { cn } from "@/lib/utils";
 
 const TRANSCRIPT: { text: string; kind?: "concept" | "context" | "action" }[] = [
   { text: "so before we wrap up — " },
-  { text: "the transformer architecture", kind: "concept" },
+  { text: "photosynthesis", kind: "concept" },
   { text: " we started " },
-  { text: "last Thursday", kind: "context" },
-  { text: " continues into attention, uh, " },
-  { text: "self-attention specifically", kind: "concept" },
+  { text: "last Monday", kind: "context" },
+  { text: " continues into the light reactions, uh, " },
+  { text: "Calvin cycle specifically", kind: "concept" },
   { text: ", and that's really the part " },
-  { text: "the assignment", kind: "action" },
+  { text: "next week's exam", kind: "action" },
   { text: " depends on. It's " },
-  { text: "due before the review class", kind: "action" },
-  { text: ", and please read " },
-  { text: "chapter 4 of the reference text", kind: "context" },
+  { text: "on Chapter 8 diagrams", kind: "action" },
+  { text: ", and please review " },
+  { text: "the flowcharts from today's lecture", kind: "context" },
   { text: " first, otherwise none of this will make sense." },
 ];
 
@@ -26,19 +26,19 @@ const STAGES = [
 
 const OUTPUT = {
   understood: [
-    { label: "Topic", value: "Transformer architecture · self-attention" },
-    { label: "Reference", value: "Lecture 12, last Thursday" },
-    { label: "Intent", value: "Assignment obligation + prerequisite reading" },
+    { label: "Topic", value: "Photosynthesis · Calvin cycle" },
+    { label: "Reference", value: "Lecture 15, last Monday" },
+    { label: "Intent", value: "Exam obligation + prerequisite review" },
   ],
   structured: [
-    { label: "Concept node", value: "Self-attention → Attention → Transformers" },
-    { label: "Course link", value: "CS-402 · Module 3 · Syllabus §3.2" },
-    { label: "Prerequisite", value: "Reference text, chapter 4" },
+    { label: "Concept node", value: "Calvin cycle → Light reactions → Photosynthesis" },
+    { label: "Course link", value: "BIO-101 · Module 4 · Syllabus §4.2" },
+    { label: "Prerequisite", value: "Chapter 8 diagrams and flowcharts" },
   ],
   actionable: [
-    { label: "Task", value: "Assignment: due before review class" },
-    { label: "Revision", value: "Concept sheet + 6 checks generated" },
-    { label: "Answerable", value: '"Explain what we discussed last Thursday"' },
+    { label: "Task", value: "Exam: next week, Chapter 8" },
+    { label: "Revision", value: "Study guide + flashcards generated" },
+    { label: "Answerable", value: '"Explain the Calvin cycle step by step"' },
   ],
 };
 
@@ -75,7 +75,7 @@ export function LensDemo() {
 
       <div className="grid gap-px bg-border md:grid-cols-2">
         <div className="bg-paper p-6 md:p-8">
-          <p className="tech-label">Lecture capture — CS-402</p>
+          <p className="tech-label">Lecture capture — BIO-101</p>
           <p
             className={cn(
               "mt-5 text-[0.95rem] leading-[1.85] transition-colors duration-500",

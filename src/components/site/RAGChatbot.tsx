@@ -10,29 +10,29 @@ type ResponseData = {
 const RESPONSES: Record<string, ResponseData> = {
   absent: {
     q: "I was absent — what did I miss?",
-    a: "You missed Lecture 12 (42 min). The class covered self-attention and positional encoding, building on last week's attention mechanisms. Two things to prioritize before the next class: it's the foundation for Assignment 4, and Prof. Rao asked everyone to read Chapter 4 of the reference text first, since the next lecture builds directly on it.",
-    _src: "Source: Lecture 12 transcript, 00:00–42:10 · Syllabus §3.2"
+    a: "You missed Lecture 15 (45 min). The class covered photosynthesis and the Calvin cycle, building on last week's introduction to plant cells. Two things to prioritize before the next class: it's the foundation for next week's exam, and Prof. asked everyone to review Chapter 8 diagrams first, since the next lecture builds directly on them.",
+    _src: "Source: Lecture 15 transcript, 00:00–45:10 · Syllabus §4.2"
   },
   tomorrow: {
     q: "What should I bring tomorrow?",
-    a: "Prof. Rao announced near the end of class: bring an exam pad and calculator for tomorrow's test, and the class starts sharp at 9:00 AM — no late entries mentioned, so don't cut it close.",
-    _src: "Source: Lecture 12 transcript, 41:08 · Flagged as Important Announcement"
+    a: "Prof. announced near the end of class: bring a calculator and your lab manual for tomorrow's quiz, and the class starts sharp at 9:00 AM — no late entries mentioned, so don't cut it close.",
+    _src: "Source: Lecture 15 transcript, 44:08 · Flagged as Important Announcement"
   },
   example: {
-    q: "What example did she give about self-attention?",
-    a: "She used the sentence \"The animal didn't cross the street because it was too tired\" to explain how self-attention resolves what \"it\" refers to — showing how the model learns to attend more strongly to \"animal\" than \"street\" when processing that pronoun.",
-    _src: "Source: Lecture 12 transcript, 18:32–19:47"
+    q: "What example did she give about photosynthesis?",
+    a: "She used the example of how plants convert sunlight into glucose to explain the light-dependent reactions — showing how chlorophyll absorbs light energy and uses it to split water molecules, producing oxygen as a byproduct.",
+    _src: "Source: Lecture 15 transcript, 18:32–19:47"
   },
   quicksort: {
     a: null,
-    q: "Explain quicksort from today's lecture",
-    custom: "Today's lecture didn't cover quicksort — that was Lecture 8 in CS-201 (Data Structures), not this course. Want me to pull the explanation from that lecture instead?",
-    _src: "No match in CS-402 · Lecture 12 — nearest match found in a different course"
+    q: "Explain mitosis from today's lecture",
+    custom: "Today's lecture didn't cover mitosis — that was Lecture 8 in BIO-102 (Cell Biology), not this course. Want me to pull the explanation from that lecture instead?",
+    _src: "No match in BIO-101 · Lecture 15 — nearest match found in a different course"
   },
   assignment: {
-    q: "When is Assignment 4 due?",
-    a: "Assignment 4 is due before the review class, which is scheduled right after Lecture 13. It depends directly on today's self-attention material, so it's worth starting once you've gone through Chapter 4.",
-    _src: "Source: Lecture 12 transcript, 40:20 · Linked to Assignment 4"
+    q: "When is the Chapter 8 exam?",
+    a: "The Chapter 8 exam is next week, right after Lecture 16. It depends directly on today's photosynthesis material, so it's worth starting your revision once you've gone through the diagrams.",
+    _src: "Source: Lecture 15 transcript, 43:20 · Linked to Chapter 8 Exam"
   }
 };
 
@@ -71,9 +71,9 @@ export function RAGChatbot() {
       <div className="flex items-center justify-between border-b border-border px-5 py-3.5 font-mono text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-ember" />
-          <span className="font-semibold text-foreground">MINUTES · Ask CS-402 · Lecture 12</span>
+          <span className="font-semibold text-foreground">MINUTES · Ask BIO-101 · Lecture 15</span>
         </span>
-        <span>Self-attention &amp; positional encoding</span>
+        <span>Photosynthesis &amp; Calvin cycle</span>
       </div>
 
       <div className="flex flex-col" style={{ height: '520px' }}>
@@ -134,21 +134,21 @@ export function RAGChatbot() {
             disabled={disabledChips.has('example')}
             className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
-            What example did she give about self-attention?
+            What example did she give about photosynthesis?
           </button>
           <button
             onClick={() => sendPreset('quicksort')}
             disabled={disabledChips.has('quicksort')}
             className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
-            Explain quicksort from today's lecture
+            Explain mitosis from today's lecture
           </button>
           <button
             onClick={() => sendPreset('assignment')}
             disabled={disabledChips.has('assignment')}
             className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
-            When is Assignment 4 due?
+            When is the Chapter 8 exam?
           </button>
         </div>
 

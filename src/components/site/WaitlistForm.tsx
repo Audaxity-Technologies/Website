@@ -233,10 +233,10 @@ export function WaitlistForm() {
           <p className="mb-4 text-sm font-medium text-muted-foreground">DIRECT</p>
           <div className="space-y-3">
             <a
-              href="mailto:hello@audaxity.in"
+              href="mailto:audaxitytechnologies@gmail.com"
               className="block text-foreground hover:text-signal transition-colors"
             >
-              hello@audaxity.in
+              audaxitytechnologies@gmail.com
             </a>
             <div className="flex gap-4">
               <a

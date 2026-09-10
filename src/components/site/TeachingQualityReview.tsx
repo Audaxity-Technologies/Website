@@ -13,7 +13,7 @@ export function TeachingQualityReview() {
           <span className="size-1.5 rounded-full bg-ember" />
           <span className="font-semibold text-foreground">MINUTES · Teaching quality</span>
         </span>
-        <span>CS-402 · Prof. Rao · Week 9</span>
+        <span>BIO-101 · Prof. Smith · Week 9</span>
       </div>
 
       <div className="grid grid-cols-[auto_1fr] gap-7 p-5.5 border-b border-border items-center">

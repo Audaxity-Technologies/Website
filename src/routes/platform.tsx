@@ -35,7 +35,7 @@ function PlatformPage() {
     <>
       <PageHeader
         eyebrow="Platform"
-        title="Nothing acts before it understands."
+        title="The Universe Holds Every Word. Audaxity Holds Yours."
         intro="The Audaxity platform is one architecture applied consistently: information enters unstructured, and leaves as knowledge that can be reasoned over and acted upon."
       />
 
