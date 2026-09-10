@@ -135,16 +135,14 @@ function Home() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <Reveal>
             <h2 className="display-lg max-w-xl">
-              Information is everywhere.
+              Information is everywhere
               <br />
-              Context isn't.
+              context isn't.
             </h2>
           </Reveal>
           <Reveal delay={120} className="self-end">
             <p className="lead">
-              A lecture, a thread, a decision made in a hallway. Humans produce knowledge in the
-              messiest possible format, then spend hours re-typing it into software that never
-              understood it in the first place.
+              Humans create valuable information everywhere, but turning it into structured, actionable work is still painfully manual. 
             </p>
           </Reveal>
         </div>
@@ -181,17 +179,10 @@ function Home() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <Reveal>
             <h2 className="display-lg max-w-xl">
-              The same conversation,
-              <br />
-              understood.
+              From being said to being done.
             </h2>
           </Reveal>
-          <Reveal delay={120} className="self-end">
-            <p className="lead">
-              Same exchange as above — this time run through the pattern. Tap each stage to see what
-              Audaxity extracts at that step.
-            </p>
-          </Reveal>
+         
         </div>
         <Reveal delay={180} className="mt-14">
           <SolutionDemo />
