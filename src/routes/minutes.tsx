@@ -16,6 +16,7 @@ import { HODDashboard } from "@/components/site/HODDashboard";
 import { TeachingQualityReview } from "@/components/site/TeachingQualityReview";
 import { WaveformTranscriptNotes } from "@/components/site/WaveformTranscriptNotes";
 import { AnnouncementDetection } from "@/components/site/AnnouncementDetection";
+import { MinutesDemo } from "@/components/site/MinutesDemo";
 
 const title = "Minutes — AI Academic Intelligence Platform | Audaxity";
 const description =
@@ -62,31 +63,8 @@ function MinutesPage() {
             From the room to the knowledge graph.
           </h2>
         </Reveal>
-        <div className="mt-14">
-          <Pipeline
-            stages={[
-              {
-                label: "Capture",
-                items: ["lecture", "discussion", "material"],
-              },
-              {
-                label: "Understand",
-                items: ["speech", "terminology", "intent"],
-              },
-              {
-                label: "Extract",
-                items: ["concepts", "explanations", "obligations"],
-              },
-              {
-                label: "Connect",
-                items: ["course", "syllabus", "prior lectures"],
-              },
-              { label: "Use", items: ["ask", "revise", "act"] },
-            ]}
-          />
-        </div>
         <Reveal delay={150} className="mt-14">
-          <WaveformTranscriptNotes />
+          <MinutesDemo />
         </Reveal>
       </Section>
 

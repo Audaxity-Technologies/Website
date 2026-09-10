@@ -178,21 +178,24 @@ function Home() {
       </Section>
 
       <Section index="02" eyebrow="The solution">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl">
-            The same conversation,
-            <br />
-            understood.
-          </h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <p className="lead mt-6">
-            Same exchange every time — run through the pattern. Tap a stage to see what Audaxity does with it, and watch which part of the original conversation each stage is reading.
-          </p>
-        </Reveal>
-        <div className="mt-14">
-          <SolutionDemo />
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
+          <Reveal>
+            <h2 className="display-lg max-w-xl">
+              The same conversation,
+              <br />
+              understood.
+            </h2>
+          </Reveal>
+          <Reveal delay={120} className="self-end">
+            <p className="lead">
+              Same exchange as above — this time run through the pattern. Tap each stage to see what
+              Audaxity extracts at that step.
+            </p>
+          </Reveal>
         </div>
+        <Reveal delay={180} className="mt-14">
+          <SolutionDemo />
+        </Reveal>
       </Section>
 
       <Section index="03" eyebrow="First product">

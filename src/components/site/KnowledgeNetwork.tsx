@@ -137,8 +137,7 @@ export function KnowledgeNetwork({
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const orderRef = useRef(order);
-  const themeRef = useRef(typeof window !== 'undefined' ? document.documentElement.getAttribute('data-theme') : null);
-  const mouseRef = useRef({ x: -1000, y: -1000 });
+  const themeRef = useRef(document.documentElement.getAttribute('data-theme'));
 
   orderRef.current = order;
 
@@ -181,22 +180,6 @@ export function KnowledgeNetwork({
     ro.observe(canvas);
 
     resize();
-
-    // Add mouse tracking for interactive drift
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouseRef.current = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      };
-    };
-
-    const handleMouseLeave = () => {
-      mouseRef.current = { x: -1000, y: -1000 };
-    };
-
-    canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('mouseleave', handleMouseLeave);
 
     /*
      * Keep the full network visible on desktop.
@@ -242,7 +225,7 @@ export function KnowledgeNetwork({
 
         const drift = reduce
           ? 0
-          : (1 - ease) * 30; // Increased to 30 for extremely visible drift
+          : (1 - ease) * 6;
 
         const targetX = n.x;
         const targetY = n.y;
@@ -253,30 +236,17 @@ export function KnowledgeNetwork({
         const scatteredY =
           targetY + (cy - targetY) * scatterStrength;
 
-        let px =
+        const px =
           (scatteredX +
             (targetX - scatteredX) * ease) *
             w +
           Math.sin(time * 0.35 + i * 1.7) * drift;
 
-        let py =
+        const py =
           (scatteredY +
             (targetY - scatteredY) * ease) *
             h +
           Math.cos(time * 0.29 + i * 2.3) * drift;
-
-        // Mouse interaction - nodes gently move away from cursor
-        const mouse = mouseRef.current;
-        if (mouse.x > -100) {
-          const dx = mouse.x - px;
-          const dy = mouse.y - py;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 300) { // Increased to 300 for larger interaction radius
-            const pushStrength = (300 - dist) / 300 * 0.05; // Increased to 0.05 for extremely strong push
-            px -= dx * pushStrength;
-            py -= dy * pushStrength;
-          }
-        }
 
         /*
          * IMPORTANT:
@@ -423,10 +393,9 @@ export function KnowledgeNetwork({
           Math.PI * 2
         );
 
-        const nodeColor = (ease < 0.4) ? colors.signal
-          : (isSignal && ease > 0.5
-            ? colors.signal
-            : (n.importance === 'minor' ? colors.nodeSecondary : colors.node));
+        const nodeColor = isSignal && ease > 0.5
+          ? colors.signal
+          : (n.importance === 'minor' ? colors.nodeSecondary : colors.node);
 
         ctx.fillStyle = nodeColor;
 
@@ -466,10 +435,9 @@ export function KnowledgeNetwork({
             "600 11px 'IBM Plex Mono', monospace";
 
           ctx.fillStyle =
-            (ease < 0.4) ? colors.signal
-              : (isSignal && ease > 0.6
-                  ? colors.signal
-                  : colors.nodeSecondary);
+            isSignal && ease > 0.6
+              ? colors.signal
+              : colors.nodeSecondary;
 
           ctx.globalAlpha =
             Math.max(
@@ -530,8 +498,6 @@ export function KnowledgeNetwork({
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      canvas.removeEventListener('mousemove', handleMouseMove);
-      canvas.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, [labels]);
 
