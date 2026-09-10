@@ -38,8 +38,12 @@ function Hero() {
       <div className="shell relative grid items-start gap-12 lg:grid-cols-[0.95fr_1.15fr]">
         <div className="relative z-10 pt-8 md:pt-12">
           <Reveal>
-            <p className="tech-label">
-              Audaxity Technologies — Intelligence Systems
+            <p className="tech-label text-signal">
+              First product —{" "}
+              <span className="text-foreground">
+                Minutes
+              </span>
+              , an AI academic intelligence platform for higher education.
             </p>
           </Reveal>
 
@@ -57,11 +61,7 @@ function Hero() {
 
           <Reveal delay={170}>
             <p className="lead mt-8">
-              Organisations run on conversations, lectures,
-              documents and decisions — and almost all of it
-              stays unstructured. Audaxity builds the layer that
-              understands that information, connects it, and turns
-              it into action.
+            Turn unstructured lectures and team discussions into structured, searchable course intelligence automatically.
             </p>
           </Reveal>
 
@@ -81,17 +81,6 @@ function Hero() {
                 See how it works
               </a>
             </div>
-          </Reveal>
-
-          <Reveal delay={320}>
-            <p className="mt-10 max-w-md border-l border-border pl-4 text-sm text-muted-foreground">
-              First product —{" "}
-              <span className="text-foreground">
-                Minutes
-              </span>
-              , an AI academic intelligence platform for
-              higher education.
-            </p>
           </Reveal>
         </div>
 
