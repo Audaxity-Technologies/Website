@@ -1,17 +1,18 @@
 /**
  * Every address the site shows, in one place.
  *
- * ⚠ These mailboxes must exist before this goes live. The site previously
- * showed a Gmail address, which the brand playbook asked us to replace with
- * the domain; if Google Workspace or Zoho is not set up for audaxity.in yet,
- * mail sent here will bounce. Changing back is a one-line edit.
+ * The brand playbook asks for a domain address (hello@ / minutes@audaxity.in)
+ * instead of Gmail, and that is the right move — but only once those
+ * mailboxes exist on Google Workspace or Zoho. A domain address that bounces
+ * is worse than a Gmail one that works, so the Gmail address stays until the
+ * domain mail is live. Swapping is a one-line change here.
  */
 
 export const EMAIL = {
   /** General enquiries, shown on /contact and in form error messages. */
-  general: "hello@audaxity.in",
-  /** Institutions, demos and pilots. */
-  minutes: "minutes@audaxity.in",
+  general: "audaxitytechnologies@gmail.com",
+  /** Institutions, demos and pilots. Same inbox until the domain is set up. */
+  minutes: "audaxitytechnologies@gmail.com",
 } as const;
 
 export const SOCIAL = {
