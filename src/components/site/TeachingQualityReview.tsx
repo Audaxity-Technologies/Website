@@ -19,8 +19,8 @@ export function TeachingQualityReview() {
       </div>
 
       <div className="grid grid-cols-[auto_1fr] gap-7 p-5.5 border-b border-border items-center">
-        <div className="size-22 rounded-full border-[3px] border-violet flex flex-col items-center justify-center flex-shrink-0">
-          <span className="text-2xl font-bold text-violet leading-none">
+        <div className="size-22 rounded-full border-[3px] border-steel flex flex-col items-center justify-center flex-shrink-0">
+          <span className="text-2xl font-bold text-steel leading-none">
             8.1
           </span>
           <span className="font-mono text-[0.5625rem] text-muted-foreground">
@@ -45,9 +45,9 @@ export function TeachingQualityReview() {
                 {metric.value.toFixed(1)} / 10
               </span>
             </div>
-            <div className="relative h-1.75 bg-cream-2 rounded-full overflow-hidden">
+            <div className="relative h-1.75 bg-cream rounded-full overflow-hidden">
               <div
-                className="absolute inset-y-0 left-0 bg-violet rounded-full"
+                className="absolute inset-y-0 left-0 bg-steel rounded-full"
                 style={{ width: `${metric.value * 10}%` }}
               />
             </div>

@@ -20,9 +20,9 @@ export function ProductTiles() {
           <StatusToken status="building" label="Pilot development" />
           <h3>Minutes</h3>
           <p>
-            Conversation intelligence software, starting in higher education.
-            Turn lectures into structured notes, course connections and answers
-            with sources.
+            Software for colleges and coaching institutes. It plans your weeks
+            from the syllabus, makes the slides for each class, and tracks what
+            you actually taught.
           </p>
           <Link to="/minutes" className="product-link">
             Explore Minutes
@@ -43,9 +43,8 @@ export function ProductTiles() {
           <StatusToken status="proposed" label="Hardware concept" />
           <h3>AI Wearable Band</h3>
           <p>
-            A proposed wrist-worn recorder for everyday conversations. Paired
-            software builds a searchable memory and prepares tasks for you to
-            review.
+            A small band you wear on your wrist. The app remembers what was said
+            and suggests what to do next, and you decide whether it happens.
           </p>
           <Link to="/products/ai-wearable" className="product-link">
             Explore the band concept

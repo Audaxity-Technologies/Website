@@ -6,7 +6,7 @@ import { StatusToken } from "@/components/live/StatusToken";
 const title =
   "Trust and privacy — Clear choices for your conversations | Audaxity";
 const description =
-  "How Audaxity approaches deliberate recording, source-linked knowledge and human review, with a clear account of what is working and what is still planned.";
+  "How Audaxity handles recording, where answers come from, and why a person approves every action. Includes a plain account of what works today and what does not.";
 export const Route = createFileRoute("/trust")({
   head: () => ({
     meta: [
@@ -24,7 +24,7 @@ function TrustPage() {
       <PageHeader
         eyebrow="Trust and privacy"
         title="Your conversations deserve clear choices."
-        intro="Start recording deliberately. Check the source behind an answer. Review a proposed action. These are the principles behind the software and the band concept."
+        intro="You decide when it records. You can see where any answer came from. Nothing happens outside the app until you say yes."
       />
       <div className="shell pb-12">
         <StatusToken status="building" label="Development-stage products" />

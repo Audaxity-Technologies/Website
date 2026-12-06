@@ -57,8 +57,8 @@ export function SixPhaseRoadmap() {
                     step.status === "done"
                       ? "bg-ember border-ember"
                       : step.status === "current"
-                        ? "bg-white border-violet shadow-[0_0_0_4px_rgba(107,47,168,0.1)]"
-                        : "bg-white border-border"
+                        ? "bg-paper border-steel shadow-[0_0_0_4px_var(--steel-soft)]"
+                        : "bg-paper border-border"
                   }
                 `}
               />

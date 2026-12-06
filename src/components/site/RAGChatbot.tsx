@@ -93,11 +93,11 @@ export function RAGChatbot() {
               className={`max-w-[78%] text-sm leading-relaxed p-3 rounded-lg ${
                 msg.role === "user"
                   ? "ml-auto bg-ink text-cream rounded-tr-none"
-                  : "mr-auto bg-violet-soft text-foreground border border-violet/25 rounded-tl-none"
+                  : "mr-auto bg-steel-soft text-foreground border border-steel/25 rounded-tl-none"
               }`}
             >
               {msg.role === "ai" && (
-                <span className="mb-1.5 block font-mono text-[0.625rem] uppercase tracking-widest text-violet">
+                <span className="mb-1.5 block font-mono text-[0.625rem] uppercase tracking-widest text-steel">
                   Minutes AI
                 </span>
               )}
@@ -110,14 +110,14 @@ export function RAGChatbot() {
             </div>
           ))}
           {loading && (
-            <div className="mr-auto max-w-[78%] rounded-tl-none rounded-lg bg-violet-soft border border-violet/25 p-3">
-              <span className="mb-1.5 block font-mono text-[0.625rem] uppercase tracking-widest text-violet">
+            <div className="mr-auto max-w-[78%] rounded-tl-none rounded-lg bg-steel-soft border border-steel/25 p-3">
+              <span className="mb-1.5 block font-mono text-[0.625rem] uppercase tracking-widest text-steel">
                 Minutes AI
               </span>
               <span className="inline-flex items-center gap-0.5">
-                <span className="size-1.25 rounded-full bg-violet animate-[pulse_1.2s_ease-in-out_infinite]" />
-                <span className="size-1.25 rounded-full bg-violet animate-[pulse_1.2s_ease-in-out_0.2s_infinite]" />
-                <span className="size-1.25 rounded-full bg-violet animate-[pulse_1.2s_ease-in-out_0.4s_infinite]" />
+                <span className="size-1.25 rounded-full bg-steel animate-[pulse_1.2s_ease-in-out_infinite]" />
+                <span className="size-1.25 rounded-full bg-steel animate-[pulse_1.2s_ease-in-out_0.2s_infinite]" />
+                <span className="size-1.25 rounded-full bg-steel animate-[pulse_1.2s_ease-in-out_0.4s_infinite]" />
               </span>
             </div>
           )}
@@ -127,45 +127,45 @@ export function RAGChatbot() {
           <button
             onClick={() => sendPreset("absent")}
             disabled={disabledChips.has("absent")}
-            className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
+            className="bg-paper border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
             I was absent — what did I miss?
           </button>
           <button
             onClick={() => sendPreset("tomorrow")}
             disabled={disabledChips.has("tomorrow")}
-            className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
+            className="bg-paper border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
             What should I bring tomorrow?
           </button>
           <button
             onClick={() => sendPreset("example")}
             disabled={disabledChips.has("example")}
-            className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
+            className="bg-paper border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
             What example did she give about photosynthesis?
           </button>
           <button
             onClick={() => sendPreset("quicksort")}
             disabled={disabledChips.has("quicksort")}
-            className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
+            className="bg-paper border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
             Explain mitosis from today's lecture
           </button>
           <button
             onClick={() => sendPreset("assignment")}
             disabled={disabledChips.has("assignment")}
-            className="bg-white border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
+            className="bg-paper border border-border px-3.5 py-2 rounded-full text-sm text-foreground hover:border-ember hover:text-ember disabled:opacity-35 disabled:cursor-default disabled:hover:border-border disabled:hover:text-foreground transition-colors"
           >
             When is the Chapter 8 exam?
           </button>
         </div>
 
         <div className="flex items-center gap-2.5 border-t border-border px-5 py-3.5">
-          <div className="flex-1 rounded-full border border-border bg-cream-2 px-4 py-2.5 text-sm text-muted-foreground cursor-not-allowed">
+          <div className="flex-1 rounded-full border border-border bg-cream px-4 py-2.5 text-sm text-muted-foreground cursor-not-allowed">
             Type your own question…
           </div>
-          <div className="size-9 flex-shrink-0 rounded-full border border-border bg-cream-2 text-muted-foreground flex items-center justify-center cursor-not-allowed">
+          <div className="size-9 flex-shrink-0 rounded-full border border-border bg-cream text-muted-foreground flex items-center justify-center cursor-not-allowed">
             →
           </div>
         </div>

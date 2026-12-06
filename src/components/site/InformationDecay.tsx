@@ -85,7 +85,7 @@ export function InformationDecay() {
         </div>
 
         <div className="text-center mt-6">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-violet">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-steel">
             Fading in <span className="font-bold">{countdown}</span>s — nobody
             wrote this down.
           </p>

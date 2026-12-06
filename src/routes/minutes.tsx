@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ogImage } from "@/lib/seo";
-import { CalendarCheck, FileText, Presentation } from "lucide-react";
 import { Section } from "@/components/site/blocks";
 import { MinutesScene } from "@/components/site/MinutesScene";
-import { MinutesWorkspace } from "@/components/live/MinutesWorkspace";
+import { MasterCaptureOverview } from "@/components/site/MasterCaptureOverview";
+import { WeeklyPlanner } from "@/components/site/WeeklyPlanner";
+import { RAGChatbot } from "@/components/site/RAGChatbot";
+import { HODDashboard } from "@/components/site/HODDashboard";
 import { SyllabusToDeck } from "@/components/live/SyllabusToDeck";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { StatusToken } from "@/components/live/StatusToken";
 
-const title = "Minutes — Syllabus to class deck to real coverage | Audaxity";
+const title = "Minutes — Your syllabus, your classes, your slides | Audaxity";
 const description =
-  "Minutes turns an approved syllabus into a class-by-class plan that fits your timetable, a ready deck for every class, and an honest measure of what was actually taught. In pilot development for colleges and coaching institutes in India.";
+  "Minutes turns your syllabus into a week-by-week plan, makes the slides for each class, and shows how much of the syllabus you have actually taught. Built for colleges and coaching institutes in India.";
 
 export const Route = createFileRoute("/minutes")({
   head: () => ({
@@ -25,207 +27,175 @@ export const Route = createFileRoute("/minutes")({
   component: MinutesPage,
 });
 
-/**
- * Who feels which pain, and the one line that answers it.
- *
- * Teachers adopt Minutes for class prep; institutions pay for coverage. Both
- * sentences need to be on the page, aimed at the person who cares about them.
- */
-const ROLES = [
-  {
-    role: "Teacher",
-    pain: "Hours of prep every week, and a 45-hour syllabus to squeeze into 36 real classes.",
-    answer:
-      "Upload your syllabus once. Get a plan that fits your timetable and a ready deck for every class.",
-  },
-  {
-    role: "Coaching-institute owner",
-    pain: "Quality swings between faculty, and students notice.",
-    answer:
-      "The same standard of material in every batch, whichever teacher takes it.",
-  },
-  {
-    role: "Head of department",
-    pain: "No real view of syllabus pace until the exams are close.",
-    answer:
-      "Two honest numbers per course: classes held, and syllabus actually taught, with the evidence.",
-  },
-  {
-    role: "Student",
-    pain: "Missed lectures, patchy notes, and panic before the exam.",
-    answer:
-      "Notes, questions and answers built from exactly what your teacher taught.",
-  },
-];
-
 function MinutesPage() {
   return (
     <>
       <header className="shell page-intro">
         <div>
-          <p className="section-label">Minutes / Academic intelligence</p>
-          <h1 className="hero-title">
-            Walk into class with the deck already made.
-          </h1>
+          <p className="section-label">Minutes / For colleges and coaching</p>
+          <h1 className="hero-title">Your slides are ready before class.</h1>
           <p className="lead">
-            Minutes turns your approved syllabus into a class-by-class plan that
-            fits your real timetable, a projector-ready deck for every class,
-            and an honest measure of what was actually taught.
+            Give Minutes your syllabus once. It plans every week around your
+            real timetable, builds the slides for each class, and keeps count of
+            how much you have actually taught.
           </p>
           <div className="mt-7">
             <StatusToken
               status="building"
-              label="Pilot development · colleges and coaching institutes"
+              label="Being tested with early colleges"
             />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#demo" className="btn-base btn-solid">
               Book a demo
             </a>
-            <a href="#minutes-flow" className="btn-base btn-ghost">
-              See how it works
+            <a href="#see-it" className="btn-base btn-ghost">
+              See it work
             </a>
           </div>
           <p className="hero-note">
-            Minutes is being developed for early pilots. Public access is not
-            available yet.
+            Minutes is still being built. You cannot sign up yet, but you can
+            ask for a demo on your own syllabus.
           </p>
         </div>
         <MinutesScene />
       </header>
 
-      {/* The flow the site never showed: syllabus → plan → deck → coverage. */}
-      <Section
-        id="minutes-flow"
-        eyebrow="From syllabus to a ready class"
-        tone="cream"
-      >
-        <h2 className="display-lg max-w-2xl mb-8">
-          Four steps, and you can click through all of them.
-        </h2>
-        <SyllabusToDeck />
-      </Section>
-
-      <Section eyebrow="What you get back">
-        <div className="feature-row">
-          {[
-            {
-              icon: CalendarCheck,
-              title: "A plan that fits reality",
-              body: "Built against the classes you actually have. Move a topic and the rest of the semester re-fits around it.",
-            },
-            {
-              icon: Presentation,
-              title: "A deck for every class",
-              body: "Projector-ready and paced for the period, with a teaching plan beside it. Every slide traces back to the syllabus.",
-            },
-            {
-              icon: FileText,
-              title: "Coverage you can defend",
-              body: "What was taught, measured from the lecture itself and quotable, rather than inferred from attendance.",
-            },
-          ].map((f) => (
-            <div key={f.title}>
-              <f.icon size={26} aria-hidden className="text-signal" />
-              <h3>{f.title}</h3>
-              <p>{f.body}</p>
-            </div>
-          ))}
+      {/* The whole thing in one pass, before any detail. */}
+      <Section id="see-it" eyebrow="Start here" tone="cream">
+        <div className="explanation-grid">
+          <h2 className="display-lg">One class, start to finish.</h2>
+          <p className="lead">
+            Press play and watch a single lecture go from the room to notes,
+            alerts and answers.
+          </p>
+        </div>
+        <div className="mt-10">
+          <MasterCaptureOverview />
         </div>
       </Section>
 
-      <Section eyebrow="Who it's for" tone="paper">
-        <h2 className="display-md mb-10">
-          Different people, different reasons.
-        </h2>
-        <ul className="demo-result-list">
-          {ROLES.map((r) => (
-            <li key={r.role} className="demo-result">
-              <div>
-                <span className="section-label">{r.role}</span>
-                <span className="mt-2 block font-medium">{r.answer}</span>
-                <small>{r.pain}</small>
-              </div>
-            </li>
-          ))}
-        </ul>
+      <Section eyebrow="From syllabus to slides">
+        <div className="explanation-grid">
+          <h2 className="display-lg">Four steps. Click through them.</h2>
+          <p className="lead">
+            This is the part that saves the most time, and the part you can
+            judge fastest.
+          </p>
+        </div>
+        <div className="mt-10">
+          <SyllabusToDeck />
+        </div>
       </Section>
 
-      <Section eyebrow="One course record. Useful to everyone.">
-        <h2 className="display-lg max-w-2xl mb-8">
-          Get back to the part that matters.
-        </h2>
-        <MinutesWorkspace />
+      {/* Each audience gets the real screen, not a summary of it. */}
+      <Section eyebrow="For teachers" tone="paper">
+        <div className="explanation-grid">
+          <h2 className="display-lg">See your whole semester at once.</h2>
+          <p className="lead">
+            Every week has a plan and a set of slides. Click any week to see
+            what was taught, what is left, and what the students did with it.
+          </p>
+        </div>
+        <div className="mt-10">
+          <WeeklyPlanner />
+        </div>
       </Section>
 
-      <Section id="demo" eyebrow="See it on your own syllabus" tone="cream">
+      <Section eyebrow="For students" tone="cream">
+        <div className="explanation-grid">
+          <h2 className="display-lg">Ask the class you missed.</h2>
+          <p className="lead">
+            Answers come from your own lectures, and every answer says which
+            lecture it came from. Try one of the questions.
+          </p>
+        </div>
+        <div className="mt-10">
+          <RAGChatbot />
+        </div>
+      </Section>
+
+      <Section eyebrow="For heads of department">
+        <div className="explanation-grid">
+          <h2 className="display-lg">Two numbers, not one.</h2>
+          <p className="lead">
+            Classes held is one thing. How much of the syllabus was actually
+            taught is another. Open a faculty member to see each of their
+            classes against where it should be this week.
+          </p>
+        </div>
+        <div className="mt-10">
+          <HODDashboard />
+        </div>
+      </Section>
+
+      <Section id="demo" eyebrow="Try it on your own course" tone="deep">
         <div className="waitlist-layout">
           <div>
             <h2 className="display-lg">
-              Bring one course, and we'll show you the rest.
+              Bring one syllabus. We'll do the rest.
             </h2>
             <p className="lead mt-6">
-              A demo runs on a syllabus you already teach, so you can judge the
-              plan and the deck against what you would have written yourself.
+              We run the demo on a course you already teach, so you can compare
+              the plan and the slides with what you would have made yourself.
             </p>
-            <p className="mt-6 text-muted-foreground max-w-md">
-              We're working with a small number of early partners: colleges,
-              departments and coaching institutes. Tell us which course to start
-              with.
+            <p className="mt-6 max-w-md text-muted-foreground">
+              We are working with a few early partners: colleges, departments
+              and coaching institutes. If you run an institute, this is also how
+              you get the same quality of material in every batch.
             </p>
           </div>
           <WaitlistForm
-            heading="Book a demo or request a pilot"
+            heading="Book a demo or ask for a pilot"
             interest="Minutes demo"
             intents={[
               "Book a demo",
-              "Request a pilot",
+              "Ask for a pilot",
               "Join the waitlist",
-              "Partnership",
+              "Work together",
             ]}
-            messageLabel="Your institution and the course you'd start with"
+            messageLabel="Your college and the course you'd start with"
             messageHint="(optional)"
             submitLabel="Send request"
             successTitle="Thanks — we'll be in touch."
-            successBody="We read every request and reply about demo slots and pilot availability."
-            footnote="Your details help us respond about Minutes, demos and pilot availability."
+            successBody="We read every message and reply about demo slots and pilots."
+            footnote="We use your details only to reply about Minutes."
           />
         </div>
       </Section>
 
-      <Section eyebrow="Before you ask">
-        <h2 className="display-md">A few practical answers.</h2>
+      <Section eyebrow="Common questions">
+        <h2 className="display-md">Short answers.</h2>
         <div className="faq-list">
           <details>
             <summary>Can I use Minutes today?</summary>
             <p>
-              Minutes is in pilot development. A demo runs on your syllabus with
-              us; the examples on this site are demonstrations rather than
-              access to the product.
+              Not yet. We run demos on your syllabus with you. Everything on
+              this page is an example screen, not a live account.
             </p>
           </details>
           <details>
             <summary>Where does the content come from?</summary>
             <p>
-              Everything hangs off the syllabus you upload. Minutes does not add
-              topics the syllabus does not contain, and it only reports a topic
-              as taught when the lecture transcript shows it.
+              From the syllabus you give us. Minutes does not add topics your
+              syllabus does not have. It marks a topic as taught only when the
+              lecture recording shows you taught it.
             </p>
           </details>
           <details>
-            <summary>Does this help with NAAC or NBA documentation?</summary>
+            <summary>Does this help with NAAC or NBA files?</summary>
             <p>
-              It produces a record of what was taught, with the lecture evidence
-              behind it, as teaching happens. We are not claiming an
-              accreditation product beyond that, and we would rather you check
-              the fit with your own IQAC than take our word for it.
+              It keeps a record of what was taught, with the lecture it came
+              from, as you teach. That is useful evidence. We are not promising
+              an accreditation product beyond that — check the fit with your own
+              IQAC.
             </p>
           </details>
           <details>
             <summary>Do I need the wearable band?</summary>
             <p>
-              No. Minutes is software and runs on a phone or laptop microphone.
-              The band is a separate hardware concept and is not required.
+              No. Minutes is software and works with a phone or laptop
+              microphone. The band is a separate idea and is not needed.
             </p>
           </details>
         </div>

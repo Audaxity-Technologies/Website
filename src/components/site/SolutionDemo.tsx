@@ -48,7 +48,7 @@ export function SolutionDemo() {
   const color =
     activeStage === "capture" || activeStage === "understand"
       ? "ember"
-      : "violet";
+      : "steel";
 
   return (
     <div ref={containerRef} className="max-w-4xl mx-auto">
@@ -214,25 +214,25 @@ export function SolutionDemo() {
               )}
             >
               <div className="flex gap-3.5 py-2.5 border-b border-border text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-steel pt-0.5">
                   MEDICINE SCHEDULE
                 </div>
                 <div>BP tablet — 2x daily, morning & night</div>
               </div>
               <div className="flex gap-3.5 py-2.5 border-b border-border text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-steel pt-0.5">
                   TEST TO BOOK
                 </div>
                 <div>Blood test, before next appointment</div>
               </div>
               <div className="flex gap-3.5 py-2.5 border-b border-border text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-steel pt-0.5">
                   NEXT APPOINTMENT
                 </div>
                 <div>3rd Saturday, next month</div>
               </div>
               <div className="flex gap-3.5 py-2.5 text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-steel pt-0.5">
                   DIET NOTE
                 </div>
                 <div>Avoid salty food until then</div>
@@ -243,19 +243,19 @@ export function SolutionDemo() {
           {activeStage === "act" && (
             <div className={cn(isVisible && "animate-in fade-in duration-400")}>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-[18px] h-[18px] rounded-full bg-steel text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   ✓
                 </div>
                 <div>Daily medicine reminder set — morning and night</div>
               </div>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-[18px] h-[18px] rounded-full bg-steel text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   ✓
                 </div>
                 <div>Blood test reminder added, a week before the visit</div>
               </div>
               <div className="flex items-start gap-3 py-3 text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-[18px] h-[18px] rounded-full bg-steel text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   ✓
                 </div>
                 <div>

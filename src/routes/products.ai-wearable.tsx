@@ -309,7 +309,7 @@ function WearablePage() {
         <ul className="check-list mt-10">
           {[
             "Built in India and handled under the DPDP Act — not owned by a foreign platform that can switch your region off.",
-            "Recording is deliberate: a physical control and a visible light, never an always-on default.",
+            "You press a button to record, and a light shows it. It is never listening on its own.",
             "How long audio is kept will be your setting, and we will state the default plainly rather than bury it.",
             "Nothing is sent anywhere until you approve it.",
           ].map((t) => (

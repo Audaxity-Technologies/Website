@@ -23,7 +23,7 @@ export function CaptureActDemo() {
           className={`flex-1 py-3.5 text-center font-mono text-xs cursor-pointer border-r border-border transition-colors ${
             activeTab === "capture"
               ? "bg-ember-soft text-foreground border-b-2 border-b-ember"
-              : "text-muted-foreground hover:bg-cream-2"
+              : "text-muted-foreground hover:bg-cream"
           }`}
         >
           Capture
@@ -33,7 +33,7 @@ export function CaptureActDemo() {
           className={`flex-1 py-3.5 text-center font-mono text-xs cursor-pointer border-r border-border transition-colors ${
             activeTab === "understand"
               ? "bg-ember-soft text-foreground border-b-2 border-b-ember"
-              : "text-muted-foreground hover:bg-cream-2"
+              : "text-muted-foreground hover:bg-cream"
           }`}
         >
           Understand
@@ -43,7 +43,7 @@ export function CaptureActDemo() {
           className={`flex-1 py-3.5 text-center font-mono text-xs cursor-pointer border-r border-border transition-colors ${
             activeTab === "structure"
               ? "bg-ember-soft text-foreground border-b-2 border-b-ember"
-              : "text-muted-foreground hover:bg-cream-2"
+              : "text-muted-foreground hover:bg-cream"
           }`}
         >
           Structure
@@ -53,7 +53,7 @@ export function CaptureActDemo() {
           className={`flex-1 py-3.5 text-center font-mono text-xs cursor-pointer transition-colors ${
             activeTab === "act"
               ? "bg-ember-soft text-foreground border-b-2 border-b-ember"
-              : "text-muted-foreground hover:bg-cream-2"
+              : "text-muted-foreground hover:bg-cream"
           }`}
         >
           Act
@@ -70,7 +70,7 @@ export function CaptureActDemo() {
               before we touch the vendor contract."
             </p>
             <div className="border border-border p-3.5 max-w-[320px]">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Raw input
               </p>
               <p className="text-sm text-muted-foreground">
@@ -84,7 +84,7 @@ export function CaptureActDemo() {
         {activeTab === "understand" && (
           <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Entities
               </p>
               <p className="text-sm text-muted-foreground">
@@ -92,7 +92,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Intent
               </p>
               <p className="text-sm text-muted-foreground">
@@ -100,7 +100,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Speakers
               </p>
               <p className="text-sm text-muted-foreground">
@@ -108,7 +108,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Context
               </p>
               <p className="text-sm text-muted-foreground">
@@ -121,7 +121,7 @@ export function CaptureActDemo() {
         {activeTab === "structure" && (
           <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Decision
               </p>
               <p className="text-sm text-muted-foreground">
@@ -129,7 +129,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Task · Arjun
               </p>
               <p className="text-sm text-muted-foreground">
@@ -137,7 +137,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Dependency
               </p>
               <p className="text-sm text-muted-foreground">
@@ -145,7 +145,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Blocker · Priya
               </p>
               <p className="text-sm text-muted-foreground">
@@ -158,7 +158,7 @@ export function CaptureActDemo() {
         {activeTab === "act" && (
           <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Triggered
               </p>
               <p className="text-sm text-muted-foreground">
@@ -166,7 +166,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Triggered
               </p>
               <p className="text-sm text-muted-foreground">
@@ -174,7 +174,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Answerable
               </p>
               <p className="text-sm text-muted-foreground">
@@ -183,7 +183,7 @@ export function CaptureActDemo() {
               </p>
             </div>
             <div className="border border-border p-3.5">
-              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+              <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
                 Retained
               </p>
               <p className="text-sm text-muted-foreground">

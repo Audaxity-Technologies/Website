@@ -176,7 +176,7 @@ export function MinutesDemo() {
               </p>
               {/* Flowchart */}
               <div className="border border-border rounded-xl p-5 bg-[#EFE8D8]/30">
-                <div className="text-[10.5px] tracking-widest font-bold mb-4 text-violet">
+                <div className="text-[10.5px] tracking-widest font-bold mb-4 text-steel">
                   PHOTOSYNTHESIS FLOWCHART
                 </div>
                 <div className="flex flex-col md:flex-row items-center gap-3 text-sm">
@@ -212,7 +212,7 @@ export function MinutesDemo() {
 
               {/* Input/Output Table */}
               <div className="border border-border rounded-xl p-5 bg-[#EFE8D8]/30">
-                <div className="text-[10.5px] tracking-widest font-bold mb-4 text-violet">
+                <div className="text-[10.5px] tracking-widest font-bold mb-4 text-steel">
                   INPUTS & OUTPUTS
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -241,11 +241,11 @@ export function MinutesDemo() {
                     </div>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-violet"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-steel"></span>
                         Glucose (C₆H₁₂O₆)
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-violet"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-steel"></span>
                         Oxygen (O₂)
                       </div>
                     </div>
@@ -255,12 +255,12 @@ export function MinutesDemo() {
 
               {/* Key Processes */}
               <div className="border border-border rounded-xl p-5 bg-[#EFE8D8]/30">
-                <div className="text-[10.5px] tracking-widest font-bold mb-4 text-violet">
+                <div className="text-[10.5px] tracking-widest font-bold mb-4 text-steel">
                   KEY PROCESSES (Chapter 8)
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex gap-3">
-                    <span className="text-violet font-medium min-w-[180px]">
+                    <span className="text-steel font-medium min-w-[180px]">
                       Light-dependent reactions
                     </span>
                     <span className="text-muted-foreground">
@@ -268,7 +268,7 @@ export function MinutesDemo() {
                     </span>
                   </div>
                   <div className="flex gap-3">
-                    <span className="text-violet font-medium min-w-[180px]">
+                    <span className="text-steel font-medium min-w-[180px]">
                       Calvin cycle
                     </span>
                     <span className="text-muted-foreground">
@@ -291,7 +291,7 @@ export function MinutesDemo() {
                 {captions[activeStage]}
               </p>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-[18px] h-[18px] rounded-full bg-steel text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   ✓
                 </div>
                 <div>
@@ -300,7 +300,7 @@ export function MinutesDemo() {
                 </div>
               </div>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-[18px] h-[18px] rounded-full bg-steel text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   ✓
                 </div>
                 <div>
@@ -309,13 +309,13 @@ export function MinutesDemo() {
                 </div>
               </div>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-[18px] h-[18px] rounded-full bg-steel text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   ✓
                 </div>
                 <div>Exam reminder set — Next week, Chapter 8 diagrams</div>
               </div>
               <div className="flex items-start gap-3 py-3 text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-[18px] h-[18px] rounded-full bg-steel text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   ✓
                 </div>
                 <div>

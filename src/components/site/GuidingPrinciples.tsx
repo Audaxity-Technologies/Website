@@ -2,9 +2,9 @@ export function GuidingPrinciples() {
   const principles = [
     {
       num: "01",
-      title: "Understanding before automation",
+      title: "Understand it first",
       description:
-        "Start with what was said, what it means in context, and what still needs a person’s judgement.",
+        "Work out what was said and what it means before doing anything with it.",
     },
     {
       num: "02",
@@ -14,15 +14,14 @@ export function GuidingPrinciples() {
     },
     {
       num: "03",
-      title: "Domains differ, the pattern doesn't",
+      title: "Every room is different",
       description:
         "A lecture needs course context. A team conversation needs decisions and owners. The tools should reflect the work people are doing.",
     },
     {
       num: "04",
-      title: "Support human judgement",
-      description:
-        "Prepare the useful next step, make the reason visible, and let a person decide what happens.",
+      title: "You stay in charge",
+      description: "Suggest the next step, show why, and let a person decide.",
     },
     {
       num: "05",

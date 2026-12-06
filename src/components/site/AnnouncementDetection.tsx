@@ -27,7 +27,7 @@ export function AnnouncementDetection() {
         </div>
 
         <div className="border border-border p-3.5">
-          <p className="font-mono text-[0.625rem] uppercase tracking-widest text-violet mb-2">
+          <p className="font-mono text-[0.625rem] uppercase tracking-widest text-steel mb-2">
             Extracted details
           </p>
           <ul className="space-y-1.5 text-sm">

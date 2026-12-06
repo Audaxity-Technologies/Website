@@ -24,7 +24,7 @@ const COPY: Record<Status, string> = {
 
 const TONE: Record<Status, string> = {
   working: "border-signal/45 text-signal",
-  building: "border-violet/45 text-violet",
+  building: "border-steel/45 text-steel",
   proposed: "border-border text-muted-foreground",
   deferred: "border-border text-muted-foreground opacity-70",
 };
@@ -48,7 +48,7 @@ export function StatusToken({
           status === "working"
             ? "bg-signal"
             : status === "building"
-              ? "bg-violet"
+              ? "bg-steel"
               : "bg-muted-foreground",
         )}
       />

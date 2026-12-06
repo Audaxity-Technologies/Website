@@ -26,8 +26,8 @@
   --signal-soft: #e0e8ff;
   --ember: #315fd8;
   --ember-soft: #315fd80a;
-  --violet: #6554ad;
-  --violet-soft: #6554ad0c;
+  --steel: #4c5a6b;
+  --steel-soft: #4c5a6b14;
   --border: #dce3ef;
   --input: #cbd5e5;
   --ring: #315fd8;
@@ -62,8 +62,8 @@
   --signal-soft: #233858;
   --ember: #a4bdff;
   --ember-soft: #a4bdff0a;
-  --violet: #c2b7fa;
-  --violet-soft: #c2b7fa10;
+  --steel: #a6b4c4;
+  --steel-soft: #a6b4c41f;
   --border: #2b3c57;
   --input: #3e5373;
   --ring: #a4bdff;
@@ -82,7 +82,7 @@
   --cream: #1c2d48;
   --border: #344764;
   --signal: #abc2ff;
-  --violet: #c2b7fa;
+  --steel: #a6b4c4;
   --primary: #abc2ff;
   --primary-foreground: #111e35;
 }
@@ -961,4 +961,132 @@ h4 {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Dark-theme refinements
+ *
+ * Everything below is scoped to [data-theme="dark"] on purpose: the light
+ * theme is staying as it is for now.
+ * ------------------------------------------------------------------------- */
+
+/* --- Logo ---------------------------------------------------------------
+ * Two copies of the mark ship: the original blue one and a warm recolour.
+ * CSS chooses, so there is no flash and no client-side branch.
+ */
+.brand-mark-warm {
+  display: none;
+}
+
+[data-theme="dark"] .brand-mark-cool {
+  display: none;
+}
+
+[data-theme="dark"] .brand-mark-warm {
+  display: inline-block;
+}
+
+/* The blue design direction keeps its own blue mark in both themes. */
+[data-design="blue"][data-theme="dark"] .brand-mark-cool {
+  display: inline-block;
+}
+
+[data-design="blue"][data-theme="dark"] .brand-mark-warm {
+  display: none;
+}
+
+/* --- Boxes --------------------------------------------------------------
+ *
+ * The problem on dark was that every container used the same one-pixel
+ * border on the same near-flat surface, so a simulated app window, a plain
+ * content card and a row in a list all carried identical weight and the eye
+ * had nothing to hold on to.
+ *
+ * Three levels now, by how much attention the thing deserves:
+ *
+ *   page      the section background
+ *   panel     a card sitting on the page — one step lighter, soft edge
+ *   window    a simulated product UI — lighter still, stronger edge, a
+ *             tinted title bar, and a real shadow so it reads as a screen
+ *
+ * Only lightness and edge strength change. No new hues.
+ */
+
+[data-theme="dark"] {
+  --panel-shadow: 0 18px 44px -30px #00000099;
+  --window-shadow: 0 1px 0 0 #ffffff0a inset, 0 24px 60px -34px #000000b3;
+}
+
+[data-theme="dark"] .demo-window {
+  background: var(--paper);
+  border-color: var(--border-strong);
+  box-shadow: var(--window-shadow);
+}
+
+/* The title bar is what makes it read as an application rather than a card. */
+[data-theme="dark"] .demo-toolbar {
+  background: color-mix(in oklab, var(--paper) 70%, var(--background));
+  border-bottom-color: var(--border-strong);
+}
+
+[data-theme="dark"] .demo-caption {
+  background: color-mix(in oklab, var(--paper) 70%, var(--background));
+  border-top: 1px solid var(--border);
+}
+
+/* Rows inside a window sit *below* its surface, not level with it. */
+[data-theme="dark"] .demo-result {
+  background: color-mix(in oklab, var(--paper) 82%, var(--background));
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .demo-result:hover {
+  border-color: color-mix(in oklab, var(--signal) 45%, var(--border));
+}
+
+[data-theme="dark"] .demo-result[aria-pressed="true"],
+[data-theme="dark"] .demo-result[aria-current="step"] {
+  background: var(--ember-soft);
+  border-color: var(--signal);
+}
+
+/* Cards on the page: lifted a little, never as much as a window. */
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .form-panel,
+[data-theme="dark"] .band-stage,
+[data-theme="dark"] .mini-workspace {
+  background: var(--cream);
+  border-color: var(--border);
+  box-shadow: var(--panel-shadow);
+}
+
+[data-theme="dark"] .product-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Tab strips read as a control, not as more page. */
+[data-theme="dark"] .demo-tabs,
+[data-theme="dark"] .audience-tabs {
+  background: color-mix(in oklab, var(--background) 80%, #000);
+}
+
+[data-theme="dark"] .demo-tabs button[aria-pressed="true"],
+[data-theme="dark"] .demo-tabs button[aria-selected="true"],
+[data-theme="dark"] .audience-tabs button[aria-selected="true"] {
+  background: var(--paper);
+  box-shadow: 0 1px 0 #ffffff0d inset;
+}
+
+/* Inputs need to look recessed against a raised panel. */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: color-mix(in oklab, var(--background) 70%, #000);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: var(--signal);
 }

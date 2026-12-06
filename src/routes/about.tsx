@@ -112,8 +112,8 @@ function AboutPage() {
             <StatusToken status="building" label="Pilot development" />
             <h3>Minutes, starting in higher education.</h3>
             <p className="text-muted-foreground">
-              Course context gives conversation intelligence a specific job:
-              make lectures more useful to students, teachers and departments.
+              Starting in one place keeps the job clear: help teachers plan and
+              teach, and help students revise.
             </p>
             <Link
               to="/minutes"

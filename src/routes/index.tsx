@@ -30,17 +30,16 @@ function Home() {
         />
         <div className="shell home-hero-grid">
           <div>
-            <p className="section-label mb-5">
-              Conversation intelligence by Audaxity
-            </p>
+            <p className="section-label mb-5">Audaxity Technologies</p>
             <h1 className="hero-title">
               From said
               <br />
               to done.
             </h1>
             <p className="lead">
-              We’re building AI software that turns lectures and conversations
-              into useful notes, searchable knowledge and tasks you review.
+              We build AI that listens to a lecture or a meeting and turns it
+              into clear notes, answers you can search, and a to-do list you
+              approve.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#products" className="btn-base btn-solid">
@@ -51,8 +50,8 @@ function Home() {
               </Link>
             </div>
             <p className="hero-note">
-              Minutes is in pilot development. The AI Wearable Band is a
-              hardware concept with a software prototype.
+              Minutes is being tested with early colleges. The band is still a
+              design — only its app is built.
             </p>
           </div>
           <ConversationToStructure />
@@ -65,8 +64,8 @@ function Home() {
             Two products. One idea: make the conversation useful.
           </h2>
           <p className="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end">
-            Software for the knowledge in your conversations, and a proposed
-            device to make capturing them easier.
+            Software that makes sense of what people say, and a device idea to
+            make recording it easier.
           </p>
         </div>
         <ProductTiles />
@@ -93,12 +92,12 @@ function Home() {
           <ol className="explanation-steps">
             {[
               [
-                "Capture deliberately",
+                "You choose when it records",
                 "Start a recording with the people involved, or bring in an existing audio file.",
               ],
               [
                 "Find what matters",
-                "Turn speech into concepts, decisions and commitments. Keep a source you can check.",
+                "Pull out the decisions, promises and key points — each one linked to the exact words.",
               ],
               [
                 "Decide what happens next",
@@ -123,8 +122,8 @@ function Home() {
             <ShieldCheck size={26} aria-hidden />
             <h3>Recording is a choice.</h3>
             <p>
-              Capture starts deliberately. Make sure everyone involved knows and
-              agrees before you record.
+              Recording only starts when you start it. Make sure everyone in the
+              room knows and agrees before you record.
             </p>
           </div>
           <div>

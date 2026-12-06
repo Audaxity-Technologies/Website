@@ -27,7 +27,7 @@ export function TeacherDashboard() {
               </p>
             </div>
             <div className="flex-1 min-w-[120px]">
-              <div className="text-3xl font-bold tracking-tight text-violet">
+              <div className="text-3xl font-bold tracking-tight text-steel">
                 +4%
               </div>
               <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-widest text-muted-foreground">
@@ -45,7 +45,7 @@ export function TeacherDashboard() {
           <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-muted-foreground mb-2">
             Pace vs. expected
           </p>
-          <div className="relative h-2 bg-cream-2 rounded-full overflow-hidden mb-2">
+          <div className="relative h-2 bg-cream rounded-full overflow-hidden mb-2">
             <div
               className="absolute inset-y-0 left-0 bg-ember rounded-full"
               style={{ width: "68%" }}
@@ -56,8 +56,8 @@ export function TeacherDashboard() {
             Marker = expected pace at Week 9 · Bar = actual coverage
           </p>
 
-          <div className="mt-4 border border-violet bg-violet-soft p-3.5 text-sm leading-relaxed">
-            <span className="font-semibold text-violet">
+          <div className="mt-4 border border-steel bg-steel-soft p-3.5 text-sm leading-relaxed">
+            <span className="font-semibold text-steel">
               Missed-topic alert.
             </span>{" "}
             "Cellular respiration" was scheduled for Week 7 but hasn't appeared
@@ -86,7 +86,7 @@ export function TeacherDashboard() {
             </li>
             <li className="flex justify-between items-center py-2.5 border-b border-border text-sm">
               <span>Cellular respiration</span>
-              <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-violet-soft text-violet px-2 py-1 rounded-full">
+              <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-steel-soft text-steel px-2 py-1 rounded-full">
                 Gap
               </span>
             </li>
@@ -98,7 +98,7 @@ export function TeacherDashboard() {
             </li>
             <li className="flex justify-between items-center py-2.5 text-sm">
               <span>ATP production</span>
-              <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-cream-2 text-muted-foreground px-2 py-1 rounded-full">
+              <span className="font-mono text-[0.625rem] uppercase tracking-widest bg-cream text-muted-foreground px-2 py-1 rounded-full">
                 Upcoming
               </span>
             </li>
