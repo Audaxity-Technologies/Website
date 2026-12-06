@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { PageHeader } from "@/components/site/blocks";
+import { ContactForm } from "@/components/site/ContactForm";
 
 const title = "Contact — Audaxity Technologies";
 const description =
-  "Reach Audaxity Technologies about Minutes, higher-education partnerships, or the intelligence platform.";
+  "Reach Audaxity Technologies about Minutes, the AI Wearable Band, higher-education partnerships, or the intelligence platform.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -20,10 +21,22 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const ROUTES = [
-  { label: "Minutes & institutions", value: "audaxitytechnologies@gmail.com" },
-  { label: "General", value: "audaxitytechnologies@gmail.com" },
-  { label: "Web", value: "audaxity.in" },
+const DIRECT = [
+  {
+    label: "Email",
+    value: "audaxitytechnologies@gmail.com",
+    href: "mailto:audaxitytechnologies@gmail.com",
+  },
+  {
+    label: "LinkedIn",
+    value: "Audaxity Technologies",
+    href: "https://www.linkedin.com/company/audaxity-technologies",
+  },
+  {
+    label: "GitHub",
+    value: "Audaxity-Technologies",
+    href: "https://github.com/Audaxity-Technologies",
+  },
 ];
 
 function ContactPage() {
@@ -31,30 +44,51 @@ function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Tell us what you're trying to make sense of."
-        intro="Departments, faculty and teams working with knowledge-heavy information are the people we most want to hear from."
+        title="Let’s talk about what you need."
+        intro="Ask about a Minutes pilot, share a use for the wearable concept, or start a conversation about working together."
       />
 
       <section className="shell pb-28">
-        <div className="grid gap-px border border-border bg-border md:grid-cols-3">
-          {ROUTES.map((r, i) => (
-            <Reveal key={r.label} delay={i * 70} className="bg-background p-8">
-              <p className="tech-label">{r.label}</p>
-              <a
-                href={r.value.includes("@") ? `mailto:${r.value}` : `https://${r.value}`}
-                className="mt-4 block font-display text-xl font-medium break-all transition-colors hover:text-signal"
-              >
-                {r.value}
-              </a>
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
+          <Reveal>
+            <ContactForm />
+          </Reveal>
+
+          <div>
+            <Reveal delay={100}>
+              <p className="tech-label">Direct</p>
             </Reveal>
-          ))}
+
+            <ul className="mt-5 grid gap-px border border-border bg-border">
+              {DIRECT.map((d, i) => (
+                <Reveal
+                  key={d.label}
+                  delay={140 + i * 60}
+                  as="li"
+                  className="bg-background p-5"
+                >
+                  <p className="tech-label">{d.label}</p>
+                  <a
+                    href={d.href}
+                    className="mt-2 block font-display text-base font-medium break-all transition-colors hover:text-signal"
+                    {...(d.href.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer noopener" }
+                      : {})}
+                  >
+                    {d.value}
+                  </a>
+                </Reveal>
+              ))}
+            </ul>
+
+            <Reveal delay={340}>
+              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+                Tell us who the product would help and what you want to do with
+                it. A few lines of context are enough to get started.
+              </p>
+            </Reveal>
+          </div>
         </div>
-        <Reveal delay={150}>
-          <p className="mt-10 max-w-xl text-sm text-muted-foreground">
-            We read everything. If you're a professor, a department head or a student who has felt
-            this problem first-hand, that context is more useful to us than a formal enquiry.
-          </p>
-        </Reveal>
       </section>
     </>
   );

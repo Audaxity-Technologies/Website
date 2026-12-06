@@ -12,7 +12,8 @@ const tagsByStage: Record<Stage, string[]> = {
 
 const captions: Record<Stage, string> = {
   capture: "Nothing structured yet — just what was said.",
-  understand: "AI is reading for who, what, and why — not yet deciding anything.",
+  understand:
+    "AI is reading for who, what, and why — not yet deciding anything.",
   structure: "The conversation is now a record someone could act on directly.",
   act: "This is the only stage where something actually happens in the world.",
 };
@@ -29,7 +30,7 @@ export function SolutionDemo() {
           setIsVisible(true);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
 
     if (containerRef.current) {
@@ -44,7 +45,10 @@ export function SolutionDemo() {
   };
 
   const activeTags = tagsByStage[activeStage];
-  const color = activeStage === "capture" || activeStage === "understand" ? "ember" : "violet";
+  const color =
+    activeStage === "capture" || activeStage === "understand"
+      ? "ember"
+      : "violet";
 
   return (
     <div ref={containerRef} className="max-w-4xl mx-auto">
@@ -61,11 +65,12 @@ export function SolutionDemo() {
               "rounded px-1 transition-all duration-350",
               activeTags.includes("blocker")
                 ? "bg-ember/18 shadow-[inset_0_0_0_1px_rgba(217,122,63,0.3)]"
-                : "bg-transparent shadow-none"
+                : "bg-transparent shadow-none",
             )}
             data-tag="blocker"
           >
-            Doctor said continue the BP tablet twice a day, morning and night, and get a blood test done before the next visit.
+            Doctor said continue the BP tablet twice a day, morning and night,
+            and get a blood test done before the next visit.
           </span>
         </div>
         <div>
@@ -75,7 +80,7 @@ export function SolutionDemo() {
               "rounded px-1 transition-all duration-350",
               activeTags.includes("deckupdate")
                 ? "bg-ember/18 shadow-[inset_0_0_0_1px_rgba(217,122,63,0.3)]"
-                : "bg-transparent shadow-none"
+                : "bg-transparent shadow-none",
             )}
             data-tag="deckupdate"
           >
@@ -89,7 +94,7 @@ export function SolutionDemo() {
               "rounded px-1 transition-all duration-350",
               activeTags.includes("friday")
                 ? "bg-ember/18 shadow-[inset_0_0_0_1px_rgba(217,122,63,0.3)]"
-                : "bg-transparent shadow-none"
+                : "bg-transparent shadow-none",
             )}
             data-tag="friday"
           >
@@ -100,7 +105,7 @@ export function SolutionDemo() {
               "rounded px-1 transition-all duration-350",
               activeTags.includes("trigger")
                 ? "bg-ember/18 shadow-[inset_0_0_0_1px_rgba(217,122,63,0.3)]"
-                : "bg-transparent shadow-none"
+                : "bg-transparent shadow-none",
             )}
             data-tag="trigger"
           >
@@ -118,73 +123,118 @@ export function SolutionDemo() {
         {/* Panel Header */}
         <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-border text-xs md:text-[12.5px] text-muted-foreground">
           <span className="w-1.5 h-1.5 rounded-full bg-ember" />
-          <strong className="text-foreground font-bold">Audaxity</strong> · same conversation, structured
-          <span className="ml-auto tracking-wide">Any conversation, structured</span>
+          <strong className="text-foreground font-bold">Audaxity</strong> · same
+          conversation, structured
+          <span className="ml-auto tracking-wide">
+            Any conversation, structured
+          </span>
         </div>
 
         {/* Tabs */}
         <div className="flex border-b border-border">
-          {(["capture", "understand", "structure", "act"] as Stage[]).map((stage) => (
-            <button
-              key={stage}
-              onClick={() => setStage(stage)}
-              className={cn(
-                "flex-1 text-center py-3 px-2 text-xs md:text-[13px] tracking-wide cursor-pointer border-b-2 transition-all duration-200 select-none",
-                activeStage === stage
-                  ? "text-foreground font-semibold border-ember"
-                  : "text-muted-foreground border-transparent"
-              )}
-            >
-              {stage.charAt(0).toUpperCase() + stage.slice(1)}
-            </button>
-          ))}
+          {(["capture", "understand", "structure", "act"] as Stage[]).map(
+            (stage) => (
+              <button
+                key={stage}
+                onClick={() => setStage(stage)}
+                className={cn(
+                  "flex-1 text-center py-3 px-2 text-xs md:text-[13px] tracking-wide cursor-pointer border-b-2 transition-all duration-200 select-none",
+                  activeStage === stage
+                    ? "text-foreground font-semibold border-ember"
+                    : "text-muted-foreground border-transparent",
+                )}
+              >
+                {stage.charAt(0).toUpperCase() + stage.slice(1)}
+              </button>
+            ),
+          )}
         </div>
 
         {/* Panel Body */}
         <div className="p-6 min-h-[240px]">
           {activeStage === "capture" && (
-            <div className={cn("text-[14.5px] leading-8", isVisible && "animate-in fade-in duration-400")}>
-              Just the phone call, written down as it happened — nothing left out, nothing understood yet.
+            <div
+              className={cn(
+                "text-[14.5px] leading-8",
+                isVisible && "animate-in fade-in duration-400",
+              )}
+            >
+              Just the phone call, written down as it happened — nothing left
+              out, nothing understood yet.
             </div>
           )}
 
           {activeStage === "understand" && (
-            <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-3.5", isVisible && "animate-in fade-in duration-400")}>
+            <div
+              className={cn(
+                "grid grid-cols-1 md:grid-cols-2 gap-3.5",
+                isVisible && "animate-in fade-in duration-400",
+              )}
+            >
               <div className="border border-border rounded-xl p-4 bg-[#EFE8D8]/30">
-                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">MEDICINE</div>
-                <div className="text-[14.5px] leading-6">BP tablet, twice a day — morning and night</div>
+                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">
+                  MEDICINE
+                </div>
+                <div className="text-[14.5px] leading-6">
+                  BP tablet, twice a day — morning and night
+                </div>
               </div>
               <div className="border border-border rounded-xl p-4 bg-[#EFE8D8]/30">
-                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">TEST NEEDED</div>
-                <div className="text-[14.5px] leading-6">Blood test, before the next visit</div>
+                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">
+                  TEST NEEDED
+                </div>
+                <div className="text-[14.5px] leading-6">
+                  Blood test, before the next visit
+                </div>
               </div>
               <div className="border border-border rounded-xl p-4 bg-[#EFE8D8]/30">
-                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">NEXT APPOINTMENT</div>
-                <div className="text-[14.5px] leading-6">Third Saturday of next month</div>
+                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">
+                  NEXT APPOINTMENT
+                </div>
+                <div className="text-[14.5px] leading-6">
+                  Third Saturday of next month
+                </div>
               </div>
               <div className="border border-border rounded-xl p-4 bg-[#EFE8D8]/30">
-                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">RESTRICTION</div>
-                <div className="text-[14.5px] leading-6">No salty food until the next visit</div>
+                <div className="text-[10.5px] tracking-widest font-bold mb-2 text-ember">
+                  RESTRICTION
+                </div>
+                <div className="text-[14.5px] leading-6">
+                  No salty food until the next visit
+                </div>
               </div>
             </div>
           )}
 
           {activeStage === "structure" && (
-            <div className={cn("border border-border rounded-xl p-5 md:p-6 bg-[#EFE8D8]/30", isVisible && "animate-in fade-in duration-400")}>
+            <div
+              className={cn(
+                "border border-border rounded-xl p-5 md:p-6 bg-[#EFE8D8]/30",
+                isVisible && "animate-in fade-in duration-400",
+              )}
+            >
               <div className="flex gap-3.5 py-2.5 border-b border-border text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">MEDICINE SCHEDULE</div>
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                  MEDICINE SCHEDULE
+                </div>
                 <div>BP tablet — 2x daily, morning & night</div>
               </div>
               <div className="flex gap-3.5 py-2.5 border-b border-border text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">TEST TO BOOK</div>
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                  TEST TO BOOK
+                </div>
                 <div>Blood test, before next appointment</div>
               </div>
               <div className="flex gap-3.5 py-2.5 border-b border-border text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">NEXT APPOINTMENT</div>
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                  NEXT APPOINTMENT
+                </div>
                 <div>3rd Saturday, next month</div>
               </div>
               <div className="flex gap-3.5 py-2.5 text-[14.5px]">
-                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">DIET NOTE</div>
+                <div className="min-w-[150px] text-[11px] tracking-widest font-bold text-violet pt-0.5">
+                  DIET NOTE
+                </div>
                 <div>Avoid salty food until then</div>
               </div>
             </div>
@@ -193,16 +243,25 @@ export function SolutionDemo() {
           {activeStage === "act" && (
             <div className={cn(isVisible && "animate-in fade-in duration-400")}>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">✓</div>
+                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  ✓
+                </div>
                 <div>Daily medicine reminder set — morning and night</div>
               </div>
               <div className="flex items-start gap-3 py-3 border-b border-border text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">✓</div>
+                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  ✓
+                </div>
                 <div>Blood test reminder added, a week before the visit</div>
               </div>
               <div className="flex items-start gap-3 py-3 text-[14.5px]">
-                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">✓</div>
-                <div>Appointment saved to the calendar — no more "which day was it again?"</div>
+                <div className="w-[18px] h-[18px] rounded-full bg-violet text-white text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  ✓
+                </div>
+                <div>
+                  Appointment saved to the calendar — no more "which day was it
+                  again?"
+                </div>
               </div>
             </div>
           )}

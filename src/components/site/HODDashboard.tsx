@@ -1,16 +1,16 @@
 export function HODDashboard() {
   const departments = [
-    { code: 'CS-201', percent: 81, color: '#B5501E', teacher: 'Prof. Iyer' },
-    { code: 'CS-304', percent: 74, color: '#D97A3F', teacher: 'Prof. Menon' },
-    { code: 'CS-402', percent: 68, color: '#E4A374', teacher: 'Prof. Rao' },
-    { code: 'CS-410', percent: 52, color: '#6B2FA8', teacher: 'Prof. Nair' },
-    { code: 'CS-115', percent: 45, color: '#8A4FC4', teacher: 'Prof. Das' },
+    { code: "CS-201", percent: 81, color: "#B5501E", teacher: "Prof. Iyer" },
+    { code: "CS-304", percent: 74, color: "#D97A3F", teacher: "Prof. Menon" },
+    { code: "CS-402", percent: 68, color: "#E4A374", teacher: "Prof. Rao" },
+    { code: "CS-410", percent: 52, color: "#6B2FA8", teacher: "Prof. Nair" },
+    { code: "CS-115", percent: 45, color: "#8A4FC4", teacher: "Prof. Das" },
   ];
 
   const rankings = [
-    { rank: 1, name: 'Prof. Iyer — CS-201', percent: 81 },
-    { rank: 2, name: 'Prof. Menon — CS-304', percent: 74 },
-    { rank: 3, name: 'Prof. Das — CS-115', percent: 45 },
+    { rank: 1, name: "Prof. Iyer — CS-201", percent: 81 },
+    { rank: 2, name: "Prof. Menon — CS-304", percent: 74 },
+    { rank: 3, name: "Prof. Das — CS-115", percent: 45 },
   ];
 
   return (
@@ -18,7 +18,9 @@ export function HODDashboard() {
       <div className="flex items-center justify-between border-b border-border px-5 py-3.5 font-mono text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-ember" />
-          <span className="font-semibold text-foreground">MINUTES · Dept. of Computer Science</span>
+          <span className="font-semibold text-foreground">
+            MINUTES · Dept. of Computer Science
+          </span>
         </span>
         <span>Semester progress heatmap</span>
       </div>
@@ -51,7 +53,7 @@ export function HODDashboard() {
               className="grid grid-cols-[24px_1fr_auto] gap-3 items-center py-2.5 border-b border-border text-sm last:border-b-0"
             >
               <span className="font-mono text-muted-foreground text-xs">
-                {String(item.rank).padStart(2, '0')}
+                {String(item.rank).padStart(2, "0")}
               </span>
               <div>
                 <span>{item.name}</span>
@@ -69,7 +71,8 @@ export function HODDashboard() {
       </div>
 
       <p className="border-t border-border py-3.5 text-center font-mono text-[0.625rem] text-muted-foreground tracking-wide uppercase opacity-70">
-        Interface shown is a product simulation · Minutes is currently in pilot development
+        Interface shown is a product simulation · Minutes is currently in pilot
+        development
       </p>
     </div>
   );

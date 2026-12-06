@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./experience.css";
 
 /*
  * AUDAXITY design system
@@ -212,8 +213,8 @@
 
 @utility tech-label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
@@ -233,6 +234,54 @@
 
 @utility rule-top {
   border-top: 1px solid var(--border);
+}
+
+/* ---------- Surface rhythm ----------
+ *
+ * One flat background for a whole page makes every section read the same
+ * weight. These are the three steps already in the palette — ivory, cream and
+ * white — plus one inverted band, so a page alternates tone without
+ * introducing a single new colour.
+ *
+ * `surface-deep` flips direction by theme on purpose: on the light theme the
+ * accent band goes near-black, and on the dark theme it lifts instead, since
+ * a darker band on a dark page would read as a hole rather than emphasis.
+ */
+
+@utility surface-cream {
+  background-color: var(--cream);
+}
+
+@utility surface-paper {
+  background-color: var(--paper);
+}
+
+@utility surface-deep {
+  background-color: var(--charcoal);
+
+  --foreground: oklch(0.965 0.012 71.5);
+  --muted-foreground: oklch(0.74 0.012 70);
+  --border: oklch(0.34 0.012 62);
+  --card: oklch(0.29 0.011 60);
+  --paper: oklch(0.29 0.011 60);
+  --cream: oklch(0.27 0.011 60);
+  --background: var(--charcoal);
+  --signal: oklch(0.68 0.13 48);
+
+  color: var(--foreground);
+
+  [data-theme="dark"] & {
+    background-color: oklch(0.26 0.01 65);
+
+    --foreground: oklch(0.94 0.008 75);
+    --muted-foreground: oklch(0.7 0.008 70);
+    --border: oklch(0.33 0.009 68);
+    --card: oklch(0.29 0.009 65);
+    --paper: oklch(0.29 0.009 65);
+    --cream: oklch(0.285 0.009 65);
+    --background: oklch(0.26 0.01 65);
+    --signal: oklch(0.63 0.13 45);
+  }
 }
 
 @utility hairline-grid {
@@ -747,15 +796,33 @@
 
 /* ---------- Motion ---------- */
 
+/*
+ * Reveal-on-scroll.
+ *
+ * The hidden state is applied only under `html.js`, a class set by a blocking
+ * script in the document head. Without JavaScript — and in the server-rendered
+ * HTML a crawler sees — content is visible by default rather than stuck at
+ * opacity 0. Because the class lands before first paint, there is no flash.
+ */
 @utility reveal {
-  opacity: 0;
-  transform: translateY(18px);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
 @utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+:root.js .reveal-in {
   opacity: 1;
   transform: none;
 }
@@ -1000,7 +1067,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .reveal {
+  .reveal,
+  :root.js .reveal {
     opacity: 1;
     transform: none;
   }

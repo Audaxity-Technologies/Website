@@ -1,13 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Reveal } from "@/components/site/Reveal";
-import { CTABand, PageHeader, Section, StatementGrid } from "@/components/site/blocks";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { CTABand, PageHeader, Section } from "@/components/site/blocks";
 import { GuidingPrinciples } from "@/components/site/GuidingPrinciples";
-import { SixPhaseRoadmap } from "@/components/site/SixPhaseRoadmap";
+import { StatusToken } from "@/components/live/StatusToken";
 
-const title = "About — Why Audaxity exists";
+const title = "About Audaxity — Make the conversation useful";
 const description =
-  "Audaxity Technologies builds AI systems that understand human knowledge before acting on it. Our philosophy, principles and how we work.";
-
+  "Audaxity Technologies is building conversation intelligence: Minutes for higher education, and a wearable capture concept paired with software for memory and reviewed actions.";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
@@ -15,79 +13,85 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AboutPage,
 });
-
 function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About"
-        title="An intelligence company, not an app company."
-        intro="Audaxity Technologies exists because the hardest part of applied AI is not generation — it is understanding the messy record humans actually produce, and doing something useful with it."
+        eyebrow="About Audaxity"
+        title="Good work starts in a conversation. We help it carry forward."
+        intro="Audaxity Technologies is an early-stage company building software that understands spoken knowledge and connects it to something people can use."
       />
-
-      <Section index="01" eyebrow="Why we exist">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="display-lg max-w-lg">
-              Software still expects humans to do the structuring.
-            </h2>
-          </Reveal>
-          <Reveal delay={100} className="space-y-5 self-end">
+      <Section eyebrow="Why we’re building this" tone="cream">
+        <div className="explanation-grid">
+          <h2 className="display-lg">
+            Too much context disappears when the conversation ends.
+          </h2>
+          <div className="space-y-5">
             <p className="lead">
-              Every organisation has the same silent tax: turning what happened into something a
-              system can use. Notes rewritten, decisions re-explained, context lost between the
-              conversation and the tool.
+              A teacher explains a difficult idea. A team agrees on the next
+              step. Someone makes a promise. The useful detail is there, but
+              turning it into a reliable record takes more work.
             </p>
             <p className="lead">
-              We think that translation layer should be machine work — and that it only becomes
-              trustworthy when the machine understands the domain, not just the words.
+              We’re building tools to keep that context: what was said, what it
+              connects to, and what needs someone’s attention. Human review
+              remains part of the process.
             </p>
-          </Reveal>
+          </div>
         </div>
       </Section>
-
-      <Section index="02" eyebrow="Principles">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl mb-14">What we won't compromise on.</h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <GuidingPrinciples />
-        </Reveal>
+      <Section eyebrow="How we work">
+        <h2 className="display-md mb-10">
+          The principles behind the products.
+        </h2>
+        <GuidingPrinciples />
       </Section>
-
-      <Section index="03" eyebrow="Where we are">
-        <Reveal>
-          <h2 className="display-lg max-w-3xl">Early, focused, and building in one domain.</h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <p className="lead mt-6">
-            Audaxity is an early-stage company. Minutes is in active development with higher
-            education as the first environment. We're not publishing customer counts or metrics we
-            haven't earned — if you want to see the work, ask us.
-          </p>
-        </Reveal>
+      <Section eyebrow="Our focus today" tone="cream">
+        <div className="build-status">
+          <div>
+            <StatusToken status="building" label="Pilot development" />
+            <h3>Minutes, starting in higher education.</h3>
+            <p className="text-muted-foreground">
+              Course context gives conversation intelligence a specific job:
+              make lectures more useful to students, teachers and departments.
+            </p>
+            <Link
+              to="/minutes"
+              className="mt-5 inline-block text-signal underline underline-offset-4"
+            >
+              Explore Minutes
+            </Link>
+          </div>
+          <div>
+            <StatusToken status="proposed" label="Hardware concept" />
+            <h3>A new way to capture a conversation.</h3>
+            <p className="text-muted-foreground">
+              The band explores a wrist-worn input for the same intelligence
+              software. Its phone-based software prototype comes first; hardware
+              development is deferred.
+            </p>
+            <Link
+              to="/products/ai-wearable"
+              className="mt-5 inline-block text-signal underline underline-offset-4"
+            >
+              Explore the band concept
+            </Link>
+          </div>
+        </div>
+        <p className="mt-10 max-w-2xl text-muted-foreground">
+          We publish development progress as it happens. There is no fixed
+          public launch date or hardware release schedule.
+        </p>
       </Section>
-
-      <Section index="04" eyebrow="Roadmap">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl mb-14">Where we're going.</h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <SixPhaseRoadmap />
-        </Reveal>
-      </Section>
-
       <CTABand
-        title="Want to see what we're building?"
-        body="We share progress directly with people working in higher education and knowledge-heavy teams."
+        title="Build with real needs in mind."
+        body="We want to hear from people who teach, learn and work through conversations. Tell us where the context gets lost."
         primary={{ to: "/contact", label: "Get in touch" }}
-        secondary={{ to: "/minutes", label: "Explore Minutes" }}
+        secondary={{ to: "/vision", label: "Our longer view" }}
       />
     </>
   );
