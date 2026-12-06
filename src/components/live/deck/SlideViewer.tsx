@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Clock, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, FileDown, X } from "lucide-react";
 import { VISUALS } from "./slide-visuals";
 import type { Deck } from "./deck-data";
 
@@ -119,6 +119,17 @@ export function SlideViewer({
             <span>
               <Clock size={13} aria-hidden /> {deck.length} min · {deck.room}{" "}
               students
+            </span>
+            {/*
+              Not a download on this site — there is no account to generate a
+              file against. It is here because "you get an editable .pptx,
+              not a PDF" is the thing teachers ask about first.
+            */}
+            <span
+              className="slide-export"
+              title="In the product this exports a .pptx you can edit"
+            >
+              <FileDown size={13} aria-hidden /> Exports as .pptx
             </span>
             <button type="button" onClick={onClose} aria-label="Close the deck">
               <X size={18} aria-hidden />

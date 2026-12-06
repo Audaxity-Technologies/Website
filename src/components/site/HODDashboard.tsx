@@ -1,287 +1,457 @@
 import { useState } from "react";
 
 /**
- * The department view.
+ * The department view, as charts rather than a table of percentages.
  *
- * The old version was a row of coloured tiles and a three-line ranking,
- * which showed a number per course and nothing a head of department could
- * act on. This one drills: department summary → a faculty member → the
- * classes they teach → how each one compares with where it should be in
- * week 9 of 12.
+ * A head of department has three questions, in this order: are we drifting,
+ * which course is worst, and who do I talk to. So the screen answers them in
+ * that order — a pace line for the whole department, a dumbbell chart
+ * ranking every course against where it should be, then the faculty list.
  *
- * The comparison is the point. A course at 68% is only good or bad once you
- * know what week it is.
+ * Charts are hand-drawn SVG rather than a chart library: they inherit the
+ * theme's colours exactly, cost nothing in bundle size, and these two shapes
+ * are simpler to draw than to configure.
  */
 
 type Course = {
   code: string;
   name: string;
+  faculty: string;
   /** Syllabus actually taught, from lecture transcripts. */
   taught: number;
-  /** Where the plan says it should be by now. */
+  /** Where the plan says it should be in week 9. */
   expected: number;
   held: number;
   planned: number;
 };
 
-type Faculty = {
-  id: string;
-  name: string;
-  courses: Course[];
-};
-
 const WEEK = 9;
 const TOTAL_WEEKS = 12;
 
-const FACULTY: Faculty[] = [
+const COURSES: Course[] = [
   {
-    id: "iyer",
-    name: "Prof. Iyer",
-    courses: [
-      {
-        code: "CS-201",
-        name: "Data structures",
-        taught: 81,
-        expected: 75,
-        held: 27,
-        planned: 27,
-      },
-      {
-        code: "CS-205",
-        name: "Discrete maths",
-        taught: 78,
-        expected: 75,
-        held: 26,
-        planned: 27,
-      },
-    ],
+    code: "CS-201",
+    name: "Data structures",
+    faculty: "Prof. Iyer",
+    taught: 81,
+    expected: 75,
+    held: 27,
+    planned: 27,
   },
   {
-    id: "menon",
-    name: "Prof. Menon",
-    courses: [
-      {
-        code: "CS-304",
-        name: "Operating systems",
-        taught: 74,
-        expected: 75,
-        held: 26,
-        planned: 27,
-      },
-    ],
+    code: "CS-205",
+    name: "Discrete maths",
+    faculty: "Prof. Iyer",
+    taught: 78,
+    expected: 75,
+    held: 26,
+    planned: 27,
   },
   {
-    id: "rao",
-    name: "Prof. Rao",
-    courses: [
-      {
-        code: "CS-402",
-        name: "Machine learning",
-        taught: 68,
-        expected: 75,
-        held: 27,
-        planned: 27,
-      },
-      {
-        code: "CS-404",
-        name: "Data mining",
-        taught: 71,
-        expected: 75,
-        held: 25,
-        planned: 27,
-      },
-    ],
+    code: "CS-304",
+    name: "Operating systems",
+    faculty: "Prof. Menon",
+    taught: 74,
+    expected: 75,
+    held: 26,
+    planned: 27,
   },
   {
-    id: "nair",
-    name: "Prof. Nair",
-    courses: [
-      {
-        code: "CS-410",
-        name: "Computer networks",
-        taught: 52,
-        expected: 75,
-        held: 24,
-        planned: 27,
-      },
-    ],
+    code: "CS-404",
+    name: "Data mining",
+    faculty: "Prof. Rao",
+    taught: 71,
+    expected: 75,
+    held: 25,
+    planned: 27,
   },
   {
-    id: "das",
-    name: "Prof. Das",
-    courses: [
-      {
-        code: "CS-115",
-        name: "Programming basics",
-        taught: 45,
-        expected: 75,
-        held: 19,
-        planned: 27,
-      },
-    ],
+    code: "CS-402",
+    name: "Machine learning",
+    faculty: "Prof. Rao",
+    taught: 68,
+    expected: 75,
+    held: 27,
+    planned: 27,
+  },
+  {
+    code: "CS-410",
+    name: "Computer networks",
+    faculty: "Prof. Nair",
+    taught: 52,
+    expected: 75,
+    held: 24,
+    planned: 27,
+  },
+  {
+    code: "CS-115",
+    name: "Programming basics",
+    faculty: "Prof. Das",
+    taught: 45,
+    expected: 75,
+    held: 19,
+    planned: 27,
   },
 ];
 
-const ALL = FACULTY.flatMap((f) => f.courses);
+/** Department average, week by week, against the plan. */
+const PACE: { week: number; planned: number; actual: number | null }[] = [
+  { week: 1, planned: 8, actual: 8 },
+  { week: 2, planned: 17, actual: 16 },
+  { week: 3, planned: 25, actual: 24 },
+  { week: 4, planned: 33, actual: 31 },
+  { week: 5, planned: 42, actual: 38 },
+  { week: 6, planned: 50, actual: 45 },
+  { week: 7, planned: 58, actual: 52 },
+  { week: 8, planned: 67, actual: 60 },
+  { week: 9, planned: 75, actual: 67 },
+  { week: 10, planned: 83, actual: null },
+  { week: 11, planned: 92, actual: null },
+  { week: 12, planned: 100, actual: null },
+];
 
-/** How far behind or ahead, in plain words. */
-function gapLabel(taught: number, expected: number) {
-  const diff = taught - expected;
-  if (diff >= 3)
-    return { text: `${diff} points ahead`, tone: "ahead" as const };
-  if (diff <= -10)
-    return { text: `${-diff} points behind`, tone: "behind" as const };
-  if (diff <= -3)
-    return { text: `${-diff} points behind`, tone: "watch" as const };
-  return { text: "On track", tone: "ok" as const };
+const FACULTY = [...new Set(COURSES.map((c) => c.faculty))];
+
+function gap(c: Course) {
+  return c.taught - c.expected;
 }
 
-const TONE_CLASS = {
-  ahead: "text-ember",
-  ok: "text-muted-foreground",
-  watch: "text-steel",
-  behind: "text-signal",
+function tone(d: number) {
+  if (d >= 3) return "ahead";
+  if (d <= -10) return "behind";
+  if (d <= -3) return "watch";
+  return "ok";
+}
+
+const TONE_TEXT: Record<string, string> = {
+  ahead: "ahead of plan",
+  ok: "on track",
+  watch: "slipping",
+  behind: "behind",
 };
 
-export function HODDashboard() {
-  const [openId, setOpenId] = useState("rao");
+/** Department pace: planned against actual, with the shortfall shaded. */
+function PaceChart() {
+  const W = 620;
+  const H = 190;
+  const padL = 34;
+  const padR = 12;
+  const padT = 14;
+  const padB = 28;
 
-  const deptTaught = Math.round(
-    ALL.reduce((sum, c) => sum + c.taught, 0) / ALL.length,
-  );
-  const held = ALL.reduce((sum, c) => sum + c.held, 0);
-  const planned = ALL.reduce((sum, c) => sum + c.planned, 0);
-  const behind = ALL.filter((c) => c.taught - c.expected <= -3).length;
+  const x = (week: number) =>
+    padL + ((week - 1) / (TOTAL_WEEKS - 1)) * (W - padL - padR);
+  const y = (pct: number) => padT + (1 - pct / 100) * (H - padT - padB);
+
+  const plannedPath = PACE.map(
+    (p, i) => `${i ? "L" : "M"} ${x(p.week)} ${y(p.planned)}`,
+  ).join(" ");
+  const done = PACE.filter((p) => p.actual !== null);
+  const actualPath = done
+    .map((p, i) => `${i ? "L" : "M"} ${x(p.week)} ${y(p.actual!)}`)
+    .join(" ");
+
+  // The gap between the two lines is the thing to notice.
+  const gapArea =
+    done
+      .map((p, i) => `${i ? "L" : "M"} ${x(p.week)} ${y(p.planned)}`)
+      .join(" ") +
+    " " +
+    [...done]
+      .reverse()
+      .map((p) => `L ${x(p.week)} ${y(p.actual!)}`)
+      .join(" ") +
+    " Z";
 
   return (
-    <div className="border border-border bg-background">
-      <div className="flex items-center justify-between border-b border-border px-5 py-3.5 font-mono text-xs text-muted-foreground">
-        <span className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-ember" />
-          <span className="font-semibold text-foreground">
-            MINUTES · Computer Science
-          </span>
-        </span>
-        <span>
+    <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img">
+      <title>
+        Department syllabus coverage by week. The plan reaches 75% by week 9;
+        actual coverage is 67%.
+      </title>
+
+      {[0, 25, 50, 75, 100].map((v) => (
+        <g key={v}>
+          <line
+            x1={padL}
+            y1={y(v)}
+            x2={W - padR}
+            y2={y(v)}
+            stroke="var(--border)"
+            strokeWidth="1"
+          />
+          <text
+            x={padL - 8}
+            y={y(v) + 3}
+            textAnchor="end"
+            fontSize="9"
+            fill="var(--muted-foreground)"
+            fontFamily="var(--font-mono)"
+          >
+            {v}
+          </text>
+        </g>
+      ))}
+
+      <path d={gapArea} fill="var(--ember-soft)" />
+      <path
+        d={plannedPath}
+        fill="none"
+        stroke="var(--muted-foreground)"
+        strokeWidth="1.25"
+        strokeDasharray="4 4"
+      />
+      <path d={actualPath} fill="none" stroke="var(--signal)" strokeWidth="2" />
+
+      {done.map((p) => (
+        <circle
+          key={p.week}
+          cx={x(p.week)}
+          cy={y(p.actual!)}
+          r="2.5"
+          fill="var(--signal)"
+        />
+      ))}
+
+      {/* Today */}
+      <line
+        x1={x(WEEK)}
+        y1={padT}
+        x2={x(WEEK)}
+        y2={H - padB}
+        stroke="var(--foreground)"
+        strokeWidth="1"
+      />
+      <text
+        x={x(WEEK)}
+        y={padT - 3}
+        textAnchor="middle"
+        fontSize="8.5"
+        fill="var(--foreground)"
+        fontFamily="var(--font-mono)"
+      >
+        NOW
+      </text>
+
+      {PACE.filter((p) => p.week % 2 === 1).map((p) => (
+        <text
+          key={p.week}
+          x={x(p.week)}
+          y={H - 10}
+          textAnchor="middle"
+          fontSize="9"
+          fill="var(--muted-foreground)"
+          fontFamily="var(--font-mono)"
+        >
+          W{p.week}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/** Each course: where it should be, where it is, and the distance between. */
+function GapChart({ onPick }: { onPick: (c: Course) => void }) {
+  const sorted = [...COURSES].sort((a, b) => gap(a) - gap(b));
+  const rowH = 30;
+  const W = 620;
+  const padL = 150;
+  const padR = 46;
+  const H = sorted.length * rowH + 26;
+  const x = (pct: number) => padL + (pct / 100) * (W - padL - padR);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img">
+      <title>
+        Every course against its week 9 target. Programming basics is furthest
+        behind at 45% against a 75% target.
+      </title>
+
+      {[0, 25, 50, 75, 100].map((v) => (
+        <line
+          key={v}
+          x1={x(v)}
+          y1="16"
+          x2={x(v)}
+          y2={H - 14}
+          stroke="var(--border)"
+          strokeDasharray={v === 75 ? "0" : "2 4"}
+          strokeWidth={v === 75 ? 1.25 : 1}
+        />
+      ))}
+      <text
+        x={x(75)}
+        y="10"
+        textAnchor="middle"
+        fontSize="8.5"
+        fill="var(--foreground)"
+        fontFamily="var(--font-mono)"
+      >
+        TARGET
+      </text>
+
+      {sorted.map((c, i) => {
+        const cy = 30 + i * rowH;
+        const d = gap(c);
+        const t = tone(d);
+        const colour =
+          t === "behind"
+            ? "var(--signal)"
+            : t === "watch"
+              ? "var(--steel)"
+              : "var(--ember)";
+        return (
+          <g key={c.code} className="gap-row" onClick={() => onPick(c)}>
+            <text x="0" y={cy + 3} fontSize="10.5" fill="var(--foreground)">
+              {c.name}
+            </text>
+            <text
+              x="0"
+              y={cy + 14}
+              fontSize="8.5"
+              fill="var(--muted-foreground)"
+              fontFamily="var(--font-mono)"
+            >
+              {c.code} · {c.faculty}
+            </text>
+
+            {/* The distance from target to actual. */}
+            <line
+              x1={x(c.expected)}
+              y1={cy}
+              x2={x(c.taught)}
+              y2={cy}
+              stroke={colour}
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              opacity="0.5"
+            />
+            <circle
+              cx={x(c.expected)}
+              cy={cy}
+              r="3.5"
+              fill="var(--background)"
+              stroke="var(--muted-foreground)"
+              strokeWidth="1.25"
+            />
+            <circle cx={x(c.taught)} cy={cy} r="5" fill={colour} />
+
+            <text
+              x={W - 6}
+              y={cy + 3}
+              textAnchor="end"
+              fontSize="10"
+              fill={colour}
+              fontFamily="var(--font-mono)"
+            >
+              {d > 0 ? `+${d}` : d}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function HODDashboard() {
+  const [openFaculty, setOpenFaculty] = useState<string | null>(null);
+
+  const deptTaught = Math.round(
+    COURSES.reduce((s, c) => s + c.taught, 0) / COURSES.length,
+  );
+  const held = COURSES.reduce((s, c) => s + c.held, 0);
+  const planned = COURSES.reduce((s, c) => s + c.planned, 0);
+  const behind = COURSES.filter((c) => gap(c) <= -3).length;
+
+  return (
+    <div className="demo-window">
+      <div className="demo-toolbar">
+        <strong>Minutes · Computer Science</strong>
+        <span className="text-muted-foreground">
           Week {WEEK} of {TOTAL_WEEKS}
         </span>
       </div>
 
-      {/* Department summary: the three numbers a HOD opens this for. */}
-      <div className="grid gap-px border-b border-border bg-border sm:grid-cols-3">
-        <div className="bg-background p-5">
-          <p className="font-mono text-[0.6875rem] tracking-widest text-muted-foreground uppercase">
-            Classes held
+      <div className="cal-summary">
+        <div>
+          <p className="section-label">Classes held</p>
+          <p className="cal-stat">
+            {held} <span>/ {planned}</span>
           </p>
-          <p className="mt-2 text-2xl font-bold tracking-tight">
-            {held} <span className="text-muted-foreground">/ {planned}</span>
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Attendance registers
-          </p>
+          <p className="hod-sub">Attendance registers</p>
         </div>
-        <div className="bg-background p-5">
-          <p className="font-mono text-[0.6875rem] tracking-widest text-signal uppercase">
-            Syllabus actually taught
-          </p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-signal">
-            {deptTaught}%
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            From lecture transcripts
-          </p>
+        <div>
+          <p className="section-label text-signal">Syllabus taught</p>
+          <p className="cal-stat text-signal">{deptTaught}%</p>
+          <p className="hod-sub">From lecture transcripts</p>
         </div>
-        <div className="bg-background p-5">
-          <p className="font-mono text-[0.6875rem] tracking-widest text-muted-foreground uppercase">
-            Courses behind
+        <div>
+          <p className="section-label">Courses behind</p>
+          <p className="cal-stat">
+            {behind} <span>of {COURSES.length}</span>
           </p>
-          <p className="mt-2 text-2xl font-bold tracking-tight">
-            {behind}{" "}
-            <span className="text-muted-foreground">of {ALL.length}</span>
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Against the week {WEEK} plan
-          </p>
+          <p className="hod-sub">Against the week {WEEK} plan</p>
         </div>
       </div>
 
-      {/* Faculty, each opening to the classes they teach. */}
-      <div>
-        {FACULTY.map((f) => {
-          const open = openId === f.id;
-          const avg = Math.round(
-            f.courses.reduce((s, c) => s + c.taught, 0) / f.courses.length,
-          );
-          const worst = Math.min(
-            ...f.courses.map((c) => c.taught - c.expected),
-          );
-          const tone = gapLabel(avg, 75).tone;
+      <div className="hod-charts">
+        <section>
+          <p className="section-label">Are we drifting?</p>
+          <PaceChart />
+          <p className="chart-key">
+            <span className="key-line is-actual" /> taught
+            <span className="key-line is-planned" /> planned
+            <span className="key-swatch" /> the shortfall
+          </p>
+        </section>
 
+        <section>
+          <p className="section-label">Which course needs attention?</p>
+          <GapChart onPick={(c) => setOpenFaculty(c.faculty)} />
+          <p className="chart-key">
+            <span className="key-dot is-hollow" /> week {WEEK} target
+            <span className="key-dot" /> actually taught
+          </p>
+        </section>
+      </div>
+
+      {/* Then the people. */}
+      <div className="hod-faculty">
+        <p className="section-label">Who to talk to</p>
+        {FACULTY.map((f) => {
+          const mine = COURSES.filter((c) => c.faculty === f);
+          const worst = Math.min(...mine.map(gap));
+          const open = openFaculty === f;
           return (
-            <div key={f.id} className="border-b border-border last:border-b-0">
+            <div key={f}>
               <button
                 type="button"
-                onClick={() => setOpenId(open ? "" : f.id)}
                 aria-expanded={open}
-                className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-cream"
+                onClick={() => setOpenFaculty(open ? null : f)}
               >
-                <span
-                  aria-hidden
-                  className={`font-mono text-xs transition-transform ${open ? "rotate-90" : ""}`}
-                >
+                <span aria-hidden className={open ? "is-open" : undefined}>
                   ›
                 </span>
-                <span className="flex-1 text-sm font-medium">{f.name}</span>
-                <span className="font-mono text-xs text-muted-foreground">
-                  {f.courses.length} course{f.courses.length > 1 ? "s" : ""}
+                <span className="hod-name">{f}</span>
+                <span className="hod-count">
+                  {mine.length} course{mine.length > 1 ? "s" : ""}
                 </span>
-                <span className="w-28 text-right font-mono text-xs">
-                  <span className={TONE_CLASS[worst <= -10 ? "behind" : tone]}>
-                    {avg}% taught
-                  </span>
+                <span className={`hod-tone is-${tone(worst)}`}>
+                  {TONE_TEXT[tone(worst)]}
                 </span>
               </button>
-
               {open && (
-                <ul className="bg-cream px-5 pb-4">
-                  {f.courses.map((c) => {
-                    const gap = gapLabel(c.taught, c.expected);
-                    return (
-                      <li key={c.code} className="py-3">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <span className="text-sm">
-                            <span className="font-mono text-xs text-muted-foreground">
-                              {c.code}
-                            </span>{" "}
-                            {c.name}
-                          </span>
-                          <span
-                            className={`font-mono text-[0.6875rem] tracking-wide uppercase ${TONE_CLASS[gap.tone]}`}
-                          >
-                            {gap.text}
-                          </span>
-                        </div>
-
-                        {/* Taught against the expected mark for this week. */}
-                        <div className="relative mt-2 h-2 overflow-hidden rounded-full bg-border">
-                          <div
-                            className="absolute inset-y-0 left-0 rounded-full bg-signal"
-                            style={{ width: `${c.taught}%` }}
-                          />
-                          <div
-                            className="absolute inset-y-0 w-px bg-foreground"
-                            style={{ left: `${c.expected}%` }}
-                            aria-hidden
-                          />
-                        </div>
-
-                        <p className="mt-1.5 font-mono text-[0.625rem] text-muted-foreground">
-                          {c.taught}% taught · {c.held} of {c.planned} classes
-                          held · marker shows the week {WEEK} target
-                        </p>
-                      </li>
-                    );
-                  })}
+                <ul>
+                  {mine.map((c) => (
+                    <li key={c.code}>
+                      <span>
+                        <strong>{c.name}</strong> {c.code}
+                      </span>
+                      <span className="hod-numbers">
+                        {c.taught}% taught · {c.held}/{c.planned} classes
+                      </span>
+                    </li>
+                  ))}
                 </ul>
               )}
             </div>
@@ -289,8 +459,9 @@ export function HODDashboard() {
         })}
       </div>
 
-      <p className="border-t border-border py-3.5 text-center font-mono text-[0.625rem] tracking-wide text-muted-foreground uppercase opacity-70">
-        Example screen with sample department data
+      <p className="demo-caption">
+        Example screen with sample department data. Select a course to see who
+        teaches it.
       </p>
     </div>
   );

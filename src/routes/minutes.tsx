@@ -5,6 +5,7 @@ import { MinutesScene } from "@/components/site/MinutesScene";
 import { MasterCaptureOverview } from "@/components/site/MasterCaptureOverview";
 import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
 import { StudentNotes } from "@/components/live/deck/StudentNotes";
+import { WhatElse } from "@/components/live/deck/WhatElse";
 import { HODDashboard } from "@/components/site/HODDashboard";
 import { SyllabusToDeck } from "@/components/live/SyllabusToDeck";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
@@ -126,6 +127,18 @@ function MinutesPage() {
         </div>
         <div className="mt-10">
           <HODDashboard />
+        </div>
+      </Section>
+
+      <Section eyebrow="What else it does" tone="cream">
+        <div className="explanation-grid">
+          <h2 className="display-lg">The parts that surprise people.</h2>
+          <p className="lead">
+            All of this is built and running today. Open any one of them.
+          </p>
+        </div>
+        <div className="mt-10">
+          <WhatElse />
         </div>
       </Section>
 
