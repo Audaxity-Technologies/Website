@@ -3,8 +3,8 @@ import { ogImage } from "@/lib/seo";
 import { Section } from "@/components/site/blocks";
 import { MinutesScene } from "@/components/site/MinutesScene";
 import { MasterCaptureOverview } from "@/components/site/MasterCaptureOverview";
-import { WeeklyPlanner } from "@/components/site/WeeklyPlanner";
-import { RAGChatbot } from "@/components/site/RAGChatbot";
+import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
+import { StudentNotes } from "@/components/live/deck/StudentNotes";
 import { HODDashboard } from "@/components/site/HODDashboard";
 import { SyllabusToDeck } from "@/components/live/SyllabusToDeck";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
@@ -91,14 +91,14 @@ function MinutesPage() {
       {/* Each audience gets the real screen, not a summary of it. */}
       <Section eyebrow="For teachers" tone="paper">
         <div className="explanation-grid">
-          <h2 className="display-lg">See your whole semester at once.</h2>
+          <h2 className="display-lg">Click a week. The class is ready.</h2>
           <p className="lead">
-            Every week has a plan and a set of slides. Click any week to see
-            what was taught, what is left, and what the students did with it.
+            Your whole semester on one screen. Click any week to open the slides
+            for that class, with the notes on what to say.
           </p>
         </div>
         <div className="mt-10">
-          <WeeklyPlanner />
+          <SemesterCalendar />
         </div>
       </Section>
 
@@ -106,12 +106,12 @@ function MinutesPage() {
         <div className="explanation-grid">
           <h2 className="display-lg">Ask the class you missed.</h2>
           <p className="lead">
-            Answers come from your own lectures, and every answer says which
-            lecture it came from. Try one of the questions.
+            Notes, the diagram from the board, flashcards, and the slides
+            themselves. Every answer says which class it came from.
           </p>
         </div>
         <div className="mt-10">
-          <RAGChatbot />
+          <StudentNotes />
         </div>
       </Section>
 

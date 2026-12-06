@@ -1287,3 +1287,872 @@ h4 {
   font-size: 0.75rem;
   color: var(--muted-foreground);
 }
+
+/* --- Slide viewer -------------------------------------------------------- */
+
+.slide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 3vw, 2rem);
+  background: #0b0a09d9;
+  backdrop-filter: blur(3px);
+}
+
+.slide-viewer {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  box-shadow: 0 40px 90px -40px #000000cc;
+}
+
+.slide-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--paper) 72%, var(--background));
+}
+
+.slide-viewer-bar h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.slide-viewer-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.slide-viewer-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.slide-viewer-meta button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--foreground);
+}
+
+.slide-viewer-meta button:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.slide-viewer-body {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  overflow: auto;
+}
+
+@media (min-width: 52rem) {
+  .slide-viewer-body {
+    grid-template-columns: 1.55fr 1fr;
+  }
+}
+
+.slide-stage {
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  padding: 1.25rem;
+}
+
+/* The slide is deliberately 16:9-ish and plain, like a projector slide. */
+.slide-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  min-height: 19rem;
+}
+
+.slide-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.slide-canvas h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.slide-figure {
+  width: 100%;
+  height: auto;
+  max-height: 14rem;
+  margin: 0.25rem 0;
+}
+
+.slide-canvas ul {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.slide-canvas li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.slide-canvas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.4rem;
+  height: 1px;
+  background: var(--signal);
+}
+
+.slide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.slide-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--foreground);
+}
+
+.slide-controls button:hover:not(:disabled) {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.slide-controls button:disabled {
+  opacity: 0.4;
+}
+
+.slide-notes {
+  background: var(--cream);
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+.slide-say {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.slide-timing,
+.slide-ref {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+}
+
+.slide-ref {
+  display: block;
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+
+.slide-rail {
+  display: flex;
+  gap: 1px;
+  overflow-x: auto;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+}
+
+.slide-rail button {
+  flex: 1 0 auto;
+  min-width: 8.5rem;
+  max-width: 12rem;
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+  background: var(--background);
+}
+
+.slide-rail button span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  margin-bottom: 0.2rem;
+}
+
+.slide-rail button:hover {
+  background: var(--cream);
+  color: var(--foreground);
+}
+
+.slide-rail button.is-active {
+  background: var(--ember-soft);
+  color: var(--foreground);
+  box-shadow: inset 0 2px 0 var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-overlay {
+    backdrop-filter: none;
+  }
+}
+
+/* --- Semester calendar --------------------------------------------------- */
+
+.cal-summary {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 42rem) {
+  .cal-summary {
+    grid-template-columns: auto auto 1fr;
+  }
+}
+
+.cal-summary > div {
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+}
+
+.cal-stat {
+  margin-top: 0.3rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.cal-stat span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.cal-progress {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cal-track {
+  position: relative;
+  height: 0.5rem;
+  margin-top: 0.6rem;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: visible;
+}
+
+.cal-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--signal);
+}
+
+/* Where the plan says the course should be by now. */
+.cal-target {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--foreground);
+}
+
+.cal-hint {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--muted-foreground);
+}
+
+.cal-grid {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--border);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .cal-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 60rem) {
+  .cal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cal-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  min-height: 7.75rem;
+  padding: 0.9rem;
+  text-align: left;
+  background: var(--paper);
+  transition:
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.cal-cell:hover,
+.cal-cell:focus-visible {
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px var(--signal);
+}
+
+.cal-week {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.cal-topic {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.cal-unit {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.cal-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--muted-foreground);
+}
+
+/* Status is carried by a left edge, so colour is never the only signal. */
+.cal-cell.is-taught {
+  box-shadow: inset 3px 0 0 var(--ember);
+}
+
+.cal-cell.is-next {
+  background: var(--ember-soft);
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+.cal-cell.is-planned {
+  box-shadow: inset 3px 0 0 var(--border);
+}
+
+.cal-cell.is-planned .cal-topic {
+  color: var(--muted-foreground);
+}
+
+.cal-flag {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cal-flag.is-warn {
+  background: transparent;
+  border: 1px solid var(--steel);
+  color: var(--steel);
+}
+
+/* --- Student notes ------------------------------------------------------- */
+
+.notes-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--paper) 76%, var(--background));
+}
+
+.notes-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.notes-tabs button[aria-selected="true"] {
+  background: var(--paper);
+  color: var(--foreground);
+  box-shadow: 0 1px 4px #0000000f;
+}
+
+.notes-tabs button:hover {
+  color: var(--foreground);
+}
+
+.notes-deck-link {
+  margin-left: auto;
+  color: var(--signal) !important;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.notes-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.notes-body h5 {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.notes-body p {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.notes-body .slide-figure {
+  margin-top: 1.25rem;
+  max-height: 12rem;
+}
+
+.notes-figure-note {
+  font-family: var(--font-mono);
+  font-size: 0.625rem !important;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.notes-list {
+  margin-top: 0.7rem;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.notes-quote {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--signal);
+  background: var(--ember-soft);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.notes-quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+}
+
+.notes-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .notes-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.notes-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 9rem;
+  padding: 1rem;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.notes-card:hover {
+  border-color: var(--signal);
+}
+
+.notes-card-q {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.notes-card-a {
+  margin-top: auto;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.notes-card[aria-expanded="true"] .notes-card-a {
+  color: var(--foreground);
+}
+
+/* --- Legal pages --------------------------------------------------------- */
+
+.legal-body {
+  max-width: 44rem;
+}
+
+.legal-body h2 {
+  margin-top: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.legal-body h2:first-child {
+  margin-top: 0;
+}
+
+.legal-body p {
+  margin-top: 0.8rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+.legal-body a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-updated {
+  margin-top: 3rem !important;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* --- Hero machine -------------------------------------------------------- */
+
+.machine {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.1rem;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  box-shadow: var(--panel-shadow);
+}
+
+.machine-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.machine-tabs button {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  border: 1px solid transparent;
+}
+
+.machine-tabs button[aria-selected="true"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.machine-where {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.machine-said {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--cream);
+}
+
+.machine-said p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.machine-mic {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--paper);
+}
+
+/* The track: four stops, filling left to right. */
+.machine-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0 0 0.2rem;
+  list-style: none;
+}
+
+.machine-track::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 0.32rem;
+  height: 1px;
+  background: var(--border);
+}
+
+.machine-track li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.machine-pip {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--border);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.machine-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  transition: color 0.35s ease;
+}
+
+.machine-track li.is-done .machine-pip,
+.machine-track li.is-live .machine-pip {
+  background: var(--signal);
+  box-shadow: 0 0 0 1px var(--signal);
+}
+
+.machine-track li.is-live .machine-pip {
+  transform: scale(1.3);
+}
+
+.machine-track li.is-done .machine-label,
+.machine-track li.is-live .machine-label {
+  color: var(--foreground);
+}
+
+.machine-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  min-height: 1.9rem;
+  list-style: none;
+}
+
+.machine-found li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.machine-found li[data-shown="yes"] {
+  opacity: 1;
+  transform: none;
+  border-color: color-mix(in oklab, var(--signal) 40%, var(--border));
+  color: var(--foreground);
+}
+
+/* The gate. Dimmed until the work is ready, then it waits for a person. */
+.machine-gate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.5rem;
+  opacity: 0.5;
+  transition:
+    opacity 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+.machine-gate.is-ready {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--signal);
+  background: var(--ember-soft);
+}
+
+.machine-action {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.machine-note {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--muted-foreground);
+}
+
+.machine-gate button {
+  flex: 0 0 auto;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--signal);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.machine-gate button:disabled {
+  background: var(--border);
+  color: var(--muted-foreground);
+}
+
+.machine-approved {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--signal);
+}
+
+.machine-replay {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.machine-replay:hover {
+  color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine-found li,
+  .machine-pip,
+  .machine-gate {
+    transition: none;
+  }
+}

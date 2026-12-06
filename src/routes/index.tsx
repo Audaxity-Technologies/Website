@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCheck, Quote, ShieldCheck } from "lucide-react";
 import { CTABand, Section } from "@/components/site/blocks";
-import { ConversationToStructure } from "@/components/live/ConversationToStructure";
+import { HeroMachine } from "@/components/live/HeroMachine";
 import { ProductTiles } from "@/components/live/ProductTiles";
 
 const title = "Audaxity — Turn conversations into knowledge and action";
@@ -54,7 +54,7 @@ function Home() {
               design — only its app is built.
             </p>
           </div>
-          <ConversationToStructure />
+          <HeroMachine />
         </div>
       </header>
 

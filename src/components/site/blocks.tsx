@@ -199,9 +199,11 @@ export function Footer() {
     {
       title: "More",
       links: [
-        { to: "/trust", label: "Trust & privacy" },
+        { to: "/trust", label: "Trust & recording" },
         { to: "/changelog", label: "Build log" },
         { to: "/contact", label: "Get in touch" },
+        { to: "/privacy", label: "Privacy" },
+        { to: "/terms", label: "Terms" },
       ],
     },
   ];

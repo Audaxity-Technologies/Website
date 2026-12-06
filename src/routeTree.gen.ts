@@ -15,6 +15,8 @@ import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MinutesRouteImport } from './routes/minutes'
 import { Route as PlatformRouteImport } from './routes/platform'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrustRouteImport } from './routes/trust'
 import { Route as VisionRouteImport } from './routes/vision'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -50,6 +52,16 @@ const PlatformRoute = PlatformRouteImport.update({
   path: '/platform',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrustRoute = TrustRouteImport.update({
   id: '/trust',
   path: '/trust',
@@ -78,6 +90,8 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/minutes': typeof MinutesRoute
   '/platform': typeof PlatformRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
   '/vision': typeof VisionRoute
   '/products/ai-wearable': typeof ProductsAiWearableRoute
@@ -90,6 +104,8 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/minutes': typeof MinutesRoute
   '/platform': typeof PlatformRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
   '/vision': typeof VisionRoute
   '/products/ai-wearable': typeof ProductsAiWearableRoute
@@ -103,6 +119,8 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/minutes': typeof MinutesRoute
   '/platform': typeof PlatformRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
   '/vision': typeof VisionRoute
   '/products/ai-wearable': typeof ProductsAiWearableRoute
@@ -117,6 +135,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/minutes'
     | '/platform'
+    | '/privacy'
+    | '/terms'
     | '/trust'
     | '/vision'
     | '/products/ai-wearable'
@@ -129,6 +149,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/minutes'
     | '/platform'
+    | '/privacy'
+    | '/terms'
     | '/trust'
     | '/vision'
     | '/products/ai-wearable'
@@ -141,6 +163,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/minutes'
     | '/platform'
+    | '/privacy'
+    | '/terms'
     | '/trust'
     | '/vision'
     | '/products/ai-wearable'
@@ -154,6 +178,8 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   MinutesRoute: typeof MinutesRoute
   PlatformRoute: typeof PlatformRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   TrustRoute: typeof TrustRoute
   VisionRoute: typeof VisionRoute
   ProductsAiWearableRoute: typeof ProductsAiWearableRoute
@@ -204,6 +230,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trust': {
       id: '/trust'
       path: '/trust'
@@ -242,6 +282,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   MinutesRoute: MinutesRoute,
   PlatformRoute: PlatformRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   TrustRoute: TrustRoute,
   VisionRoute: VisionRoute,
   ProductsAiWearableRoute: ProductsAiWearableRoute,
