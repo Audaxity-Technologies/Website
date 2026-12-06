@@ -59,45 +59,66 @@ function AboutPage() {
           </p>
         </div>
 
-        <div className="build-status mt-10">
-          <div>
-            <p className="section-label">Co-founder · CEO</p>
-            <h3>Pulkit Taneja</h3>
-            <p className="text-muted-foreground">
-              Works on the product and the people it is for: teachers,
-              departments and the first pilot institutions.
-            </p>
-            <a
-              href="https://www.linkedin.com/company/audaxity-technologies"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="mt-5 inline-block text-signal underline underline-offset-4"
-            >
-              Connect on LinkedIn
-            </a>
-          </div>
-          <div>
-            <p className="section-label">Co-founder · CTO</p>
-            <h3>Manan Dudeja</h3>
-            <p className="text-muted-foreground">
-              Builds the pipeline underneath both products: capture,
-              understanding, memory and the approval gate in front of any
-              action.
-            </p>
-            <a
-              href="https://github.com/Audaxity-Technologies"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="mt-5 inline-block text-signal underline underline-offset-4"
-            >
-              See the work on GitHub
-            </a>
-          </div>
-        </div>
+        <ul className="team-grid mt-10">
+          {[
+            {
+              name: "Pulkit Taneja",
+              role: "Co-founder · CEO",
+              photo: "/team/pulkit-taneja.jpg",
+              bio: "Works on the product and the people it is for: teachers, departments and the first colleges we pilot with.",
+              href: "https://www.linkedin.com/in/pulkit-taneja-627437366/",
+            },
+            {
+              name: "Manan Dudeja",
+              role: "Co-founder · CTO",
+              photo: "/team/manan-dudeja.jpg",
+              bio: "Builds what sits underneath both products: recording, understanding, memory, and the approval step before anything happens.",
+              href: "https://linkedin.com/in/dudejamanan",
+            },
+          ].map((f) => (
+            <li key={f.name} className="team-card">
+              <img
+                className="team-photo"
+                src={f.photo}
+                alt={`${f.name}, ${f.role.replace("·", "and")}`}
+                width="96"
+                height="96"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <p className="section-label">{f.role}</p>
+                <h3>{f.name}</h3>
+                <p className="text-muted-foreground">{f.bio}</p>
+                <a
+                  href={f.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-4 inline-block text-signal underline underline-offset-4"
+                >
+                  Connect on LinkedIn
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
 
-        <p className="mt-10 max-w-2xl text-muted-foreground">
-          Audaxity Technologies is incubated at V-NEST, VIT Chennai.
-        </p>
+        {/*
+          The V-NEST mark ships as a transparent alpha mask rather than the
+          original navy-on-white JPEG, so CSS paints it in the current text
+          colour and it works on ivory and on near-black from one file.
+        */}
+        <div className="incubator mt-12">
+          <span
+            className="vnest-mark"
+            role="img"
+            aria-label="V-NEST, VIT Chennai Startup and Research Foundation"
+          />
+          <p className="text-muted-foreground">
+            Audaxity Technologies is incubated at V-NEST, the startup and
+            research foundation at VIT Chennai.
+          </p>
+        </div>
       </Section>
 
       <Section eyebrow="How we work">
