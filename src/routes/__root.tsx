@@ -14,6 +14,10 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/blocks";
 import { DesignPreview } from "../components/site/DesignPreview";
+import { SmoothScroll } from "../components/live/SmoothScroll";
+
+const FONT_HREF =
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";
 
 function NotFoundComponent() {
   return (
@@ -108,10 +112,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           href: "https://fonts.gstatic.com",
           crossOrigin: "anonymous",
         },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
-        },
         { rel: "icon", href: "/logo_ico_dark.ico", type: "image/x-icon" },
       ],
     }),
@@ -133,6 +133,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
  */
 const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme: dark)').matches;d.setAttribute('data-theme',s==='dark'||(!s&&p)?'dark':'light');var q=new URLSearchParams(location.search).get('design');var v=q||localStorage.getItem('audaxity-design');d.setAttribute('data-design',v==='blue'?'blue':'original');if(q)localStorage.setItem('audaxity-design',d.getAttribute('data-design'))}catch(e){d.setAttribute('data-theme','light');d.setAttribute('data-design','original')}})();`;
 
+/*
+ * Loads the font stylesheet without blocking the first paint.
+ *
+ * As an ordinary <link rel="stylesheet"> it held rendering for about 1.2 s on
+ * a throttled connection — a third-party round trip standing between the
+ * visitor and any content at all. Appending it with media="print" makes the
+ * browser fetch it at low priority without blocking, and the onload swap
+ * applies it the moment it lands. The URL already carries `display=swap`, so
+ * text paints immediately in the fallback stack and reflows once.
+ */
+const FONT_SCRIPT = `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(
+  FONT_HREF,
+)};l.media='print';l.onload=function(){this.media='all';this.onload=null};document.head.appendChild(l)})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   /*
    * The boot script sets `class` and `data-theme` on <html> before React
@@ -144,6 +158,14 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: FONT_SCRIPT }} />
+        {/*
+          No <noscript><link rel="stylesheet"> fallback here on purpose:
+          React 19 hoists any stylesheet it finds in the tree — noscript
+          included — into the head as a render-blocking one, which is the
+          exact cost this is removing. Without JavaScript the page renders in
+          the fallback font stack, which is what `display=swap` shows anyway.
+        */}
       </head>
       <body>
         {children}
@@ -158,6 +180,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SmoothScroll />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

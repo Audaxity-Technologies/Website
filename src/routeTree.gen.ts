@@ -17,6 +17,7 @@ import { Route as MinutesRouteImport } from './routes/minutes'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as TrustRouteImport } from './routes/trust'
 import { Route as VisionRouteImport } from './routes/vision'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsAiWearableRouteImport } from './routes/products.ai-wearable'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const VisionRoute = VisionRouteImport.update({
   path: '/vision',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsAiWearableRoute = ProductsAiWearableRouteImport.update({
   id: '/products/ai-wearable',
   path: '/products/ai-wearable',
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/trust': typeof TrustRoute
   '/vision': typeof VisionRoute
   '/products/ai-wearable': typeof ProductsAiWearableRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/trust': typeof TrustRoute
   '/vision': typeof VisionRoute
   '/products/ai-wearable': typeof ProductsAiWearableRoute
+  '/products': typeof ProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/trust': typeof TrustRoute
   '/vision': typeof VisionRoute
   '/products/ai-wearable': typeof ProductsAiWearableRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/vision'
     | '/products/ai-wearable'
+    | '/products/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/vision'
     | '/products/ai-wearable'
+    | '/products'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/vision'
     | '/products/ai-wearable'
+    | '/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   TrustRoute: typeof TrustRoute
   VisionRoute: typeof VisionRoute
   ProductsAiWearableRoute: typeof ProductsAiWearableRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/ai-wearable': {
       id: '/products/ai-wearable'
       path: '/products/ai-wearable'
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrustRoute: TrustRoute,
   VisionRoute: VisionRoute,
   ProductsAiWearableRoute: ProductsAiWearableRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

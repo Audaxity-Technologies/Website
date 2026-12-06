@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, CircleDot, Mic, Watch } from "lucide-react";
 import { CTABand, Section } from "@/components/site/blocks";
 import { BandStage } from "@/components/live/BandStage";
+import { MemoryGraph } from "@/components/live/MemoryGraph";
 import { TaskApprovalDeck } from "@/components/live/TaskApprovalDeck";
 import { StatusToken } from "@/components/live/StatusToken";
 
@@ -105,6 +106,18 @@ function WearablePage() {
             ))}
           </ol>
         </div>
+      </Section>
+      <Section eyebrow="What it remembers">
+        <div className="mb-10 grid gap-5 md:grid-cols-2">
+          <h2 className="display-md max-w-lg">
+            Monday is still there on Friday.
+          </h2>
+          <p className="text-muted-foreground max-w-md md:justify-self-end">
+            Three conversations across a week, and a question only the three
+            together can answer. The answer names the days it came from.
+          </p>
+        </div>
+        <MemoryGraph />
       </Section>
       <Section eyebrow="Try the review step">
         <div className="mb-10 grid gap-5 md:grid-cols-2">

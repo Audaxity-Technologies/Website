@@ -118,15 +118,57 @@ The homepage costs 11 KB more than before; `/minutes` costs 221 KB less.
 
 ---
 
+## Lighthouse
+
+Measured with Lighthouse 12 against a production build served by Node
+(`NITRO_PRESET=node_server`), default mobile emulation, same machine and
+settings for both runs. "Before" is commit `7c76368`, built from a worktree.
+
+| | Before | After |
+|---|---|---|
+| Performance | 65 | **75** |
+| Accessibility | 95 | **96** |
+| Best practices | 96 | **100** |
+| SEO | 100 | 100 |
+| First Contentful Paint | 4.1 s | **3.8 s** |
+| Largest Contentful Paint | 5.3 s | **4.6 s** |
+| Total Blocking Time | 270 ms | **10 ms** |
+| Cumulative Layout Shift | 0.001 | **0** |
+
+No metric regressed. The large Total Blocking Time drop comes from removing
+the scroll hijack and the per-frame work it forced; the LCP improvement comes
+from fixing the SSR crash, so the page no longer waits for hydration to show
+anything.
+
+The last run also found the Google Fonts stylesheet holding first paint for
+~1.2 s. It is now appended from a small inline script with `media="print"`
+and swapped to `all` on load, which took FCP from 4.1 s to 3.8 s. There is
+deliberately no `<noscript>` stylesheet fallback: React 19 hoists any
+stylesheet it finds in the tree, `noscript` included, back into the head as a
+render-blocking one.
+
+### Still on the table
+
+- **Text compression, ~378 KiB.** An artifact of the local Node preset, which
+  does not gzip. The production target is Cloudflare Workers, which
+  compresses responses — worth confirming on the deployed site rather than
+  taking on trust.
+- **`public/brand/band-poster.png` is 250 KB.** Below the fold on one page, so
+  it does not affect the numbers above, but it should be WebP or AVIF.
+- **Unused JavaScript, ~163 KiB.** The React and router baseline.
+
+---
+
 ## Not done
 
-- **Lighthouse was not run** — no Lighthouse tooling was set up in this
-  environment, so the performance comparison above is bundle sizes only.
-- **Reduced motion and keyboard navigation are implemented but not
-  browser-verified.** Every animated component takes a `prefers-reduced-motion`
-  path, focus styles are untouched from the existing `:focus-visible` rule, and
-  the 3D view has a keyboard-reachable part list — but none of this was
-  exercised with an actual screen reader or keyboard pass.
-- **`/products` now returns 404.** It never existed as a live URL, so nothing
-  regressed, but it is a plausible guess a visitor might type.
-- The band's strap meets the enclosure with a small visible gap at each end.
+- **Reduced motion is implemented but only partly verified.** Every animated
+  component takes a `prefers-reduced-motion` path and the global CSS block
+  covers the rest, but the browser pane available here cannot emulate the
+  setting, and stubbing `matchMedia` only reaches components that remount
+  afterwards. It has not been seen end to end.
+- **Keyboard navigation was checked and passes**, with one caveat: the skip
+  link comes first, the tab order follows the visual order, and no control is
+  unnamed — but the products dropdown panel was not exercised with a real
+  keyboard, only queried.
+- The band's materials and lighting were tuned against the dark theme; the
+  light theme was not re-checked after the design-direction work landed.
