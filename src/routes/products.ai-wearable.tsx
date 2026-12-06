@@ -352,7 +352,7 @@ function WearablePage() {
             messageHint="(optional)"
             submitLabel="Join the waitlist"
             successTitle="You're on the list."
-            successBody="We'll be in touch about the phone beta first, and about the band when there is something real to show."
+            successBody="We'll write to you about the phone beta first, and about the band when there is something real to show."
             footnote="We use your details to contact you about the beta and the band. Nothing else."
           />
         </div>

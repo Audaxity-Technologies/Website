@@ -58,6 +58,29 @@ function Home() {
         </div>
       </header>
 
+      {/*
+        Who stands behind us, directly under the hero.
+        An early-stage company's credibility arrives before its pitch does,
+        and this is the one thing a visitor can check independently.
+      */}
+      <div className="shell">
+        <div className="backed-by">
+          <p className="section-label">Backed by</p>
+          <ul>
+            <li>
+              <span
+                className="vnest-mark"
+                role="img"
+                aria-label="V-NEST, VIT Chennai Startup and Research Foundation"
+              />
+              <span className="backed-by-note">
+                Incubated at V-NEST, VIT Chennai
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
       <Section id="products" eyebrow="What we’re building" tone="cream">
         <div className="mb-10 grid items-end gap-5 md:grid-cols-2">
           <h2 className="display-md max-w-lg">
@@ -148,6 +171,62 @@ function Home() {
           className="mt-8 inline-block text-signal underline underline-offset-4"
         >
           Read about trust and privacy
+        </Link>
+      </Section>
+
+      {/*
+        Faces before the closing ask. For a company this early the founders
+        are the thing a visitor can actually verify, and the full bios are a
+        click away rather than repeated here.
+      */}
+      <Section eyebrow="Who's building it" tone="cream">
+        <div className="explanation-grid">
+          <h2 className="display-md">Two founders, out of VIT Chennai.</h2>
+          <p className="lead">
+            We are early, and we would rather you knew exactly who you are
+            talking to.
+          </p>
+        </div>
+
+        <ul className="founder-strip mt-10">
+          {[
+            {
+              name: "Pulkit Taneja",
+              role: "Co-founder · CEO",
+              photo: "/team/pulkit-taneja.jpg",
+              href: "https://www.linkedin.com/in/pulkit-taneja-627437366/",
+            },
+            {
+              name: "Manan Dudeja",
+              role: "Co-founder · CTO",
+              photo: "/team/manan-dudeja.jpg",
+              href: "https://linkedin.com/in/dudejamanan",
+            },
+          ].map((f) => (
+            <li key={f.name}>
+              <a href={f.href} target="_blank" rel="noreferrer noopener">
+                <img
+                  src={f.photo}
+                  alt={f.name}
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>
+                  <strong>{f.name}</strong>
+                  <small>{f.role}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          to="/about"
+          className="mt-8 inline-block text-signal underline underline-offset-4"
+        >
+          More about us
         </Link>
       </Section>
 

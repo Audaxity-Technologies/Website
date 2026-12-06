@@ -54,8 +54,8 @@ export function ContactForm({ className }: { className?: string }) {
         <p className="tech-label text-signal">Received</p>
         <h2 className="display-md mt-4">Your message is with us.</h2>
         <p className="mt-4 max-w-md text-sm text-muted-foreground">
-          Thanks for getting in touch. We’ll use the email you shared to
-          respond.
+          One of the founders reads every message and replies himself, usually
+          within a couple of days.
         </p>
         <button
           type="button"

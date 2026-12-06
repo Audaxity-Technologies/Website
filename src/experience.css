@@ -1178,3 +1178,112 @@ h4 {
   mask-position: left center;
   opacity: 0.82;
 }
+
+/* --- Backed by ----------------------------------------------------------
+ * The incubator strip under the hero. Built as a list so more programmes
+ * can be added without touching the layout.
+ */
+
+.backed-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  padding: 1.25rem 0 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.backed-by > p {
+  margin: 0;
+}
+
+.backed-by ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.backed-by li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+/*
+ * At strip size the full lockup's two lines of small print turn to mush, so
+ * the compact mask — bird and wordmark only — is used here instead.
+ */
+.backed-by .vnest-mark,
+.incubator .vnest-mark {
+  width: 112px;
+  height: 46px;
+  opacity: 0.8;
+  -webkit-mask-image: url("/brand/vnest-mask-compact.png");
+  mask-image: url("/brand/vnest-mask-compact.png");
+}
+
+.backed-by-note {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 30rem) {
+  .backed-by .vnest-mark {
+    width: 96px;
+    height: 39px;
+  }
+}
+
+/* --- Founder strip (home) ------------------------------------------------ */
+
+.founder-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.founder-strip a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--paper);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.founder-strip a:hover {
+  border-color: var(--signal);
+  transform: translateY(-1px);
+}
+
+.founder-strip img {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.founder-strip strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.founder-strip small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}

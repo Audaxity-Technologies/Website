@@ -158,7 +158,7 @@ function MinutesPage() {
             messageHint="(optional)"
             submitLabel="Send request"
             successTitle="Thanks — we'll be in touch."
-            successBody="We read every message and reply about demo slots and pilots."
+            successBody="Pulkit reads these and replies himself, usually within a couple of days."
             footnote="We use your details only to reply about Minutes."
           />
         </div>
