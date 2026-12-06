@@ -1,10 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, CircleDot, Mic, Watch } from "lucide-react";
+import { ogImage } from "@/lib/seo";
+import {
+  Briefcase,
+  Check,
+  CircleDot,
+  GraduationCap,
+  HeartPulse,
+  Mic,
+  Watch,
+} from "lucide-react";
 import { CTABand, Section } from "@/components/site/blocks";
 import { BandStage } from "@/components/live/BandStage";
 import { MemoryGraph } from "@/components/live/MemoryGraph";
 import { TaskApprovalDeck } from "@/components/live/TaskApprovalDeck";
 import { StatusToken } from "@/components/live/StatusToken";
+import { WaitlistForm } from "@/components/site/WaitlistForm";
 
 const title = "AI Wearable Band — A conversation capture concept | Audaxity";
 const description =
@@ -16,6 +26,7 @@ export const Route = createFileRoute("/products/ai-wearable")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      ...ogImage("ai-wearable"),
     ],
   }),
   component: WearablePage,
@@ -26,26 +37,23 @@ function WearablePage() {
       <header className="shell wearable-hero">
         <div>
           <p className="section-label">AI Wearable Band</p>
-          <h1 className="hero-title">
-            A small band.
-            <br />A lasting memory.
-          </h1>
+          <h1 className="hero-title">Never drop a promise again.</h1>
           <p className="lead">
-            A proposed wrist-worn recorder for your conversations. Paired
-            software turns a session into searchable knowledge and tasks you
-            review.
+            It listens, works out who committed to what, and asks before it
+            acts. The software runs on your phone today; the band is the
+            hands-free version of the same thing.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <StatusToken status="working" label="Software prototype" />
             <StatusToken status="proposed" label="Hardware concept" />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#wearable-workflow" className="btn-base btn-solid">
-              See the workflow
+            <a href="#waitlist" className="btn-base btn-solid">
+              Join the waitlist
             </a>
-            <Link to="/contact" className="btn-base btn-ghost">
-              Talk to us
-            </Link>
+            <a href="#wearable-workflow" className="btn-base btn-ghost">
+              See how it works
+            </a>
           </div>
           <p className="hero-note">
             The software runs on a phone today. No hardware prototype has been
@@ -107,6 +115,79 @@ function WearablePage() {
           </ol>
         </div>
       </Section>
+      {/*
+        The four claims that separate this from the "AI pendant" shelf. Each
+        one is something the software actually does today, and the two
+        sections below demonstrate the middle two.
+      */}
+      <Section eyebrow="Why this isn't another recorder">
+        <div className="explanation-grid">
+          <h2 className="display-lg">
+            Capturing is easy. Knowing who owes what is the hard part.
+          </h2>
+          <p className="lead">
+            Most tools record and summarise. This one tells a promise from a
+            passing thought, and keeps track of it.
+          </p>
+        </div>
+        <ul className="demo-result-list mt-10">
+          {[
+            [
+              "It never invents a task",
+              "Every item has to quote what was actually said, so it will not pull a to-do out of the television.",
+            ],
+            [
+              "It knows who owes what",
+              "“I'll send it Friday” is a commitment. “Maybe we should” is not. Open promises are tracked across conversations.",
+            ],
+            [
+              "It notices what changed",
+              "When a date moves for the third time, that is in the record too.",
+            ],
+            [
+              "It asks before it acts",
+              "Calendar and email actions wait for your approval. Nothing leaves the app on its own.",
+            ],
+          ].map(([h, b]) => (
+            <li key={h} className="demo-result">
+              <div>
+                <span className="font-medium">{h}</span>
+                <small>{b}</small>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section eyebrow="Who it's for" tone="paper">
+        <h2 className="display-md mb-10">Three conversations worth keeping.</h2>
+        <div className="feature-row">
+          {[
+            {
+              icon: Briefcase,
+              title: "Work that runs on follow-ups",
+              body: "Founders, managers and sales people live on commitments made out loud. This is the first group we're testing with.",
+            },
+            {
+              icon: HeartPulse,
+              title: "A parent's appointment",
+              body: "Doses, dates and restrictions, said once by a doctor and remembered by everyone afterwards.",
+            },
+            {
+              icon: GraduationCap,
+              title: "The part you missed",
+              body: "A long explanation you can return to, with the exact words rather than your notes about them.",
+            },
+          ].map((u) => (
+            <div key={u.title}>
+              <u.icon size={26} aria-hidden className="text-signal" />
+              <h3>{u.title}</h3>
+              <p>{u.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
       <Section eyebrow="What it remembers">
         <div className="mb-10 grid gap-5 md:grid-cols-2">
           <h2 className="display-md max-w-lg">
@@ -212,6 +293,71 @@ function WearablePage() {
           Read the development log
         </Link>
       </Section>
+      {/*
+        The privacy promise sits on the product page, not only on /trust.
+        A recording product that makes people find its policy has already
+        lost the argument.
+      */}
+      <Section eyebrow="Your recordings, your terms" tone="deep">
+        <div className="explanation-grid">
+          <h2 className="display-lg">Built in India, under Indian law.</h2>
+          <p className="lead">
+            A device that listens has to be straight with you about what happens
+            to the audio.
+          </p>
+        </div>
+        <ul className="check-list mt-10">
+          {[
+            "Built in India and handled under the DPDP Act — not owned by a foreign platform that can switch your region off.",
+            "Recording is deliberate: a physical control and a visible light, never an always-on default.",
+            "How long audio is kept will be your setting, and we will state the default plainly rather than bury it.",
+            "Nothing is sent anywhere until you approve it.",
+          ].map((t) => (
+            <li key={t}>
+              <Check aria-hidden />
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+        <Link
+          to="/trust"
+          className="mt-8 inline-block text-signal underline underline-offset-4"
+        >
+          Read the full position on recording and consent
+        </Link>
+      </Section>
+
+      <Section id="waitlist" eyebrow="Be early">
+        <div className="waitlist-layout">
+          <div>
+            <h2 className="display-lg">
+              The app comes first. The band follows.
+            </h2>
+            <p className="lead mt-6">
+              The software already works on a phone microphone. Join the list to
+              try that beta, and to hear first when the band is real.
+            </p>
+            <p className="mt-6 text-muted-foreground max-w-md">
+              Joining reserves nothing and commits you to nothing. There is no
+              price, no ship date, and no hardware prototype yet.
+            </p>
+          </div>
+          <WaitlistForm
+            heading="Join the waitlist"
+            interest="AI Wearable waitlist"
+            askPhone
+            audienceLabel="Who is it for?"
+            audiences={["Work", "Family", "Study", "Not sure yet"]}
+            messageLabel="What would you want it to catch?"
+            messageHint="(optional)"
+            submitLabel="Join the waitlist"
+            successTitle="You're on the list."
+            successBody="We'll be in touch about the phone beta first, and about the band when there is something real to show."
+            footnote="We use your details to contact you about the beta and the band. Nothing else."
+          />
+        </div>
+      </Section>
+
       <CTABand
         title="Interested in what comes next?"
         body="Tell us how you would use a conversation capture device, or ask about the software prototype."

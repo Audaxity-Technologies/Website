@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { PageHeader } from "@/components/site/blocks";
 import { ContactForm } from "@/components/site/ContactForm";
+import { EMAIL, SOCIAL } from "@/lib/contact";
 
 const title = "Contact — Audaxity Technologies";
 const description =
@@ -23,19 +24,24 @@ export const Route = createFileRoute("/contact")({
 
 const DIRECT = [
   {
-    label: "Email",
-    value: "audaxitytechnologies@gmail.com",
-    href: "mailto:audaxitytechnologies@gmail.com",
+    label: "General",
+    value: EMAIL.general,
+    href: `mailto:${EMAIL.general}`,
+  },
+  {
+    label: "Institutions and pilots",
+    value: EMAIL.minutes,
+    href: `mailto:${EMAIL.minutes}`,
   },
   {
     label: "LinkedIn",
     value: "Audaxity Technologies",
-    href: "https://www.linkedin.com/company/audaxity-technologies",
+    href: SOCIAL.linkedin,
   },
   {
     label: "GitHub",
     value: "Audaxity-Technologies",
-    href: "https://github.com/Audaxity-Technologies",
+    href: SOCIAL.github,
   },
 ];
 

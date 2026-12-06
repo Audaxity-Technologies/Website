@@ -1,4 +1,5 @@
 import { getSupabase } from "./supabase";
+import { EMAIL } from "./contact";
 
 export type WaitlistEntry = {
   name: string;
@@ -50,8 +51,7 @@ export async function submitWaitlist(
 
       return {
         ok: false,
-        error:
-          "We couldn’t save your message. Try again or email audaxitytechnologies@gmail.com.",
+        error: `We couldn’t save your message. Try again or email ${EMAIL.general}.`,
       };
     }
 
@@ -61,8 +61,7 @@ export async function submitWaitlist(
 
     return {
       ok: false,
-      error:
-        "We couldn’t connect. Try again or email audaxitytechnologies@gmail.com.",
+      error: `We couldn’t connect. Try again or email ${EMAIL.general}.`,
     };
   }
 }

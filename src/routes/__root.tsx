@@ -15,6 +15,7 @@ import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/blocks";
 import { DesignPreview } from "../components/site/DesignPreview";
 import { SmoothScroll } from "../components/live/SmoothScroll";
+import { ogImage } from "../lib/seo";
 
 const FONT_HREF =
   "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";
@@ -99,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "author", content: "Audaxity Technologies" },
         { property: "og:site_name", content: "Audaxity Technologies" },
         { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
+        ...ogImage("default"),
       ],
       links: [
         {

@@ -44,6 +44,62 @@ function AboutPage() {
           </div>
         </div>
       </Section>
+      {/*
+        Buyers trust faces. There are no photographs yet, so this gives the
+        names, the roles and a way to check the people out, rather than a
+        placeholder avatar pretending to be one.
+      */}
+      <Section eyebrow="Who's building it">
+        <div className="explanation-grid">
+          <h2 className="display-lg">Two founders, one problem.</h2>
+          <p className="lead">
+            We met the problem before we had a product: a syllabus that never
+            fits the timetable, and decisions that survive only in somebody's
+            memory.
+          </p>
+        </div>
+
+        <div className="build-status mt-10">
+          <div>
+            <p className="section-label">Co-founder · CEO</p>
+            <h3>Pulkit Taneja</h3>
+            <p className="text-muted-foreground">
+              Works on the product and the people it is for: teachers,
+              departments and the first pilot institutions.
+            </p>
+            <a
+              href="https://www.linkedin.com/company/audaxity-technologies"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-5 inline-block text-signal underline underline-offset-4"
+            >
+              Connect on LinkedIn
+            </a>
+          </div>
+          <div>
+            <p className="section-label">Co-founder · CTO</p>
+            <h3>Manan Dudeja</h3>
+            <p className="text-muted-foreground">
+              Builds the pipeline underneath both products: capture,
+              understanding, memory and the approval gate in front of any
+              action.
+            </p>
+            <a
+              href="https://github.com/Audaxity-Technologies"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-5 inline-block text-signal underline underline-offset-4"
+            >
+              See the work on GitHub
+            </a>
+          </div>
+        </div>
+
+        <p className="mt-10 max-w-2xl text-muted-foreground">
+          Audaxity Technologies is incubated at V-NEST, VIT Chennai.
+        </p>
+      </Section>
+
       <Section eyebrow="How we work">
         <h2 className="display-md mb-10">
           The principles behind the products.
