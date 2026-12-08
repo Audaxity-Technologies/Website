@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./experience.css";
+@import "./launch.css";
 
 /*
  * AUDAXITY design system
@@ -32,6 +34,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
@@ -43,8 +46,8 @@
   --color-paper: var(--paper);
   --color-ember: var(--ember);
   --color-ember-soft: var(--ember-soft);
-  --color-violet: var(--violet);
-  --color-violet-soft: var(--violet-soft);
+  --color-steel: var(--steel);
+  --color-steel-soft: var(--steel-soft);
 
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -82,10 +85,12 @@
 
   --ember: oklch(0.58 0.14 45); /* #D97A3F */
   --ember-soft: oklch(0.855 0.038 51 0.12);
-  --violet: oklch(0.38 0.18 300); /* #6B2FA8 */
-  --violet-soft: oklch(0.855 0.012 68 0.1);
+  --steel: oklch(0.38 0.18 300);
+  --steel-soft: oklch(0.855 0.012 68 0.1);
 
   --border: oklch(0.855 0.012 68); /* #D8D0C7 */
+  /* Additive only: a stronger edge for panels. Unused by the light theme. */
+  --border-strong: oklch(0.855 0.012 68);
   --input: oklch(0.855 0.012 68);
   --ring: oklch(0.545 0.126 45.5);
 
@@ -97,46 +102,52 @@
 }
 
 [data-theme="dark"] {
-  --background: oklch(0.21 0.008 65); /* #171512 warm dark */
-  --cream: oklch(0.23 0.008 65); /* #1F1C18 */
-  --paper: oklch(0.24 0.009 65); /* #211E1A */
-  --foreground: oklch(0.92 0.008 75); /* #F2EDE5 warm off-white */
-  --ink: oklch(0.92 0.008 75);
-  --charcoal: oklch(0.94 0.008 75); /* #F5F0E8 */
+  /*
+   * Near-black, not brown. The surfaces step up in lightness rather than in
+   * warmth, so a panel reads as raised instead of as a different material.
+   */
 
-  --card: oklch(0.24 0.009 65); /* #211E1A */
+  --background: oklch(0.165 0.003 70); /* #0F0E0D */
+  --cream: oklch(0.2 0.003 70); /* #161514 */
+  --paper: oklch(0.225 0.004 70); /* #1C1A19 panels lift off the page */
+  --foreground: oklch(0.95 0.004 80); /* #F3F1EE */
+  --ink: oklch(0.95 0.004 80);
+  --charcoal: oklch(0.97 0.004 80);
+
+  --card: oklch(0.225 0.004 70);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.24 0.009 65);
+  --popover: oklch(0.225 0.004 70);
   --popover-foreground: var(--foreground);
 
-  --primary: oklch(0.92 0.008 75); /* #F2EDE5 */
-  --primary-foreground: oklch(0.21 0.008 65); /* #171512 */
-  --secondary: oklch(0.24 0.009 65);
+  --primary: oklch(0.95 0.004 80);
+  --primary-foreground: oklch(0.165 0.003 70);
+  --secondary: oklch(0.225 0.004 70);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.24 0.009 65);
-  --muted-foreground: oklch(0.65 0.008 70); /* #A8A19A */
-  --accent: oklch(0.28 0.01 65);
+  --muted: oklch(0.225 0.004 70);
+  --muted-foreground: oklch(0.69 0.005 75); /* #ABA7A3 */
+  --accent: oklch(0.28 0.008 70);
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.52 0.16 28);
+  --destructive: oklch(0.58 0.17 28);
   --destructive-foreground: oklch(0.98 0.01 71);
 
-  --signal: oklch(0.58 0.12 45); /* #D86F38 burnt orange accent */
-  --signal-soft: oklch(0.28 0.01 65);
+  --signal: oklch(0.68 0.14 46); /* brighter, to hold up on near-black */
+  --signal-soft: oklch(0.68 0.14 46 / 0.16);
 
-  --ember: oklch(0.58 0.12 45); /* #D86F38 */
-  --ember-soft: oklch(0.28 0.01 65 0.2);
-  --violet: oklch(0.38 0.18 300); /* #6B2FA8 */
-  --violet-soft: oklch(0.28 0.01 65 0.15);
+  --ember: oklch(0.68 0.14 46);
+  --ember-soft: oklch(0.68 0.14 46 / 0.12);
+  --steel: oklch(0.74 0.04 245); /* #A6B4C4 */
+  --steel-soft: oklch(0.74 0.04 245 / 0.14);
 
-  --border: oklch(0.28 0.008 68); /* #39342E */
-  --input: oklch(0.28 0.008 68);
-  --ring: oklch(0.58 0.12 45);
+  --border: oklch(0.3 0.004 70); /* #2D2B29 */
+  --border-strong: oklch(0.38 0.005 70);
+  --input: oklch(0.32 0.004 70);
+  --ring: oklch(0.68 0.14 46);
 
   /* Network colors - dark theme */
-  --network-node: oklch(0.855 0.012 68); /* #D8D0C7 */
-  --network-node-secondary: oklch(0.55 0.011 65); /* #8F8982 */
-  --network-connection: oklch(0.45 0.008 65); /* #625B54 */
-  --network-pulse: oklch(0.6 0.12 45); /* #E47A3D */
+  --network-node: oklch(0.72 0.005 75);
+  --network-node-secondary: oklch(0.52 0.005 70);
+  --network-connection: oklch(0.42 0.004 70);
+  --network-pulse: oklch(0.68 0.14 46);
 }
 
 @layer base {
@@ -190,7 +201,7 @@
 @utility display-lg {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-size: clamp(2rem, 3.8vw, 3rem);
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
@@ -212,8 +223,8 @@
 
 @utility tech-label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
@@ -235,10 +246,66 @@
   border-top: 1px solid var(--border);
 }
 
+/* ---------- Surface rhythm ----------
+ *
+ * One flat background for a whole page makes every section read the same
+ * weight. These are the three steps already in the palette — ivory, cream and
+ * white — plus one inverted band, so a page alternates tone without
+ * introducing a single new colour.
+ *
+ * `surface-deep` flips direction by theme on purpose: on the light theme the
+ * accent band goes near-black, and on the dark theme it lifts instead, since
+ * a darker band on a dark page would read as a hole rather than emphasis.
+ */
+
+@utility surface-cream {
+  background-color: var(--cream);
+}
+
+@utility surface-paper {
+  background-color: var(--paper);
+}
+
+@utility surface-deep {
+  background-color: var(--charcoal);
+
+  --foreground: oklch(0.965 0.012 71.5);
+  --muted-foreground: oklch(0.74 0.012 70);
+  --border: oklch(0.34 0.012 62);
+  --card: oklch(0.29 0.011 60);
+  --paper: oklch(0.29 0.011 60);
+  --cream: oklch(0.27 0.011 60);
+  --background: var(--charcoal);
+  --signal: oklch(0.68 0.13 48);
+
+  color: var(--foreground);
+
+  [data-theme="dark"] & {
+    background-color: oklch(0.26 0.01 65);
+
+    --foreground: oklch(0.94 0.008 75);
+    --muted-foreground: oklch(0.7 0.008 70);
+    --border: oklch(0.33 0.009 68);
+    --card: oklch(0.29 0.009 65);
+    --paper: oklch(0.29 0.009 65);
+    --cream: oklch(0.285 0.009 65);
+    --background: oklch(0.26 0.01 65);
+    --signal: oklch(0.63 0.13 45);
+  }
+}
+
 @utility hairline-grid {
   background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--grid-line, var(--border)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grid-line, var(--border)) 1px,
+      transparent 1px
+    );
   background-size: 64px 64px;
   mask-image: radial-gradient(
     ellipse 80% 60% at 50% 40%,
@@ -249,7 +316,8 @@
 }
 
 [data-theme="dark"] .hairline-grid {
-  opacity: 0.04;
+  --grid-line: color-mix(in srgb, var(--foreground) 12%, transparent);
+  opacity: 0.6;
 }
 
 /* ---------- Buttons ---------- */
@@ -405,7 +473,7 @@
 
 .master-rail .seg.done .fill {
   width: 100%;
-  background: var(--violet);
+  background: var(--steel);
 }
 
 .master-rail .seg.active .fill {
@@ -527,8 +595,8 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--violet-soft) 0%, transparent 70%);
-  border: 1px solid var(--violet);
+  background: radial-gradient(circle, var(--steel-soft) 0%, transparent 70%);
+  border: 1px solid var(--steel);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -540,14 +608,14 @@
   content: "";
   position: absolute;
   inset: 14px;
-  border: 1px dashed var(--violet);
+  border: 1px dashed var(--steel);
   border-radius: 50%;
   animation: spin 6s linear infinite;
 }
 
 .brain-label {
   font-size: 0.6875rem;
-  color: var(--violet);
+  color: var(--steel);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -562,8 +630,8 @@
 
 .out-chip {
   font-size: 0.6875rem;
-  border: 1px solid var(--violet);
-  color: var(--violet);
+  border: 1px solid var(--steel);
+  color: var(--steel);
   padding: 5px 12px;
   border-radius: 16px;
   opacity: 0;
@@ -588,8 +656,8 @@
 }
 
 .phone-alert {
-  border: 1px solid var(--violet);
-  background: var(--violet-soft);
+  border: 1px solid var(--steel);
+  background: var(--steel-soft);
   border-radius: 8px;
   padding: 10px;
   text-align: left;
@@ -599,7 +667,7 @@
 
 .phone-alert .pa-title {
   font-size: 0.5625rem;
-  color: var(--violet);
+  color: var(--steel);
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -646,8 +714,8 @@
 }
 
 .mini-chat .msg.ai {
-  background: var(--violet-soft);
-  border: 1px solid color-mix(in oklab, var(--violet) 25%, transparent);
+  background: var(--steel-soft);
+  border: 1px solid color-mix(in oklab, var(--steel) 25%, transparent);
   border-radius: 10px 10px 10px 2px;
 }
 
@@ -747,15 +815,33 @@
 
 /* ---------- Motion ---------- */
 
+/*
+ * Reveal-on-scroll.
+ *
+ * The hidden state is applied only under `html.js`, a class set by a blocking
+ * script in the document head. Without JavaScript — and in the server-rendered
+ * HTML a crawler sees — content is visible by default rather than stuck at
+ * opacity 0. Because the class lands before first paint, there is no flash.
+ */
 @utility reveal {
-  opacity: 0;
-  transform: translateY(18px);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
 @utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+:root.js .reveal-in {
   opacity: 1;
   transform: none;
 }
@@ -909,7 +995,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   text-transform: uppercase;
-  color: var(--violet);
+  color: var(--steel);
   letter-spacing: 0.05em;
 }
 
@@ -1000,7 +1086,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .reveal {
+  .reveal,
+  :root.js .reveal {
     opacity: 1;
     transform: none;
   }

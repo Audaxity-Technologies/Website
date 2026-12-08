@@ -1,0 +1,52 @@
+.band-callout {
+  display: block;
+  min-width: 112px;
+  padding: 8px 11px;
+  border: 1px solid #a7b8cb;
+  border-radius: 8px;
+  background: #f8fbfff0;
+  color: #24374c;
+  text-align: left;
+  box-shadow: 0 3px 14px #283a4a0d;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s;
+}
+.band-callout span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.band-callout small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #65788b;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.band-callout.is-selected {
+  border-color: #416eaa;
+  background: #eff5ff;
+  box-shadow: 0 0 0 2px #6388b520;
+}
+.band-callout:focus-visible {
+  outline: 2px solid #426db7;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .band-callout {
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  .band-callout span {
+    font-size: 11px;
+  }
+  .band-callout small {
+    display: none;
+  }
+}

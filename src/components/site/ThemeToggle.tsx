@@ -4,26 +4,30 @@ export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-    
-    setIsDark(initialDark);
-    document.documentElement.setAttribute('data-theme', initialDark ? 'dark' : 'light');
+    /*
+     * The boot script in __root.tsx already applied `data-theme` before first
+     * paint. This only syncs the button's icon to it, so there is no flash.
+     */
+    setIsDark(document.documentElement.getAttribute("data-theme") === "dark");
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = !isDark ? 'dark' : 'light';
+    const newTheme = !isDark ? "dark" : "light";
     setIsDark(!isDark);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
+    document.documentElement.setAttribute("data-theme", newTheme);
+    try {
+      localStorage.setItem("theme", newTheme);
+    } catch {
+      /* Theme still works when storage is unavailable. */
+    }
   };
 
   return (
     <button
       onClick={toggleTheme}
       className="p-2 rounded-full hover:bg-muted transition-colors"
-      aria-label="Toggle theme"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      type="button"
     >
       {isDark ? (
         <svg

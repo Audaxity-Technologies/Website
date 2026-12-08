@@ -1,314 +1,170 @@
+import { SITE_URL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { KnowledgeNetwork } from "@/components/site/KnowledgeNetwork";
-import { ScrollNetwork } from "@/components/site/ScrollNetwork";
-import { Reveal, useScrollProgress } from "@/components/site/Reveal";
-import { CTABand, Pipeline, Section, StatementGrid } from "@/components/site/blocks";
-import { LensDemo } from "@/components/site/LensDemo";
-import { MinutesScene } from "@/components/site/MinutesScene";
+import { CheckCheck, Quote, ShieldCheck } from "lucide-react";
+import { Section } from "@/components/site/blocks";
+import { KnowledgeDemo } from "@/components/live/KnowledgeDemo";
+import { ProductTiles } from "@/components/live/ProductTiles";
+import { Recognition } from "@/components/site/Recognition";
 import { InformationDecay } from "@/components/site/InformationDecay";
-import { SolutionDemo } from "@/components/site/SolutionDemo";
 
-const title = "Audaxity Technologies — Making messy human knowledge actionable";
+const title = "Audaxity — Making messy human conversations actionable";
 const description =
-  "Audaxity builds the intelligence layer between human knowledge and action: AI that understands conversations, documents and lectures, structures them, and turns them into outcomes. First product: Minutes, an AI academic intelligence platform.";
-
+  "Audaxity turns conversations into useful knowledge and next steps you review. Explore Minutes for education and our AI Wearable Band concept.";
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
 });
-function Hero() {
-  return (
-    <div
-      className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-24"
-    >
-      <div
-        aria-hidden
-        className="hairline-grid pointer-events-none absolute inset-0"
-      />
 
-      <div className="shell relative grid items-start gap-12 lg:grid-cols-[0.95fr_1.15fr]">
-        <div className="relative z-10 pt-8 md:pt-12">
-          <Reveal>
-            <p className="tech-label text-signal">
-              First product —{" "}
-              <span className="text-foreground">
-                Minutes
-              </span>
-              , an AI academic intelligence platform for higher education.
-            </p>
-          </Reveal>
-
-          <Reveal delay={90}>
-            <h1 className="display-xl mt-7">
-              Making messy human
-              <br />
-              knowledge{" "}
-              <span className="text-signal">
-                actionable
-              </span>
-              .
-            </h1>
-          </Reveal>
-
-          <Reveal delay={170}>
-            <p className="lead mt-8">
-            Turn unstructured lectures and team discussions into structured, searchable course intelligence automatically.
-            </p>
-          </Reveal>
-
-          <Reveal delay={240}>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link
-                to="/minutes"
-                className="btn-base btn-solid"
-              >
-                Explore Minutes
-              </Link>
-
-              <a
-                href="#how"
-                className="btn-base btn-ghost"
-              >
-                See how it works
-              </a>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* 
-         * KNOWLEDGE NETWORK
-         *
-         * Scroll-based animation: starts unstructured, becomes organized
-         * as user scrolls. Once complete, normal page scrolling resumes.
-         */}
-        <div
-          className="
-            relative
-            h-[500px]
-            sm:h-[580px]
-            lg:h-[700px]
-            xl:h-[760px]
-          "
-        >
-          <div className="relative h-[460px] sm:h-[540px] lg:h-[660px]">
-            <ScrollNetwork />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-between px-4">
-              <span className="tech-label text-xs">Input</span>
-              <span className="tech-label text-xs">Understanding</span>
-              <span className="tech-label text-xs">Intelligence</span>
-              <span className="tech-label text-xs">Structure</span>
-              <span className="tech-label text-xs text-signal">Action</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Minimal scroll cue */}
-      <div className="shell mt-10 flex items-center gap-4 md:mt-14">
-        <span className="tech-label">
-          Connected knowledge → actionable outcomes
-        </span>
-
-        <span
-          aria-hidden
-          className="h-px flex-1 bg-border"
-        />
-      </div>
-    </div>
-  );
-}
 function Home() {
   return (
     <>
-      <Hero />
-
-      <Section id="how" index="01" eyebrow="The problem">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
-            <h2 className="display-lg max-w-xl">
-              Information is everywhere
-              <br />
-              context isn't.
-            </h2>
-          </Reveal>
-          <Reveal delay={120} className="self-end">
-            <p className="lead">
-              Humans create valuable information everywhere, but turning it into structured, actionable work is still painfully manual. 
-            </p>
-          </Reveal>
-        </div>
-        <Reveal delay={180} className="mt-14 flex flex-wrap gap-2">
-          {[
-            "voice notes",
-            "lecture recordings",
-            "hallway decisions",
-            "PDF chapters",
-            "chat threads",
-            "annotations",
-            "announcements",
-            "whiteboards",
-            "half-written notes",
-            "deadlines",
-            "assumptions",
-            "context nobody wrote down",
-          ].map((f, i) => (
-            <span
-              key={f}
-              className="border border-border px-3 py-1.5 font-mono text-[0.7rem] text-muted-foreground"
-              style={{ transform: `rotate(${((i % 5) - 2) * 0.8}deg)` }}
-            >
-              {f}
-            </span>
-          ))}
-        </Reveal>
-        <Reveal delay={240} className="mt-14">
-          <InformationDecay />
-        </Reveal>
-      </Section>
-
-      <Section index="02" eyebrow="The solution">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
-            <h2 className="display-lg max-w-xl">
-              From being said to being done.
-            </h2>
-          </Reveal>
-         
-        </div>
-        <Reveal delay={180} className="mt-14">
-          <SolutionDemo />
-        </Reveal>
-      </Section>
-
-      <Section index="03" eyebrow="First product">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <header className="home-hero launch-hero">
+        <div
+          aria-hidden="true"
+          className="hairline-grid pointer-events-none absolute inset-0"
+        />
+        <div className="shell home-hero-grid">
           <div>
-            <Reveal>
-              <p className="tech-label text-signal">Audaxity → Education → Minutes</p>
-            </Reveal>
-            <Reveal delay={90}>
-              <h2 className="display-lg mt-6">
-                The first intelligence layer built for academia.
-              </h2>
-            </Reveal>
-            <Reveal delay={160}>
-              <p className="lead mt-6">
-                Minutes understands what happens in a course — lectures, discussions, materials,
-                deadlines — and keeps it as structured, course-aware knowledge students and teachers
-                can actually use.
-              </p>
-            </Reveal>
-            <Reveal delay={220} className="flex flex-wrap gap-3">
-              <a href="/minutes#waitlist" className="btn-base btn-solid">
-                Join the Waitlist
+            <p className="section-label mb-5">Audaxity Technologies</p>
+            <h1 className="hero-title">
+              Making messy
+              <br />
+              human conversations
+              <br />
+              <span className="hero-emphasis">actionable.</span>
+            </h1>
+            <p className="lead">
+              Turn what’s said into knowledge you can return to, and next steps
+              you choose. In class, at work, and through your day.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#products" className="btn-base btn-solid">
+                Explore the products
               </a>
-              <Link to="/minutes" className="btn-base btn-ghost">
-                Explore Minutes
+              <Link to="/platform" className="btn-base btn-ghost">
+                How it works
               </Link>
-            </Reveal>
+            </div>
+            <p className="brand-tagline hero-tagline">
+              <span>The Universe Holds Every Word.</span>
+              <span>Audaxity Holds Yours.</span>
+            </p>
           </div>
-          <Reveal delay={120}>
-            <MinutesScene />
-          </Reveal>
+          <div className="hero-product">
+            <KnowledgeDemo />
+          </div>
         </div>
-      </Section>
+      </header>
+      <div className="shell">
+        <Recognition />
+      </div>
 
-      <Section index="04" eyebrow="The aha moment">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl">
-            Then something reads it properly.
-          </h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <p className="lead mt-6">
-            Drag the lens. The same information, understood — then structured, then acted on.
+      <Section
+        id="products"
+        eyebrow="What we’re building"
+        tone="cream"
+        className="launch-section"
+      >
+        <div className="section-heading">
+          <h2 className="display-lg">Knowledge that carries forward.</h2>
+          <p>
+            For the classroom today. Exploring a new way to capture
+            conversations next.
           </p>
-        </Reveal>
-        <div className="mt-14">
-          <LensDemo />
         </div>
+        <ProductTiles />
       </Section>
 
-      <Section index="05" eyebrow="The pattern">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl">Built around understanding.</h2>
-        </Reveal>
-        <Reveal delay={90}>
-          <p className="lead mt-6">
-            One architecture, applied end to end. Nothing acts before it understands.
-          </p>
-        </Reveal>
-        <div className="mt-14">
-          <Pipeline
-            stages={[
-              { label: "Input", items: ["voice", "text", "documents", "events"] },
-              { label: "Understanding", items: ["speech", "language", "intent", "context"] },
-              { label: "Intelligence", items: ["LLMs", "memory", "reasoning", "retrieval"] },
-              { label: "Structure", items: ["entities", "relationships", "knowledge graph"] },
-              { label: "Action", items: ["agents", "tools", "workflows", "APIs"] },
-            ]}
-          />
+      <InformationDecay />
+
+      <Section eyebrow="Useful AI. Human judgement." className="launch-section">
+        <div className="trust-strip launch-trust">
+          <div>
+            <ShieldCheck size={24} aria-hidden />
+            <h3>You choose when to record.</h3>
+            <p>Start a session with the people involved.</p>
+          </div>
+          <div>
+            <Quote size={24} aria-hidden />
+            <h3>Go back to the source.</h3>
+            <p>Keep the explanation beside its evidence.</p>
+          </div>
+          <div>
+            <CheckCheck size={24} aria-hidden />
+            <h3>Review the next step.</h3>
+            <p>Approve, change or reject proposed actions.</p>
+          </div>
         </div>
-        <Reveal delay={120} className="mt-8">
-          <Link to="/platform" className="btn-base btn-ghost">
-            Inside the platform
-          </Link>
-        </Reveal>
+        <Link to="/trust" className="inline-link">
+          Our approach to trust & privacy
+        </Link>
       </Section>
 
-      <Section index="06" eyebrow="Why Audaxity">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl">
-            AI is useful when it understands what happened before.
-          </h2>
-        </Reveal>
-        <div className="mt-14">
-          <StatementGrid
-            items={[
-              {
-                title: "Understand first",
-                body: "No automation before comprehension. The system establishes meaning, entities and intent before it does anything at all.",
-              },
-              {
-                title: "Context is the product",
-                body: "An answer without the last six weeks of a course, a project or a case is just fluent text.",
-              },
-              {
-                title: "Structure compounds",
-                body: "Each captured moment connects to earlier knowledge. Value accumulates instead of resetting every session.",
-              },
-              {
-                title: "Outcomes, not paragraphs",
-                body: "The goal is a task created, a question answered with evidence, a workflow moved forward.",
-              },
-              {
-                title: "Augmentation by design",
-                body: "People keep authorship and judgement. The system removes the transcription tax, not the thinker.",
-              },
-              {
-                title: "Narrow, then wide",
-                body: "Prove the pattern in academia with Minutes. Extend the same layer to other knowledge-heavy domains.",
-              },
-            ]}
-          />
+      <Section tone="paper" className="launch-section">
+        <div className="closing-layout">
+          <div>
+            <p className="section-label mb-4">Built in Chennai</p>
+            <h2 className="display-lg">
+              Bring us one course.
+              <br />
+              See what Minutes can do.
+            </h2>
+            <p className="lead mt-5">
+              Start with your syllabus. Review the plan and slides with the
+              people building them.
+            </p>
+            <Link to="/minutes" hash="demo" className="btn-base btn-solid mt-7">
+              Request a Minutes demo
+            </Link>
+          </div>
+          <div className="founder-note">
+            <p className="section-label">Meet the founders</p>
+            <ul className="founder-strip">
+              {[
+                {
+                  name: "Pulkit Taneja",
+                  role: "Co-founder · CEO",
+                  photo: "/team/pulkit-taneja.jpg",
+                },
+                {
+                  name: "Manan Dudeja",
+                  role: "Co-founder · CTO",
+                  photo: "/team/manan-dudeja.jpg",
+                },
+              ].map((f) => (
+                <li key={f.name}>
+                  <Link to="/about">
+                    <img
+                      src={f.photo}
+                      alt=""
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>
+                      <strong>{f.name}</strong>
+                      <small>{f.role}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link to="/about" className="inline-link">
+              The people behind Audaxity
+            </Link>
+          </div>
         </div>
       </Section>
-
-      <CTABand
-        title="See the pattern in a real product."
-        body="Minutes is where Audaxity's intelligence layer meets the classroom."
-        primary={{ to: "/minutes", label: "Explore Minutes" }}
-        secondary={{ to: "/platform", label: "Read the architecture" }}
-      />
     </>
   );
 }

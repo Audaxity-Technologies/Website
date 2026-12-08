@@ -1,114 +1,86 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { KnowledgeNetwork } from "./KnowledgeNetwork";
+import { prefersReducedMotion } from "@/lib/motion";
 
+/**
+ * The knowledge network, ordered by how far the visitor has scrolled past it.
+ *
+ * This used to lock the page: it called preventDefault on every wheel and
+ * touchmove event until the network reached order 1, which hijacked the whole
+ * homepage. Now the page scrolls normally and the network simply reads the
+ * scroll position, which is what the motion was trying to express anyway.
+ */
 export function ScrollNetwork({ className }: { className?: string }) {
-  const [order, setOrder] = useState(0);
-  const [isLocked, setIsLocked] = useState(true);
-  const [hasCompleted, setHasCompleted] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [order, setOrder] = useState(0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
+    const el = containerRef.current;
 
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
+    if (!el) return;
+
+    if (prefersReducedMotion()) {
+      setOrder(1);
+      return;
     }
 
-    return () => observer.disconnect();
-  }, []);
+    let frame = 0;
 
-  useEffect(() => {
-    if (!isVisible) return;
+    const update = () => {
+      frame = 0;
 
-    let currentScroll = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
 
-    const handleWheel = (e: WheelEvent) => {
-      if (!isLocked || hasCompleted) return;
+      /*
+       * 0 when the element's top sits at the bottom of the viewport,
+       * 1 once it has travelled roughly two-thirds of the way up.
+       */
+      const travelled = (vh - rect.top) / (vh * 0.9);
 
-      e.preventDefault();
-
-      const delta = e.deltaY;
-      const sensitivity = 0.002;
-
-      currentScroll += delta * sensitivity;
-      currentScroll = Math.max(0, Math.min(1, currentScroll));
-
-      setOrder(currentScroll);
-
-      if (currentScroll >= 1) {
-        setHasCompleted(true);
-        setIsLocked(false);
-      }
+      setOrder(Math.min(1, Math.max(0, travelled)));
     };
 
-    const handleTouchStart = (e: TouchEvent) => {
-      const touch = e.touches[0];
-      if (touch) startY = touch.clientY;
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    let startY = 0;
+    update();
 
-    const handleTouchMove = (e: TouchEvent) => {
-      if (!isLocked || hasCompleted) return;
-
-      const touch = e.touches[0];
-      if (!touch) return;
-
-      const deltaY = startY - touch.clientY;
-      startY = touch.clientY;
-
-      const sensitivity = 0.003;
-      currentScroll += deltaY * sensitivity;
-      currentScroll = Math.max(0, Math.min(1, currentScroll));
-
-      setOrder(currentScroll);
-
-      if (currentScroll >= 1) {
-        setHasCompleted(true);
-        setIsLocked(false);
-      }
-    };
-
-    // Capture scroll events on the entire window, not just the container
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: false });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     return () => {
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
-  }, [isLocked, hasCompleted, isVisible]);
+  }, []);
 
   return (
     <div ref={containerRef} className={cn("relative h-full w-full", className)}>
-      <KnowledgeNetwork order={order} labels={true} />
-      
-      {!hasCompleted && (
-        <div className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 text-center">
-          <p className="tech-label animate-pulse">
-            {order < 0.3 ? "Scroll to organize knowledge" : 
-             order < 0.7 ? "Connecting concepts..." : 
-             "Almost there..."}
-          </p>
-          <div className="mt-2 h-1 w-32 overflow-hidden rounded-full bg-border">
-            <div 
-              className="h-full bg-signal transition-all duration-100"
-              style={{ width: `${order * 100}%` }}
-            />
-          </div>
+      <KnowledgeNetwork order={order} labels />
+
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 text-center transition-opacity duration-500"
+        style={{ opacity: order >= 0.98 ? 0 : 1 }}
+      >
+        <p className="tech-label">
+          {order < 0.35
+            ? "Unstructured"
+            : order < 0.75
+              ? "Connecting concepts"
+              : "Structured knowledge"}
+        </p>
+        <div className="mx-auto mt-2 h-px w-32 overflow-hidden bg-border">
+          <div
+            className="h-full bg-signal transition-[width] duration-150"
+            style={{ width: `${order * 100}%` }}
+          />
         </div>
-      )}
+      </div>
     </div>
   );
 }

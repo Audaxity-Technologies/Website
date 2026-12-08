@@ -2,6 +2,23 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
+import { Brand } from "./Brand";
+
+/**
+ * Section background tone.
+ *
+ * Pages alternate these so the scroll has a rhythm instead of one unbroken
+ * field of ivory. Every value comes from the existing palette — no new
+ * colours, only the steps already defined in styles.css.
+ */
+export type Tone = "base" | "cream" | "paper" | "deep";
+
+const TONE_CLASS: Record<Tone, string> = {
+  base: "",
+  cream: "surface-cream",
+  paper: "surface-paper",
+  deep: "surface-deep",
+};
 
 export function Section({
   id,
@@ -10,6 +27,7 @@ export function Section({
   children,
   className,
   bleed = false,
+  tone = "base",
 }: {
   id?: string;
   index?: string;
@@ -17,14 +35,21 @@ export function Section({
   children: ReactNode;
   className?: string;
   bleed?: boolean;
+  tone?: Tone;
 }) {
   return (
-    <section id={id} className={cn("rule-top py-20 md:py-32", className)}>
+    <section
+      id={id}
+      className={cn(
+        "site-section rule-top py-16 md:py-24",
+        TONE_CLASS[tone],
+        className,
+      )}
+    >
       <div className={bleed ? "" : "shell"}>
-        {(index || eyebrow) && (
-          <Reveal className="mb-10 flex items-baseline gap-4 md:mb-14">
-            {index && <span className="tech-label text-signal">{index}</span>}
-            {eyebrow && <span className="tech-label">{eyebrow}</span>}
+        {eyebrow && (
+          <Reveal className="mb-6 md:mb-8">
+            <span className="section-label">{eyebrow}</span>
           </Reveal>
         )}
         {children}
@@ -43,9 +68,9 @@ export function PageHeader({
   intro: string;
 }) {
   return (
-    <header className="shell pt-32 pb-16 md:pt-44 md:pb-24">
+    <header className="page-header shell pt-28 pb-12 md:pt-36 md:pb-16">
       <Reveal>
-        <p className="tech-label text-signal">{eyebrow}</p>
+        <p className="section-label text-signal">{eyebrow}</p>
       </Reveal>
       <Reveal delay={80}>
         <h1 className="display-lg mt-6 max-w-4xl">{title}</h1>
@@ -69,7 +94,9 @@ export function Pipeline({
         <li key={s.label} className="bg-background">
           <Reveal delay={i * 70} className="flex h-full flex-col p-6">
             <div className="flex items-center justify-between">
-              <span className="tech-label">{String(i + 1).padStart(2, "0")}</span>
+              <span className="tech-label">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               {i < stages.length - 1 && (
                 <span aria-hidden className="text-signal">
                   →
@@ -79,7 +106,10 @@ export function Pipeline({
             <h3 className="mt-6 font-display text-lg font-medium">{s.label}</h3>
             <ul className="mt-4 space-y-1.5">
               {s.items.map((it) => (
-                <li key={it} className="font-mono text-[0.7rem] tracking-wide text-muted-foreground">
+                <li
+                  key={it}
+                  className="font-mono text-[0.7rem] tracking-wide text-muted-foreground"
+                >
                   {it}
                 </li>
               ))}
@@ -99,10 +129,17 @@ export function StatementGrid({
   return (
     <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
       {items.map((it, i) => (
-        <Reveal key={it.title} delay={i * 60} className="bg-background p-7 md:p-9">
-          <span className="tech-label text-signal">{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="mt-6 font-display text-xl font-medium">{it.title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{it.body}</p>
+        <Reveal
+          key={it.title}
+          delay={i * 60}
+          className="bg-background p-7 md:p-9"
+        >
+          <h3 className="font-display text-xl leading-snug font-medium">
+            {it.title}
+          </h3>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            {it.body}
+          </p>
         </Reveal>
       ))}
     </div>
@@ -123,7 +160,7 @@ export function CTABand({
   return (
     <section className="rule-top py-20 md:py-28">
       <div className="shell">
-        <Reveal className="flex flex-col gap-8 border border-border bg-cream p-8 md:flex-row md:items-end md:justify-between md:p-14">
+        <Reveal className="cta-panel flex flex-col gap-8 border border-border bg-cream p-8 md:flex-row md:items-center md:justify-between md:p-12">
           <div>
             <h2 className="display-md max-w-xl">{title}</h2>
             <p className="lead mt-4 text-[1rem]">{body}</p>
@@ -145,41 +182,48 @@ export function CTABand({
 export function Footer() {
   const cols = [
     {
-      title: "Company",
+      title: "Products",
       links: [
+        { to: "/minutes", label: "Minutes" },
+        { to: "/products/ai-wearable", label: "AI Wearable Band" },
         { to: "/platform", label: "Platform" },
-        { to: "/vision", label: "Vision" },
-        { to: "/about", label: "About" },
       ],
     },
     {
-      title: "Product",
-      links: [{ to: "/minutes", label: "Minutes" }],
+      title: "Company",
+      links: [
+        { to: "/about", label: "About" },
+        { to: "/vision", label: "Vision" },
+      ],
     },
     {
-      title: "Contact",
-      links: [{ to: "/contact", label: "Get in touch" }],
+      title: "More",
+      links: [
+        { to: "/trust", label: "Trust & recording" },
+        { to: "/changelog", label: "Build log" },
+        { to: "/contact", label: "Get in touch" },
+        { to: "/privacy", label: "Privacy" },
+        { to: "/terms", label: "Terms" },
+      ],
     },
   ];
 
   return (
     <footer className="rule-top bg-cream">
-      <div className="shell py-16 md:py-24">
+      <div className="shell py-12 md:py-14">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,minmax(0,0.6fr))]">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="size-1.5 rounded-full bg-signal" />
-              <span className="font-display text-sm font-semibold tracking-[0.22em] uppercase">
-                Audaxity
-              </span>
-            </div>
-            <p className="mt-5 max-w-xs font-display text-2xl leading-tight tracking-tight">
-              Making messy human knowledge actionable.
+            <Link to="/" aria-label="Audaxity home">
+              <Brand />
+            </Link>
+            <p className="brand-tagline footer-tagline">
+              <span>The Universe Holds Every Word.</span>
+              <span>Audaxity Holds Yours.</span>
             </p>
           </div>
           {cols.map((c) => (
             <div key={c.title}>
-              <p className="tech-label">{c.title}</p>
+              <p className="section-label">{c.title}</p>
               <ul className="mt-5 space-y-3">
                 {c.links.map((l) => (
                   <li key={l.to}>
@@ -195,11 +239,8 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Audaxity Technologies</p>
-          <p className="font-mono tracking-[0.16em] uppercase">
-            Information → Intelligence → Action
-          </p>
         </div>
       </div>
     </footer>

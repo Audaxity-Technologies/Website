@@ -1,387 +1,205 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reveal } from "@/components/site/Reveal";
-import {
-  CTABand,
-  PageHeader,
-  Pipeline,
-  Section,
-  StatementGrid,
-} from "@/components/site/blocks";
-import { MasterCaptureOverview } from "@/components/site/MasterCaptureOverview";
-import { WaitlistForm } from "@/components/site/WaitlistForm";
-import { RAGChatbot } from "@/components/site/RAGChatbot";
-import { TeacherDashboard } from "@/components/site/TeacherDashboard";
-import { WeeklyPlanner } from "@/components/site/WeeklyPlanner";
+import { ogImage, SITE_URL } from "@/lib/seo";
+import { Section } from "@/components/site/blocks";
+import { CoursePreview } from "@/components/live/CoursePreview";
+import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
+import { StudentNotes } from "@/components/live/deck/StudentNotes";
+import { ThreeProblems } from "@/components/live/deck/ThreeProblems";
 import { HODDashboard } from "@/components/site/HODDashboard";
-import { TeachingQualityReview } from "@/components/site/TeachingQualityReview";
-import { WaveformTranscriptNotes } from "@/components/site/WaveformTranscriptNotes";
-import { AnnouncementDetection } from "@/components/site/AnnouncementDetection";
-import { MinutesDemo } from "@/components/site/MinutesDemo";
+import { SyllabusToDeck } from "@/components/live/SyllabusToDeck";
+import { WaitlistForm } from "@/components/site/WaitlistForm";
+import { StatusToken } from "@/components/live/StatusToken";
+import { ProductWorkspace } from "@/components/site/ProductWorkspace";
 
-const title = "Minutes — AI Academic Intelligence Platform | Audaxity";
+const title =
+  "Minutes — Your syllabus. Your plan. Your class, ready. | Audaxity";
 const description =
-  "Minutes turns lectures, discussions and course material into structured, course-aware academic knowledge students and teachers can question, revise and act on.";
-
+  "Turn your syllabus into a timetable-aware teaching plan, class decks and a record of coverage. Minutes is being developed with early colleges and coaching institutes.";
 export const Route = createFileRoute("/minutes")({
   head: () => ({
+    links: [{ rel: "canonical", href: `${SITE_URL}/minutes` }],
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...ogImage("minutes"),
     ],
   }),
   component: MinutesPage,
 });
-
 function MinutesPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Product 01 — Higher education"
-        title={
-          <>
-            Minutes understands
+      <header className="shell page-intro launch-product-hero">
+        <div>
+          <p className="section-label">Minutes / For colleges & coaching</p>
+          <h1 className="hero-title">
+            Your next class.
             <br />
-            academic knowledge.
-          </>
-        }
-        intro="An AI academic intelligence platform. Minutes captures what happens in a course and keeps it as structured, connected knowledge — not a pile of transcripts."
-      />
-
-      <div className="shell pb-8">
-        <Reveal>
-          <MasterCaptureOverview />
-        </Reveal>
-      </div>
-
-      <Section index="00" eyebrow="The problem">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl">
-            Academic knowledge is lost in the classroom.
-          </h2>
-        </Reveal>
-        <Reveal delay={150} className="mt-14">
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="group relative border border-border bg-gradient-to-br from-background to-cream-soft rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-ember/50 hover:shadow-lg hover:shadow-ember/5">
-              <div className="absolute top-0 right-0 size-32 bg-ember/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-ember/10 transition-colors" />
-              <div className="relative">
-                <div className="size-14 rounded-2xl bg-gradient-to-br from-ember to-ember/80 flex items-center justify-center mb-5 shadow-lg shadow-ember/20">
-                  <span className="text-2xl">👨‍🎓</span>
-                </div>
-                <h3 className="font-semibold text-xl mb-3 text-foreground">Students</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Miss explanations, end up with incomplete/inconsistent notes
-                </p>
-              </div>
-            </div>
-            <div className="group relative border border-border bg-gradient-to-br from-background to-violet-soft/30 rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-violet/50 hover:shadow-lg hover:shadow-violet/5">
-              <div className="absolute top-0 right-0 size-32 bg-violet/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-violet/10 transition-colors" />
-              <div className="relative">
-                <div className="size-14 rounded-2xl bg-gradient-to-br from-violet to-violet/80 flex items-center justify-center mb-5 shadow-lg shadow-violet/20">
-                  <span className="text-2xl">👨‍🏫</span>
-                </div>
-                <h3 className="font-semibold text-xl mb-3 text-foreground">Teachers</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  No way to track syllabus coverage, burn time on repetitive doubts
-                </p>
-              </div>
-            </div>
-            <div className="group relative border border-border bg-gradient-to-br from-background to-signal-soft/30 rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:border-signal/50 hover:shadow-lg hover:shadow-signal/5">
-              <div className="absolute top-0 right-0 size-32 bg-signal/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-signal/10 transition-colors" />
-              <div className="relative">
-                <div className="size-14 rounded-2xl bg-gradient-to-br from-signal to-signal/80 flex items-center justify-center mb-5 shadow-lg shadow-signal/20">
-                  <span className="text-2xl">🏛️</span>
-                </div>
-                <h3 className="font-semibold text-xl mb-3 text-foreground">Institutions</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Zero real-time visibility into coverage, pace, or gaps
-                </p>
-              </div>
-            </div>
+            <span className="hero-emphasis">Already prepared.</span>
+          </h1>
+          <p className="lead">
+            Upload your syllabus. Get a plan that fits your timetable, slides
+            for every class, and a clear view of what you’ve taught.
+          </p>
+          <div className="mt-6">
+            <StatusToken status="building" label="In pilot development" />
           </div>
-        </Reveal>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#demo" className="btn-base btn-solid">
+              Request a demo
+            </a>
+            <a href="#see-it" className="btn-base btn-ghost">
+              Explore the workflow
+            </a>
+          </div>
+          <p className="hero-note">
+            Ask for a demo on your course. Public sign-up isn’t open yet.
+          </p>
+        </div>
+        <div className="hero-product">
+          <CoursePreview />
+        </div>
+      </header>
+      <Section eyebrow="The problem" className="launch-section">
+        <div className="section-heading">
+          <h2 className="display-lg">
+            At 9:14 this morning, someone explained it better than the textbook
+            does.
+          </h2>
+          <p>
+            By lunch it existed in four students’ memories, and three of them
+            wrote it down wrong. That is not a classroom problem — it is the
+            shape of almost everything important that happens in an institution.
+          </p>
+        </div>
+        <ThreeProblems />
       </Section>
 
-      <Section index="01" eyebrow="How it works">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl">
-            From the room to the knowledge graph.
-          </h2>
-        </Reveal>
-        <Reveal delay={150} className="mt-14">
-          <MinutesDemo />
-        </Reveal>
+      <Section
+        id="see-it"
+        eyebrow="One connected course"
+        tone="cream"
+        className="launch-section"
+      >
+        <div className="section-heading">
+          <h2 className="display-lg">From syllabus to taught.</h2>
+          <p>
+            Start with your document. Leave with a class plan, a deck, and
+            evidence of coverage.
+          </p>
+        </div>
+        <SyllabusToDeck />
       </Section>
-
-      <Section index="02" eyebrow="Surfaces">
-        <Reveal>
-          <h2 className="display-lg max-w-2xl">
-            Five ways the course becomes usable.
-          </h2>
-        </Reveal>
-        <div className="mt-14">
-          <StatementGrid
-            items={[
-              {
-                title: "Lecture intelligence",
-                body: "A recorded session becomes structured concepts, explanations and obligations — with the wording of the professor preserved where it matters.",
-              },
-              {
-                title: "Knowledge map",
-                body: "Concepts link across lectures, subjects, syllabus sections and references, so a topic can be traced through the whole semester.",
-              },
-              {
-                title: "Ask your course",
-                body: "Questions are answered from the actual course record, with the lecture and section the answer came from.",
-              },
-              {
-                title: "Revision intelligence",
-                body: "Concept sheets and checks generated from what was really taught, weighted by syllabus and assessment relevance.",
-              },
-              {
-                title: "Teacher intelligence",
-                body: "Coverage against the syllabus, concepts introduced versus revisited, and what students repeatedly ask about.",
-              },
-              {
-                title: "Academic memory",
-                body: "Every week compounds. Later lectures inherit the context of earlier ones instead of starting from zero.",
-              },
-            ]}
+      <Section eyebrow="A useful view for everyone" className="launch-section">
+        <div className="section-heading">
+          <h2 className="display-lg">One course. Three perspectives.</h2>
+          <p>
+            Explore the sample workspace. Open a class, revise a topic, or check
+            how teaching is progressing.
+          </p>
+        </div>
+        <ProductWorkspace
+          label="Minutes workspace"
+          views={[
+            {
+              label: "Teachers",
+              title: "Your semester, ready to teach.",
+              description:
+                "Open any week for the class deck and speaker notes.",
+              content: <SemesterCalendar />,
+            },
+            {
+              label: "Students",
+              title: "Return to the class you missed.",
+              description:
+                "Notes, flashcards and answers connected to the lesson.",
+              content: <StudentNotes />,
+            },
+            {
+              label: "Departments",
+              title: "See where teaching needs attention.",
+              description:
+                "Compare syllabus coverage with the plan. Open a course for the detail.",
+              content: <HODDashboard />,
+            },
+          ]}
+        />
+      </Section>
+      <Section
+        id="demo"
+        eyebrow="Try your own syllabus"
+        tone="deep"
+        className="launch-section"
+      >
+        <div className="waitlist-layout">
+          <div>
+            <h2 className="display-lg">
+              Bring one course.
+              <br />
+              Judge the output.
+            </h2>
+            <p className="lead mt-5">
+              We’ll walk through your teaching plan and class slides together.
+              For colleges, departments and coaching institutes.
+            </p>
+            <p className="demo-expectation">
+              Our team will reply, usually within a couple of days, to arrange
+              the demo.
+            </p>
+          </div>
+          <WaitlistForm
+            heading="Request a Minutes demo"
+            interest="Minutes demo"
+            messageLabel="Your institution and course"
+            messageHint="(optional)"
+            submitLabel="Request a demo"
+            successTitle="Your request is in."
+            successBody="Our team will reply to arrange a demo, usually within a couple of days."
+            footnote="Your details are used only to respond about Minutes."
           />
         </div>
       </Section>
-
-      <Section index="03" eyebrow="What students get">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <Reveal>
-              <h2 className="display-lg max-w-xl mb-6">
-                Structured knowledge that actually helps them study.
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="lead mb-8">
-                Not more recordings to watch. Minutes turns lectures into
-                searchable, connected knowledge students can question and revise
-                from.
+      <Section eyebrow="Before you ask" className="launch-section">
+        <div className="faq-layout">
+          <h2 className="display-md">A few useful details.</h2>
+          <div className="faq-list">
+            <details>
+              <summary>Can I use Minutes today?</summary>
+              <p>
+                Minutes is in pilot development. Request a demo on your course;
+                the interactive screens here use illustrative sample data.
               </p>
-            </Reveal>
-            <Reveal delay={150}>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>AI-generated structured lecture notes</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Exam-ready summaries and revision material</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-violet mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    AI doubt-solving assistant grounded in their own lectures
-                    (RAG-based)
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Searchable lecture history across the whole course
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Personalized learning support</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Important announcements auto-detected (deadlines, materials,
-                    exam info)
-                  </span>
-                </li>
-              </ul>
-            </Reveal>
+            </details>
+            <details>
+              <summary>Where does the teaching material come from?</summary>
+              <p>
+                Your syllabus sets the topics. Minutes prepares a plan and
+                teaching material for faculty to review. Coverage is assessed
+                against lecture content, with the source available to check.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Does this replace faculty or guarantee accreditation?
+              </summary>
+              <p>
+                No. Faculty review the material and lead the class. Teaching
+                records can support internal reviews; suitability for NAAC or
+                NBA evidence needs to be checked by your institution.
+              </p>
+            </details>
+            <details>
+              <summary>Do we need the wearable?</summary>
+              <p>
+                No. Minutes works with a phone or laptop microphone. The
+                wearable is a separate hardware concept.
+              </p>
+            </details>
           </div>
-          <Reveal delay={150} className="space-y-6">
-            <RAGChatbot />
-            <AnnouncementDetection />
-          </Reveal>
         </div>
       </Section>
-
-      <Section index="04" eyebrow="What teachers get">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <Reveal>
-              <h2 className="display-lg max-w-xl mb-6">
-                Visibility into their own teaching without manual tracking.
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="lead mb-8">
-                No more guesswork about pace, coverage, or what students are
-                actually asking. Minutes surfaces what matters from the lectures
-                you're already giving.
-              </p>
-            </Reveal>
-            <Reveal delay={150}>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Automatic transcription and note generation</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Syllabus tracking with live coverage percentage</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Teaching-progress visibility (pace vs. expected)</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Missed-topic alerts before they become a gap</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Reduced repetitive workload (fewer repeat doubts, less
-                    manual note-writing)
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Analytics on their own teaching pace, content depth, and
-                    student engagement
-                  </span>
-                </li>
-              </ul>
-            </Reveal>
-          </div>
-          <Reveal delay={150} className="space-y-6">
-            <TeacherDashboard />
-            <WeeklyPlanner />
-          </Reveal>
-        </div>
-      </Section>
-
-      <Section index="05" eyebrow="What institutions get">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <Reveal>
-              <h2 className="display-lg max-w-xl mb-6">
-                Department-wide academic intelligence they currently have no way
-                to access.
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="lead mb-8">
-                From individual classrooms to department-level insights. Minutes
-                gives administrators the visibility they need without invasive
-                surveillance.
-              </p>
-            </Reveal>
-            <Reveal delay={150}>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Institution-wide academic intelligence</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>Department- and teacher-wise syllabus tracking</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Teaching-progress monitoring across the department
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Centralized, searchable institutional knowledge repository
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Academic transparency and data-driven decision support
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm">
-                  <span className="text-ember mt-0.5 flex-shrink-0">→</span>
-                  <span>
-                    Support for accreditation/compliance documentation
-                  </span>
-                </li>
-              </ul>
-            </Reveal>
-          </div>
-          <Reveal delay={150} className="space-y-6">
-            <HODDashboard />
-            <TeachingQualityReview />
-          </Reveal>
-        </div>
-      </Section>
-
-      <Section id="waitlist" index="06" eyebrow="Get early access">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <Reveal>
-              <h2 className="display-lg max-w-xl mb-6">
-                Bring Minutes to your institution.
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="lead mb-8">
-                We're working with early higher-education partners as Minutes
-                develops. Join the waitlist to get early access when we launch.
-              </p>
-            </Reveal>
-            <Reveal delay={200}>
-              <WaitlistForm />
-            </Reveal>
-          </div>
-          <Reveal delay={150} className="flex items-center">
-            <div className="w-full">
-              <div className="border border-border bg-background p-8">
-                <h4 className="text-lg font-medium mb-4">What you'll get:</h4>
-                <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-start gap-3">
-                    <span className="text-signal mt-1">→</span>
-                    <span>Early access to Minutes for your department</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-signal mt-1">→</span>
-                    <span>Direct input on product development</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-signal mt-1">→</span>
-                    <span>Priority support during onboarding</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-signal mt-1">→</span>
-                    <span>Exclusive updates on our progress</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-
-      <CTABand
-        title="Bring Minutes to your department."
-        body="We're working with early higher-education partners as Minutes develops."
-        primary={{ to: "/contact", label: "Talk to us" }}
-        secondary={{ to: "/platform", label: "See the architecture" }}
-      />
     </>
   );
 }

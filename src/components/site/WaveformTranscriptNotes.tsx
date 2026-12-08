@@ -3,7 +3,8 @@ import { useState, useEffect } from "react";
 export function WaveformTranscriptNotes() {
   const [transcript, setTranscript] = useState("");
   const [showNotes, setShowNotes] = useState(false);
-  const fullTranscript = "Photosynthesis is the process by which plants convert light energy into chemical energy, using chlorophyll to absorb sunlight in the chloroplasts.";
+  const fullTranscript =
+    "Photosynthesis is the process by which plants convert light energy into chemical energy, using chlorophyll to absorb sunlight in the chloroplasts.";
 
   useEffect(() => {
     let index = 0;
@@ -71,7 +72,8 @@ export function WaveformTranscriptNotes() {
         </div>
       </div>
       <p className="sim-disclosure">
-        Interface shown is a product simulation · Minutes is currently in pilot development
+        Interface shown is a product simulation · Minutes is currently in pilot
+        development
       </p>
     </div>
   );

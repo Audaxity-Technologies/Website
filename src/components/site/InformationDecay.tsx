@@ -1,82 +1,178 @@
-import { useEffect, useState, useRef } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
+import { useOnScreen, useReducedMotion } from "@/components/live/useOnScreen";
+
+/** A fleeting paragraph gives way to a different message under the cursor. */
+const PARAGRAPH =
+  "At 9:14 on Tuesday she explained why the Calvin cycle is called a cycle — that RuBP is remade at the end, which is the only reason it can run again. She said next week's exam depends on it. Someone asked why only one G3P leaves, and she drew the regeneration arrow twice. Three students wrote it down. Two wrote it down wrong.";
+
+/** Stable scatter, so the words never vanish left to right. */
+function scatter(count: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const n = Math.sin(i * 12.9898) * 43758.5453;
+    return n - Math.floor(n);
+  });
+}
 
 export function InformationDecay() {
-  const [countdown, setCountdown] = useState(6);
-  const [fading, setFading] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const countdownRef = useRef<NodeJS.Timeout | null>(null);
+  const headingId = useId();
+  const revealRef = useRef<HTMLDivElement>(null);
+  const { ref, intersecting } = useOnScreen<HTMLElement>(0.3);
+  const reduced = useReducedMotion();
+  const [phase, setPhase] = useState<"waiting" | "showing" | "fading" | "gone">(
+    "waiting",
+  );
+  const [revealed, setRevealed] = useState(false);
+  const frame = useRef<number | null>(null);
+  const pointer = useRef({ x: 0, y: 0, maskX: 0, maskY: 0 });
 
-  const startDecay = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    if (countdownRef.current) clearInterval(countdownRef.current);
-
-    setFading(false);
-    let count = 6;
-    setCountdown(count);
-
-    countdownRef.current = setInterval(() => {
-      count--;
-      setCountdown(Math.max(count, 0));
-      if (count <= 0 && countdownRef.current) {
-        clearInterval(countdownRef.current);
-      }
-    }, 1000);
-
-    timerRef.current = setTimeout(() => {
-      setFading(true);
-    }, 6000);
-  };
+  const words = useMemo(() => PARAGRAPH.split(" "), []);
+  const delays = useMemo(() => scatter(words.length), [words.length]);
 
   useEffect(() => {
-    startDecay();
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-      if (countdownRef.current) clearInterval(countdownRef.current);
+    if (intersecting && phase === "waiting") setPhase("showing");
+  }, [intersecting, phase]);
+
+  // The complete paragraph is gone about 1.6 seconds after entering view.
+  useEffect(() => {
+    if (!intersecting || reduced || revealed || phase !== "showing") return;
+    const timeout = window.setTimeout(() => setPhase("fading"), 1200);
+    return () => window.clearTimeout(timeout);
+  }, [intersecting, reduced, revealed, phase]);
+
+  useEffect(() => {
+    if (phase !== "fading") return;
+    const timeout = window.setTimeout(() => setPhase("gone"), 400);
+    return () => window.clearTimeout(timeout);
+  }, [phase]);
+
+  useEffect(
+    () => () => {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+    },
+    [],
+  );
+
+  function moveLight(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType === "touch" || reduced) return;
+    const field = event.currentTarget;
+    const bounds = field.getBoundingClientRect();
+    const revealBounds = revealRef.current?.getBoundingClientRect() ?? bounds;
+    pointer.current = {
+      x: event.clientX - bounds.left,
+      y: event.clientY - bounds.top,
+      maskX: event.clientX - revealBounds.left,
+      maskY: event.clientY - revealBounds.top,
     };
-  }, []);
+    field.dataset["pointing"] = "true";
+    if (frame.current !== null) return;
+    frame.current = requestAnimationFrame(() => {
+      field.style.setProperty("--spot-x", `${pointer.current.x}px`);
+      field.style.setProperty("--spot-y", `${pointer.current.y}px`);
+      field.style.setProperty("--reveal-x", `${pointer.current.maskX}px`);
+      field.style.setProperty("--reveal-y", `${pointer.current.maskY}px`);
+      frame.current = null;
+    });
+  }
+
+  function revealOnTouch(event: PointerEvent<HTMLElement>) {
+    if (
+      event.pointerType !== "touch" ||
+      (event.target instanceof Element && event.target.closest("button"))
+    )
+      return;
+    if (phase === "gone") setRevealed(true);
+  }
+
+  function toggleReveal() {
+    if (revealed) {
+      setRevealed(false);
+      setPhase("showing");
+    } else {
+      setRevealed(true);
+    }
+  }
 
   return (
-    <div className="border border-border bg-background">
-      <div className="flex items-center justify-between border-b border-border px-5 py-3.5 font-mono text-xs text-muted-foreground">
-        <span className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-ember" />
-          <span className="font-semibold text-foreground">Untracked · Team standup, 9:14 AM</span>
-        </span>
-        <span>Live</span>
-      </div>
+    <section
+      ref={ref}
+      id="keep-the-context"
+      className="conversation-field"
+      aria-labelledby={headingId}
+      data-phase={phase}
+      data-revealed={revealed || reduced}
+      onPointerEnter={moveLight}
+      onPointerMove={moveLight}
+      onPointerLeave={(event) => {
+        event.currentTarget.dataset["pointing"] = "false";
+      }}
+      onPointerDown={revealOnTouch}
+    >
+      <h2 id={headingId} className="sr-only">
+        Don’t let conversations disappear.
+      </h2>
+      {/* The paragraph is decorative in the accessibility tree; it is read
+          here once, in full, rather than as a pile of word spans. */}
+      <p className="sr-only">{PARAGRAPH}</p>
 
-      <div className="p-12 relative min-h-[280px]">
-        <div className="max-w-[420px] mx-auto text-left">
-          <div className={`mb-4 transition-all duration-[2400ms] ease-in-out ${fading ? 'opacity-[0.15] blur-[1.5px]' : 'opacity-100 blur-0'}`}>
-            <p className="font-mono text-[0.625rem] uppercase tracking-widest text-muted-foreground mb-2">Priya</p>
-            <p className="text-sm leading-relaxed text-foreground mb-4">We're blocked on the vendor API until Thursday — can we move the demo?</p>
-          </div>
-          <div className={`mb-4 transition-all duration-[2400ms] ease-in-out ${fading ? 'opacity-[0.15] blur-[1.5px]' : 'opacity-100 blur-0'}`}>
-            <p className="font-mono text-[0.625rem] uppercase tracking-widest text-muted-foreground mb-2">Arjun</p>
-            <p className="text-sm leading-relaxed text-foreground mb-4">Yeah, let's push to Friday. I'll also need the updated deck by Wednesday EOD.</p>
-          </div>
-          <div className={`transition-all duration-[2400ms] ease-in-out ${fading ? 'opacity-[0.15] blur-[1.5px]' : 'opacity-100 blur-0'}`}>
-            <p className="font-mono text-[0.625rem] uppercase tracking-widest text-muted-foreground mb-2">Priya</p>
-            <p className="text-sm leading-relaxed text-foreground">Sure. Also — reminder, budget sign-off has to happen before we touch the vendor contract.</p>
-          </div>
-        </div>
+      <div
+        className="hairline-grid conversation-background-grid"
+        aria-hidden="true"
+      />
+      <div className="conversation-light" aria-hidden="true" />
 
-        <div className="text-center mt-6">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-violet">
-            Fading in <span className="font-bold">{countdown}</span>s — nobody wrote this down.
+      <div className="shell conversation-type-stage" aria-hidden="true">
+        <div className="conversation-losing">
+          <p className="conversation-paragraph">
+            {words.map((word, i) => (
+              <span
+                key={`${word}-${i}`}
+                style={{
+                  transitionDelay: `${Math.round((delays[i] ?? 0) * 120)}ms`,
+                }}
+              >
+                {word}{" "}
+              </span>
+            ))}
           </p>
-          <button
-            onClick={startDecay}
-            className="mt-4 mx-auto block font-mono text-[0.6875rem] text-muted-foreground bg-transparent border border-border px-3.5 py-1.5 rounded-full hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
-          >
-            ↻ Replay
-          </button>
+        </div>
+        <div
+          ref={revealRef}
+          id={`${headingId}-words`}
+          className="conversation-return"
+        >
+          <span>Don’t let</span>
+          <span>conversations</span>
+          <span>disappear.</span>
         </div>
       </div>
 
-      <p className="border-t border-border py-3.5 text-center font-mono text-[0.625rem] text-muted-foreground tracking-wide uppercase opacity-70 italic">
-        This is what Audaxity exists to stop.
-      </p>
-    </div>
+      <div className="shell conversation-field-footer">
+        <p>
+          <span className="conversation-mouse-hint">
+            Move your cursor to reveal the message.
+          </span>
+          <span className="conversation-touch-hint">
+            Tap to reveal the message.
+          </span>
+          <span className="conversation-static-hint">Keep what matters.</span>
+        </p>
+        <button
+          type="button"
+          aria-controls={`${headingId}-words`}
+          aria-pressed={revealed || reduced}
+          onClick={toggleReveal}
+          className="conversation-reveal-control"
+        >
+          {revealed ? "Replay fade" : "Reveal message"}
+        </button>
+      </div>
+    </section>
   );
 }

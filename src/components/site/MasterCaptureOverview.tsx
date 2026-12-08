@@ -211,9 +211,9 @@ export function MasterCaptureOverview() {
             <div className="mini-note">
               <p className="t">Photosynthesis</p>
               <p className="s">
-                Process by which plants convert light energy into chemical energy.
-                Uses chlorophyll to absorb sunlight in chloroplasts, producing
-                glucose and oxygen.
+                Process by which plants convert light energy into chemical
+                energy. Uses chlorophyll to absorb sunlight in chloroplasts,
+                producing glucose and oxygen.
               </p>
             </div>
           </div>

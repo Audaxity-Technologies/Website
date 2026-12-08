@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { CTABand, PageHeader, Section } from "@/components/site/blocks";
 
-const title = "Vision — The intelligence layer for human knowledge | Audaxity";
+const title =
+  "Vision — The intelligence layer for human conversations | Audaxity";
 const description =
   "Audaxity starts in higher education with Minutes and extends the same understanding-to-action pattern to research, organisations and other knowledge-heavy domains.";
 
@@ -22,9 +23,15 @@ export const Route = createFileRoute("/vision")({
 
 const DOMAINS = [
   {
-    tag: "Live — Minutes",
+    tag: "Pilot development — Minutes",
     name: "Education",
     flow: "Lecture → concepts → course context → student & teacher outcomes",
+    status: "current",
+  },
+  {
+    tag: "Software prototype / hardware concept",
+    name: "Personal capture",
+    flow: "Conversation → memory → prepared action → your approval",
     status: "current",
   },
   {
@@ -52,8 +59,8 @@ function VisionPage() {
     <>
       <PageHeader
         eyebrow="Vision"
-        title="Start narrow. Prove the pattern. Extend the layer."
-        intro="The same transformation — understand, structure, act — applies wherever organisations run on human knowledge. We earn the right to each new domain by finishing the first one properly."
+        title="Start with a real need. Build from what we learn."
+        intro="We’re starting with course knowledge and conversation capture. The longer-term ambition is to help people carry context from what they hear into the work they do."
       />
 
       <Section index="01" eyebrow="Where the pattern travels">
@@ -65,7 +72,7 @@ function VisionPage() {
               as="li"
               className="flex flex-col gap-3 bg-background p-6 md:flex-row md:items-center md:justify-between md:p-8"
             >
-              <div className="flex items-baseline gap-5">
+              <div className="flex flex-col gap-3">
                 <span
                   className={
                     d.status === "current"
@@ -77,14 +84,17 @@ function VisionPage() {
                 </span>
                 <h3 className="font-display text-2xl font-medium">{d.name}</h3>
               </div>
-              <p className="font-mono text-[0.72rem] text-muted-foreground">{d.flow}</p>
+              <p className="text-base text-muted-foreground md:max-w-md">
+                {d.flow}
+              </p>
             </Reveal>
           ))}
         </ul>
         <Reveal delay={120}>
           <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-            Only Minutes is being built today. The other domains describe where the architecture can
-            go — not products that exist.
+            Minutes and the wearable's software are being built today; the band
+            itself is deferred. The other domains describe where the
+            architecture can go — not products that exist.
           </p>
         </Reveal>
       </Section>
@@ -92,15 +102,15 @@ function VisionPage() {
       <Section index="02" eyebrow="The long view">
         <Reveal>
           <blockquote className="display-lg max-w-4xl">
-            “The bottleneck was never generating text. It was understanding what already
-            <span className="text-signal"> happened</span>.”
+            “Keep the context close to the work.”
           </blockquote>
         </Reveal>
         <Reveal delay={120}>
           <p className="lead mt-8">
-            If a system genuinely understands an organisation's record — what was said, decided,
-            taught and agreed — then acting on it stops being automation and starts being judgement
-            support. That layer is what Audaxity is building.
+            A useful record should help people see what was said, understand
+            what changed, and make a better next decision. That is the direction
+            we want the products to grow in, with sources and human review kept
+            in reach.
           </p>
         </Reveal>
       </Section>
