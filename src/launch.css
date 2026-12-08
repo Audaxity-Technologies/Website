@@ -3824,3 +3824,382 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * The student's course
+ *
+ * Three questions a student arrives with — I missed Tuesday, the exam is
+ * tomorrow, do I actually know this — and in each one the rule the product
+ * will not break is printed next to the answer rather than claimed in a FAQ.
+ * ------------------------------------------------------------------------- */
+
+.away-body,
+.revise-body,
+.know-body {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.away-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.away-dates label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.away-dates input {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color-scheme: light dark;
+}
+
+.away-rule,
+.revise-rule {
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--border);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.away-total {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.away-total strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.away-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.away-list > li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+}
+
+.away-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+
+.away-head span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.away-head strong {
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.away-head em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.away-trap {
+  display: flex;
+  gap: 0.45rem;
+  align-items: start;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+.away-trap svg {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+.away-trap strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.away-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.away-route li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.away-route li[data-ready="false"] {
+  opacity: 0.55;
+  text-decoration: line-through currentcolor 1px;
+}
+
+/* --- the revision sheet -------------------------------------------------- */
+
+.revise-body h5,
+.know-body h5 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.3rem;
+}
+
+.revise-formulas,
+.revise-stressed {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.revise-formulas li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
+  background: var(--cream);
+}
+
+.revise-formulas code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.revise-formulas span,
+.revise-stressed span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+}
+
+.revise-stressed li {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--signal);
+}
+
+.revise-stressed p {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.revise-note {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+/* --- what the student actually knows ------------------------------------- */
+
+.know-legend {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.know-legend b {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.know-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.know-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.3rem 0.6rem;
+  align-items: center;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+}
+
+.know-topic {
+  font-size: 0.9375rem;
+}
+
+.know-taught,
+.know-level {
+  padding: 0.22rem 0.45rem;
+  border-radius: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.know-taught {
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.know-taught[data-on="false"] {
+  opacity: 0.5;
+}
+
+.know-level {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.know-level[data-level="strong"] {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+
+.know-level[data-level="learning"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.know-level[data-level="not-assessed"] {
+  border-style: dashed;
+  color: var(--muted-foreground);
+}
+
+.know-evidence {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 40rem) {
+  .know-list li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Delivery triage
+ *
+ * The courses that need someone this week, each with its reason — and the
+ * row that refuses to make a claim, which is the point of the whole panel.
+ * ------------------------------------------------------------------------- */
+
+.triage {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.triage-head h4 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.015em;
+}
+
+.triage-head p {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.triage-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.triage-list li {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-left-width: 2px;
+  border-radius: 0.6rem;
+}
+
+.triage-list li[data-signal="unpublished"] {
+  border-left-color: var(--signal);
+}
+
+.triage-list li[data-signal="unknown"] {
+  border-left-style: dashed;
+}
+
+.triage-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.triage-course {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+}
+
+.triage-course strong {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  margin-right: 0.45rem;
+}
+
+.triage-headline {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.triage-detail {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.triage-rule {
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--border);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}

@@ -4,9 +4,10 @@ import { Section } from "@/components/site/blocks";
 import { ClassroomLive } from "@/components/live/ClassroomLive";
 import { NoteStudio } from "@/components/live/NoteStudio";
 import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
-import { StudentNotes } from "@/components/live/deck/StudentNotes";
+import { StudentCourse } from "@/components/live/deck/StudentCourse";
 import { ThreeProblems } from "@/components/live/deck/ThreeProblems";
 import { HODDashboard } from "@/components/site/HODDashboard";
+import { DeliveryTriage } from "@/components/site/DeliveryTriage";
 import { SyllabusToDeck } from "@/components/live/SyllabusToDeck";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { StatusToken } from "@/components/live/StatusToken";
@@ -135,17 +136,22 @@ function MinutesPage() {
             },
             {
               label: "Students",
-              title: "Return to the class you missed.",
+              title: "The course, from where you are standing.",
               description:
-                "Notes, flashcards and answers connected to the lesson.",
-              content: <StudentNotes />,
+                "What you missed, one revision sheet, and what you actually know.",
+              content: <StudentCourse />,
             },
             {
               label: "Departments",
               title: "See where teaching needs attention.",
               description:
                 "Compare syllabus coverage with the plan. Open a course for the detail.",
-              content: <HODDashboard />,
+              content: (
+                <>
+                  <DeliveryTriage />
+                  <HODDashboard />
+                </>
+              ),
             },
           ]}
         />
