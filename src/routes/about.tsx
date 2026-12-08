@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CTABand, PageHeader, Section } from "@/components/site/blocks";
+import { Recognition } from "@/components/site/Recognition";
 import { GuidingPrinciples } from "@/components/site/GuidingPrinciples";
 import { StatusToken } from "@/components/live/StatusToken";
 
@@ -22,7 +23,7 @@ function AboutPage() {
     <>
       <PageHeader
         eyebrow="About Audaxity"
-        title="Good work starts in a conversation. We help it carry forward."
+        title="The Universe Holds Every Word. Audaxity Holds Yours."
         intro="Audaxity Technologies is an early-stage company building software that understands spoken knowledge and connects it to something people can use."
       />
       <Section eyebrow="Why we’re building this" tone="cream">
@@ -108,16 +109,8 @@ function AboutPage() {
           original navy-on-white JPEG, so CSS paints it in the current text
           colour and it works on ivory and on near-black from one file.
         */}
-        <div className="incubator mt-12">
-          <span
-            className="vnest-mark"
-            role="img"
-            aria-label="V-NEST, VIT Chennai Startup and Research Foundation"
-          />
-          <p className="text-muted-foreground">
-            Audaxity Technologies is incubated at V-NEST, the startup and
-            research foundation at VIT Chennai.
-          </p>
+        <div className="mt-10">
+          <Recognition />
         </div>
       </Section>
 

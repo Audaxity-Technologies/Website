@@ -144,3 +144,6 @@ vite.config.ts.timestamp-*
 
 # TanStack build cache
 .tanstack/
+
+# Local Cloudflare preview state
+.wrangler/preview-state/

@@ -25,28 +25,28 @@ const STEPS: Step[] = [
     label: "Syllabus",
     caption: "Upload it once",
     heading: "Start from the official document.",
-    body: "The approved syllabus is the source of truth. Every later step hangs off it, which is why nothing gets invented along the way.",
+    body: "Your approved syllabus sets the topics and hours for the course.",
   },
   {
     key: "plan",
     label: "Plan",
     caption: "Fitted to your timetable",
     heading: "45 syllabus hours into 36 real classes.",
-    body: "The plan is built against the classes you actually have, not the ones the syllabus assumes. You can move a topic and the rest re-fits.",
+    body: "Fit the topics to your available periods. Review and adjust the plan before teaching.",
   },
   {
     key: "deck",
     label: "Deck",
     caption: "Ready before you walk in",
     heading: "Walk into class 7 with the deck already made.",
-    body: "A projector-ready deck and a teaching plan for that class, paced for the period and the size of the room.",
+    body: "Slides, diagrams and speaker notes, paced for the class. Review them before you teach.",
   },
   {
     key: "coverage",
     label: "Coverage",
     caption: "Measured, not assumed",
-    heading: "Two honest numbers, and the evidence behind them.",
-    body: "Classes held is attendance. Syllabus actually taught is a different number, and Minutes will only claim a topic when the lecture transcript shows it was covered.",
+    heading: "See what was held. Check what was taught.",
+    body: "Compare teaching with the plan, and check coverage against the lecture transcript.",
   },
 ];
 

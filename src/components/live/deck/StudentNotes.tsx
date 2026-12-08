@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState, type KeyboardEvent } from "react";
 import { BookOpen, HelpCircle, Layers, Quote } from "lucide-react";
 import { CycleDiagram } from "./slide-visuals";
 import { CALVIN_DECK } from "./deck-data";
@@ -50,6 +50,26 @@ const QUESTIONS = [
 ];
 
 export function StudentNotes() {
+  const id = useId();
+  const tabKeys: Tab[] = ["notes", "cards", "ask"];
+  function moveTab(event: KeyboardEvent<HTMLButtonElement>, key: Tab) {
+    const current = tabKeys.indexOf(key);
+    const next =
+      event.key === "ArrowRight"
+        ? (current + 1) % 3
+        : event.key === "ArrowLeft"
+          ? (current + 2) % 3
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? 2
+              : undefined;
+    if (next === undefined) return;
+    event.preventDefault();
+    setTab(tabKeys[next]!);
+    document.getElementById(`${id}-${tabKeys[next]}`)?.focus();
+  }
+
   const [tab, setTab] = useState<Tab>("notes");
   const [asked, setAsked] = useState(0);
   const [flipped, setFlipped] = useState<number | null>(null);
@@ -75,6 +95,10 @@ export function StudentNotes() {
           <button
             key={key}
             role="tab"
+            id={`${id}-${key}`}
+            aria-controls={`${id}-panel`}
+            tabIndex={tab === key ? 0 : -1}
+            onKeyDown={(event) => moveTab(event, key)}
             type="button"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
@@ -89,11 +113,17 @@ export function StudentNotes() {
           className="notes-deck-link"
           onClick={() => setDeckOpen(true)}
         >
-          Open the class slides →
+          Open class slides
         </button>
       </div>
 
-      <div className="demo-content">
+      <div
+        className="demo-content"
+        id={`${id}-panel`}
+        role="tabpanel"
+        aria-labelledby={`${id}-${tab}`}
+        tabIndex={0}
+      >
         {tab === "notes" && (
           <div className="notes-body">
             <h4>The Calvin cycle</h4>

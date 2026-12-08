@@ -1,0 +1,351 @@
+:root .band-stage.band-engineering-stage {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+}
+.band-engineering-studio {
+  position: relative;
+  width: 100%;
+  background: var(--background);
+  color: var(--foreground);
+}
+.band-studio-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0 0;
+}
+.band-studio-topline > div {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+.band-studio-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.band-studio-subtitle {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.band-engineering-stage .band-viewport.band-engineering-viewport {
+  height: 650px;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in oklab, var(--paper) 75%, transparent),
+    transparent 75%
+  );
+  color: var(--foreground);
+}
+.band-engineering-stage .band-engineering-viewport canvas {
+  touch-action: pan-y !important;
+}
+.band-studio-gesture {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.band-studio-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+}
+.band-studio-loading img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.75;
+}
+.band-studio-loading > span {
+  position: relative;
+  align-self: end;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.band-studio-dock {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  display: grid;
+  gap: 1rem;
+}
+.band-assembly-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.band-explode-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--foreground);
+  color: var(--background);
+  border: 1px solid var(--foreground);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  padding: 0.8rem 1.25rem;
+  min-width: 11.5rem;
+  justify-content: center;
+}
+.band-explode-button:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--paper);
+}
+.band-assembly-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: min(100%, 31rem);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.band-assembly-slider input {
+  min-width: 5rem;
+  width: 100%;
+  accent-color: var(--signal);
+  cursor: pointer;
+  height: 1.5rem;
+}
+.band-view-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.band-view-presets,
+.band-secondary-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+}
+.band-view-presets button,
+.band-secondary-options button {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.8125rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  color: var(--muted-foreground);
+  min-height: 2.5rem;
+}
+.band-view-presets button:hover,
+.band-secondary-options button:hover {
+  color: var(--foreground);
+  background: var(--cream);
+}
+.band-view-presets button[aria-pressed="true"],
+.band-secondary-options button[aria-pressed="true"] {
+  color: var(--foreground);
+  border-color: var(--border);
+  background: var(--cream);
+}
+.band-engineering-studio .band-icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.5rem;
+  color: var(--muted-foreground);
+}
+.band-icon-button:hover {
+  color: var(--foreground);
+  background: var(--cream);
+}
+.band-studio-components {
+  padding: 1.25rem 0;
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+}
+.band-components-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.band-component-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+}
+.band-component-list button {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  padding: 0.4rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.band-component-list button:hover {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+.band-component-list button[aria-pressed="true"] {
+  color: var(--signal);
+  border-color: var(--border);
+  background: var(--cream);
+}
+.band-component-detail {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 3rem;
+  padding: 1.75rem 0 0.5rem;
+  min-height: 12rem;
+}
+.band-component-status {
+  color: var(--signal);
+  font-size: 0.75rem;
+  display: block;
+  margin-bottom: 0.65rem;
+}
+.band-component-detail h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.band-component-detail p {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  max-width: 65ch;
+}
+.band-component-detail a {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.band-fullscreen-error,
+.band-fallback-note {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  padding: 1rem 0;
+}
+.band-engineering-stage .band-engineering-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.band-poster-caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  width: calc(100% - 2rem);
+  text-align: center;
+}
+.band-poster-entry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+.band-poster-entry p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.band-engineering-studio:fullscreen {
+  padding: 1rem 2rem;
+  overflow-y: auto;
+  background: var(--background);
+}
+.band-engineering-studio:fullscreen .band-engineering-viewport {
+  height: calc(100dvh - 19rem);
+  min-height: 400px;
+}
+.band-engineering-studio:fullscreen .band-component-detail {
+  min-height: 0;
+}
+@media (max-width: 767px) {
+  .band-engineering-stage .band-viewport.band-engineering-viewport {
+    height: 470px;
+  }
+  .band-studio-topline > div {
+    display: block;
+  }
+  .band-studio-subtitle {
+    display: block;
+    margin-top: 0.25rem;
+  }
+  .band-assembly-control {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .band-explode-button {
+    align-self: flex-start;
+  }
+  .band-assembly-slider {
+    width: 100%;
+  }
+  .band-view-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .band-view-presets {
+    gap: 0;
+  }
+  .band-view-presets button {
+    padding: 0.5rem 0.6rem;
+  }
+  .band-studio-components {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .band-component-list {
+    gap: 0.25rem;
+  }
+  .band-component-list button {
+    padding: 0.5rem 0.65rem;
+  }
+  .band-component-detail {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    min-height: 0;
+  }
+  .band-engineering-studio:fullscreen {
+    padding: 1rem;
+  }
+  .band-engineering-studio:fullscreen .band-engineering-viewport {
+    height: calc(100dvh - 22rem);
+    min-height: 300px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-engineering-studio * {
+    transition-duration: 0.001ms;
+  }
+}
+:root .wearable-hero.wearable-engineering-hero {
+  display: block;
+}
+.wearable-engineering-hero > div:first-child {
+  max-width: 52rem;
+  margin-bottom: 2.5rem;
+}

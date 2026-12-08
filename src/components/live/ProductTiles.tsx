@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { StatusToken } from "./StatusToken";
 
 /**
@@ -180,23 +179,17 @@ export function ProductTiles() {
         </div>
         <div className="product-card-copy">
           <div className="tile-top">
-            <span className="tile-index">Product 01</span>
-            <StatusToken status="building" label="In pilot" />
+            <span className="tile-index">Education software</span>
+            <StatusToken status="building" label="Pilot development" />
           </div>
           <h3>Minutes</h3>
           <p className="tile-who">For colleges and coaching institutes</p>
           <p>
-            Give it your syllabus. It plans the term around your real timetable,
-            builds the slides for each class, and counts how much you have
-            actually taught.
+            A plan for every class. Slides ready to teach. A record of the
+            syllabus you’ve covered.
           </p>
-          <ul className="tile-points">
-            <li>Slides and a teaching plan for every class</li>
-            <li>Coverage measured from the lecture, not from attendance</li>
-            <li>Notes, flashcards and answers for your students</li>
-          </ul>
           <Link to="/minutes" className="product-link">
-            Explore Minutes <ArrowRight size={15} aria-hidden />
+            Explore Minutes
           </Link>
         </div>
       </article>
@@ -206,31 +199,25 @@ export function ProductTiles() {
           <img
             src="/brand/band-poster.png"
             alt="The proposed Audaxity band: a graphite body on a curved wrist strap, with microphone ports, a side button and a recording light"
-            width="880"
-            height="546"
+            width="1168"
+            height="651"
             loading="lazy"
             decoding="async"
           />
         </div>
         <div className="product-card-copy">
           <div className="tile-top">
-            <span className="tile-index">Product 02</span>
-            <StatusToken status="proposed" label="Design, not built" />
+            <span className="tile-index">Conversation capture</span>
+            <StatusToken status="proposed" label="Hardware concept" />
           </div>
           <h3>AI Wearable Band</h3>
-          <p className="tile-who">For anyone who makes promises out loud</p>
+          <p className="tile-who">For conversations worth returning to</p>
           <p>
-            A small band for your wrist. The app works out who promised what,
-            keeps it across conversations, and asks you before it does anything
-            about it.
+            A proposed recorder for your wrist, paired with a phone app that
+            keeps commitments and prepares actions for review.
           </p>
-          <ul className="tile-points">
-            <li>Knows a promise from a passing idea</li>
-            <li>Remembers what changed, and when</li>
-            <li>The app works today; the band is still a design</li>
-          </ul>
           <Link to="/products/ai-wearable" className="product-link">
-            Explore the band <ArrowRight size={15} aria-hidden />
+            Explore the band
           </Link>
         </div>
       </article>

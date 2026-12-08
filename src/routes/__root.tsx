@@ -13,12 +13,10 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/blocks";
-import { DesignPreview } from "../components/site/DesignPreview";
-import { SmoothScroll } from "../components/live/SmoothScroll";
 import { ogImage } from "../lib/seo";
 
 const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";
 
 function NotFoundComponent() {
   return (
@@ -90,12 +88,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
-          title: "Audaxity — Conversations into knowledge and action",
+          title: "Audaxity — Making messy human knowledge actionable",
         },
         {
           name: "description",
           content:
-            "Meet Minutes, our conversation intelligence software, and the Audaxity AI Wearable Band concept. Understand the conversation, keep its context, and review what happens next.",
+            "Audaxity turns conversations into useful knowledge and next steps you review. Meet Minutes for education and our AI Wearable Band concept.",
         },
         { name: "author", content: "Audaxity Technologies" },
         { property: "og:site_name", content: "Audaxity Technologies" },
@@ -132,7 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
  *  2. `data-theme` — set here instead of in a React effect, so dark mode no
  *     longer flashes ivory on load.
  */
-const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme: dark)').matches;d.setAttribute('data-theme',s==='dark'||(!s&&p)?'dark':'light');var q=new URLSearchParams(location.search).get('design');var v=q||localStorage.getItem('audaxity-design');d.setAttribute('data-design',v==='blue'?'blue':'original');if(q)localStorage.setItem('audaxity-design',d.getAttribute('data-design'))}catch(e){d.setAttribute('data-theme','light');d.setAttribute('data-design','original')}})();`;
+const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');d.setAttribute('data-design','original');try{var s=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme: dark)').matches;d.setAttribute('data-theme',s==='dark'||(!s&&p)?'dark':'light')}catch(e){d.setAttribute('data-theme','light')}})();`;
 
 /*
  * Loads the font stylesheet without blocking the first paint.
@@ -181,7 +179,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SmoothScroll />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -191,7 +188,6 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
-      <DesignPreview />
     </QueryClientProvider>
   );
 }

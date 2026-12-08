@@ -210,14 +210,15 @@ export function Footer() {
 
   return (
     <footer className="rule-top bg-cream">
-      <div className="shell py-16 md:py-20">
+      <div className="shell py-12 md:py-14">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,minmax(0,0.6fr))]">
           <div>
             <Link to="/" aria-label="Audaxity home">
               <Brand />
             </Link>
-            <p className="mt-5 max-w-xs font-display text-2xl leading-tight tracking-tight">
-              A useful record of what was said. A clear next step.
+            <p className="brand-tagline footer-tagline">
+              <span>The Universe Holds Every Word.</span>
+              <span>Audaxity Holds Yours.</span>
             </p>
           </div>
           {cols.map((c) => (
@@ -238,11 +239,8 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-16 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Audaxity Technologies</p>
-          <p className="font-mono tracking-[0.16em] uppercase">
-            Information → Intelligence → Action
-          </p>
         </div>
       </div>
     </footer>

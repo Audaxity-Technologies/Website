@@ -970,31 +970,6 @@ h4 {
  * theme is staying as it is for now.
  * ------------------------------------------------------------------------- */
 
-/* --- Logo ---------------------------------------------------------------
- * Two copies of the mark ship: the original blue one and a warm recolour.
- * CSS chooses, so there is no flash and no client-side branch.
- */
-.brand-mark-warm {
-  display: none;
-}
-
-[data-theme="dark"] .brand-mark-cool {
-  display: none;
-}
-
-[data-theme="dark"] .brand-mark-warm {
-  display: inline-block;
-}
-
-/* The blue design direction keeps its own blue mark in both themes. */
-[data-design="blue"][data-theme="dark"] .brand-mark-cool {
-  display: inline-block;
-}
-
-[data-design="blue"][data-theme="dark"] .brand-mark-warm {
-  display: none;
-}
-
 /* --- Boxes --------------------------------------------------------------
  *
  * The problem on dark was that every container used the same one-pixel

@@ -2,6 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./experience.css";
+@import "./launch.css";
 
 /*
  * AUDAXITY design system
@@ -200,7 +201,7 @@
 @utility display-lg {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-size: clamp(2rem, 3.8vw, 3rem);
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
@@ -295,8 +296,16 @@
 
 @utility hairline-grid {
   background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--grid-line, var(--border)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grid-line, var(--border)) 1px,
+      transparent 1px
+    );
   background-size: 64px 64px;
   mask-image: radial-gradient(
     ellipse 80% 60% at 50% 40%,
@@ -307,7 +316,8 @@
 }
 
 [data-theme="dark"] .hairline-grid {
-  opacity: 0.04;
+  --grid-line: color-mix(in srgb, var(--foreground) 12%, transparent);
+  opacity: 0.6;
 }
 
 /* ---------- Buttons ---------- */

@@ -2,15 +2,16 @@ import {
   Component,
   Suspense,
   lazy,
+  useCallback,
   useEffect,
   useState,
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/utils";
 import { useOnScreen } from "./useOnScreen";
+import "./band/band-viewer.css";
 
 const BandViewer = lazy(() => import("./band/BandViewer"));
-
 function webglAvailable() {
   try {
     const canvas = document.createElement("canvas");
@@ -24,19 +25,18 @@ function webglAvailable() {
 }
 function Poster({ loading = false }: { loading?: boolean }) {
   return (
-    <div className="band-viewport">
+    <div className="band-viewport band-engineering-viewport band-engineering-poster">
       <img
         src="/brand/band-poster.png"
-        alt="The proposed Audaxity band: a graphite body, physical record button, visible indicator and curved adjustable wrist strap."
-        width="900"
-        height="650"
+        alt="Proposed Audaxity wrist band with a shaped graphite enclosure, physical record control and adjustable strap."
+        width="1200"
+        height="800"
       />
-      <span className="band-view-label">Industrial design study</span>
-      {loading && (
-        <span role="status" className="band-view-hint">
-          Loading 3D…
-        </span>
-      )}
+      <span className="band-poster-caption">
+        {loading
+          ? "Preparing the interactive assembly…"
+          : "Audaxity band / Engineering design study"}
+      </span>
     </div>
   );
 }
@@ -53,12 +53,13 @@ class ViewerBoundary extends Component<
   }
 }
 export function BandStage({ className }: { className?: string }) {
-  const { ref, onScreen, intersecting } = useOnScreen<HTMLDivElement>(0.05);
+  const { ref, onScreen, intersecting } = useOnScreen<HTMLDivElement>(0.03);
   const [supported, setSupported] = useState<boolean | null>(null);
   const [gate, setGate] = useState(true);
   const [accepted, setAccepted] = useState(false);
   const [shown, setShown] = useState(false);
   const [failed, setFailed] = useState(false);
+  const fail = useCallback(() => setFailed(true), []);
   useEffect(() => {
     setSupported(webglAvailable());
     setGate(
@@ -66,45 +67,48 @@ export function BandStage({ className }: { className?: string }) {
         .matches,
     );
   }, []);
-  const ready = supported && intersecting && (!gate || accepted);
+  const ready = supported === true && intersecting && (!gate || accepted);
   useEffect(() => {
     if (ready) setShown(true);
   }, [ready]);
   const fallback = (
     <>
       <Poster />
-      <p className="demo-caption">
-        3D is unavailable in this browser. The image shows the same design
-        study.
+      <p className="band-fallback-note">
+        3D is unavailable in this browser. The image shows the same proposed
+        design.
       </p>
     </>
   );
   return (
-    <div ref={ref} className={cn("band-stage", className)}>
+    <div
+      ref={ref}
+      className={cn("band-stage band-engineering-stage", className)}
+    >
       {failed ? (
         fallback
       ) : shown || ready ? (
         <ViewerBoundary fallback={fallback}>
           <Suspense fallback={<Poster loading />}>
-            <BandViewer active={onScreen} onFailure={() => setFailed(true)} />
+            <BandViewer active={onScreen} onFailure={fail} />
           </Suspense>
         </ViewerBoundary>
       ) : (
         <>
           <Poster />
-          <div className="border-t border-border px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground">
+          <div className="band-poster-entry">
+            <p>
               {supported === false
-                ? "Static view · 3D unavailable in this browser"
-                : "Explore the body, controls and charging design."}
+                ? "Static view / 3D is unavailable in this browser."
+                : "Open the enclosure and inspect the components."}
             </p>
-            {supported !== false && (
+            {supported === true && (
               <button
                 type="button"
-                className="btn-base btn-ghost !px-4 !py-2"
+                className="btn-base btn-solid"
                 onClick={() => setAccepted(true)}
               >
-                Explore in 3D
+                Explore the assembly in 3D
               </button>
             )}
           </div>

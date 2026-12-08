@@ -8,7 +8,7 @@ const PRODUCTS = [
   {
     to: "/minutes",
     label: "Minutes",
-    note: "Lecture notes, answers and course context",
+    note: "Syllabus, class plans and teaching slides",
   },
   {
     to: "/products/ai-wearable",
@@ -187,10 +187,11 @@ export function Nav() {
           <ThemeToggle />
 
           <Link
-            to="/contact"
+            to="/minutes"
+            hash="demo"
             className="btn-base btn-solid !px-4 !py-2 text-[0.8rem]"
           >
-            Get in touch
+            Request a demo
           </Link>
         </div>
 
@@ -253,8 +254,13 @@ export function Nav() {
               <ThemeToggle />
             </div>
 
-            <Link to="/minutes" className="btn-base btn-solid mt-2 self-start">
-              Explore Minutes
+            <Link
+              to="/minutes"
+              hash="demo"
+              onClick={() => setOpen(false)}
+              className="btn-base btn-solid mt-2 self-start"
+            >
+              Request a demo
             </Link>
           </div>
         </div>

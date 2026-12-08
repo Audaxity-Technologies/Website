@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Clock, FileDown, X } from "lucide-react";
 import { VISUALS } from "./slide-visuals";
 import type { Deck } from "./deck-data";
@@ -81,7 +82,11 @@ export function SlideViewer({
         if (!focusables?.length) return;
         const first = focusables[0]!;
         const lastEl = focusables[focusables.length - 1]!;
-        if (e.shiftKey && document.activeElement === first) {
+        if (
+          e.shiftKey &&
+          (document.activeElement === first ||
+            document.activeElement === panelRef.current)
+        ) {
           e.preventDefault();
           lastEl.focus();
         } else if (!e.shiftKey && document.activeElement === lastEl) {
@@ -97,7 +102,7 @@ export function SlideViewer({
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div className="slide-overlay" role="presentation" onClick={onClose}>
       <div
         ref={panelRef}
@@ -215,6 +220,7 @@ export function SlideViewer({
           Example deck generated from a sample syllabus. Use ← and → to move.
         </p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
