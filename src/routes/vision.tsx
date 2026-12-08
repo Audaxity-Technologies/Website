@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { CTABand, PageHeader, Section } from "@/components/site/blocks";
 
-const title = "Vision — The intelligence layer for human knowledge | Audaxity";
+const title =
+  "Vision — The intelligence layer for human conversations | Audaxity";
 const description =
   "Audaxity starts in higher education with Minutes and extends the same understanding-to-action pattern to research, organisations and other knowledge-heavy domains.";
 

@@ -38,7 +38,7 @@ function Home() {
             <h1 className="hero-title">
               Making messy
               <br />
-              human knowledge
+              human conversations
               <br />
               <span className="hero-emphasis">actionable.</span>
             </h1>

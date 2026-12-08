@@ -908,11 +908,7 @@
   letter-spacing: -0.055em;
   text-align: left;
 }
-.conversation-intro {
-  transition:
-    opacity 1.4s ease,
-    filter 1.4s ease;
-}
+
 .conversation-intro span,
 .conversation-return span {
   display: block;
@@ -922,18 +918,7 @@
 .conversation-return span:last-child {
   align-self: flex-end;
 }
-.conversation-field[data-phase="fading"] .conversation-intro,
-.conversation-field[data-phase="gone"] .conversation-intro,
-.conversation-field[data-revealed="true"] .conversation-intro {
-  opacity: 0;
-  filter: blur(5px);
-}
-.conversation-field[data-revealed="true"] .conversation-intro {
-  transition: none;
-}
-.conversation-field[data-phase="showing"] .conversation-intro {
-  transition-duration: 0.35s;
-}
+
 .conversation-return {
   opacity: 0;
   color: var(--foreground);
@@ -1038,11 +1023,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .conversation-field .conversation-intro {
-    opacity: 0;
-    filter: none;
-    transition: none;
-  }
   .conversation-field .conversation-return {
     opacity: 1;
     mask-image: none;
@@ -1635,16 +1615,6 @@
 }
 
 /* "An idea." / "A promise." / "A conversation." */
-.conversation-intro span:nth-child(1) {
-  font-size: clamp(2.6rem, 22vw, 20rem);
-}
-.conversation-intro span:nth-child(2) {
-  font-size: clamp(2.3rem, 18.4vw, 17rem);
-  text-align: right;
-}
-.conversation-intro span:nth-child(3) {
-  font-size: clamp(1.9rem, 12.6vw, 12rem);
-}
 
 /* "Don't let" / "conversations" / "disappear." */
 .conversation-return span:nth-child(1) {
@@ -2756,122 +2726,6 @@
 }
 
 /* ---------------------------------------------------------------------------
- * Whispered conversations, behind the type
- *
- * Fragments of the kind of thing that gets said once and lost. They sit
- * under the headline in a muted grey at a small size, purely as texture —
- * absolutely positioned so they take no part in layout, and never bright
- * enough to compete with the line in front of them.
- * ------------------------------------------------------------------------- */
-
-.conversation-whispers {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.conversation-whispers span {
-  position: absolute;
-  font-family: var(--font-sans);
-  font-size: clamp(0.6rem, 0.9vw, 0.8125rem);
-  line-height: 1.4;
-  letter-spacing: 0;
-  white-space: nowrap;
-  color: var(--muted-foreground);
-  opacity: 0.26;
-}
-
-[data-theme="dark"] .conversation-whispers span {
-  opacity: 0.22;
-}
-
-/* Scattered by hand so the field looks overheard rather than tiled. */
-.conversation-whispers span[data-i="0"] {
-  top: 7%;
-  left: 4%;
-}
-.conversation-whispers span[data-i="1"] {
-  top: 13%;
-  left: 63%;
-}
-.conversation-whispers span[data-i="2"] {
-  top: 21%;
-  left: 27%;
-}
-.conversation-whispers span[data-i="3"] {
-  top: 30%;
-  left: 78%;
-}
-.conversation-whispers span[data-i="4"] {
-  top: 37%;
-  left: 9%;
-}
-.conversation-whispers span[data-i="5"] {
-  top: 45%;
-  left: 55%;
-}
-.conversation-whispers span[data-i="6"] {
-  top: 52%;
-  left: 18%;
-}
-.conversation-whispers span[data-i="7"] {
-  top: 59%;
-  left: 71%;
-}
-.conversation-whispers span[data-i="8"] {
-  top: 66%;
-  left: 36%;
-}
-.conversation-whispers span[data-i="9"] {
-  top: 73%;
-  left: 6%;
-}
-.conversation-whispers span[data-i="10"] {
-  top: 80%;
-  left: 60%;
-}
-.conversation-whispers span[data-i="11"] {
-  top: 87%;
-  left: 24%;
-}
-.conversation-whispers span[data-i="12"] {
-  top: 93%;
-  left: 74%;
-}
-.conversation-whispers span[data-i="13"] {
-  top: 17%;
-  left: 44%;
-}
-.conversation-whispers span[data-i="14"] {
-  top: 62%;
-  left: 88%;
-}
-.conversation-whispers span[data-i="15"] {
-  top: 34%;
-  left: 40%;
-}
-
-@media (max-width: 48rem) {
-  /* Fewer, so small screens do not turn into noise behind the headline. */
-  .conversation-whispers span[data-i="3"],
-  .conversation-whispers span[data-i="7"],
-  .conversation-whispers span[data-i="10"],
-  .conversation-whispers span[data-i="12"],
-  .conversation-whispers span[data-i="14"],
-  .conversation-whispers span[data-i="15"] {
-    display: none;
-  }
-}
-
-/* The headline keeps its own layer above the whispers. */
-.conversation-type-stage {
-  position: relative;
-  z-index: 1;
-}
-
-/* ---------------------------------------------------------------------------
  * Back to the full sentence, a little smaller
  * ------------------------------------------------------------------------- */
 
@@ -2896,12 +2750,145 @@
 }
 
 /* The intro eases down by the same amount, so the two sit together. */
-.conversation-intro span:nth-child(1) {
-  font-size: clamp(2.4rem, 19.5vw, 18rem);
+
+/* ---------------------------------------------------------------------------
+ * A paragraph you do not get to finish
+ *
+ * Three layers stacked in the same grid cell:
+ *
+ *   losing     the conversation, at reading size, going a word at a time
+ *   return     the headline, arriving only once the words are gone
+ *   recovered  the same paragraph again, painted back in under the cursor
+ *
+ * The scatter comes from per-word transition delays set in the component,
+ * so the text fails the way a memory does rather than fading evenly.
+ * ------------------------------------------------------------------------- */
+
+.conversation-losing,
+.conversation-recovered {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  width: min(62rem, 100%);
+  padding-inline: clamp(0.5rem, 2vw, 2rem);
 }
-.conversation-intro span:nth-child(2) {
-  font-size: clamp(2.1rem, 16.4vw, 15rem);
+
+.conversation-paragraph {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.1vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-.conversation-intro span:nth-child(3) {
-  font-size: clamp(1.75rem, 11.3vw, 10.5rem);
+
+.conversation-paragraph span {
+  transition:
+    opacity 0.9s ease,
+    filter 0.9s ease;
+}
+
+/* Showing: all there, and readable. */
+.conversation-losing {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+/* Fading: words leave in scattered order. */
+.conversation-field[data-phase="fading"] .conversation-losing .conversation-paragraph span,
+.conversation-field[data-phase="gone"] .conversation-losing .conversation-paragraph span {
+  opacity: 0;
+  filter: blur(6px);
+}
+
+/* Gone: the layer itself steps out of the way of the headline. */
+.conversation-field[data-phase="gone"] .conversation-losing {
+  opacity: 0;
+}
+
+.conversation-field[data-revealed="true"] .conversation-losing {
+  opacity: 0;
+  transition: none;
+}
+
+/* The headline waits until the words have actually gone. */
+.conversation-return {
+  grid-area: 1 / 1;
+  position: static;
+  inset: auto;
+  padding: 0;
+  opacity: 0;
+  mask-image: none;
+  -webkit-mask-image: none;
+  transition: opacity 1s ease 0.2s;
+}
+
+.conversation-field[data-phase="gone"] .conversation-return,
+.conversation-field[data-revealed="true"] .conversation-return {
+  opacity: 1;
+}
+
+/* Under the cursor, the paragraph comes back. */
+.conversation-recovered {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  color: var(--foreground);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle var(--spot-radius) at var(--reveal-x, 50%) var(--reveal-y, 50%),
+    #000 0%,
+    #000 34%,
+    #000a 62%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--spot-radius) at var(--reveal-x, 50%) var(--reveal-y, 50%),
+    #000 0%,
+    #000 34%,
+    #000a 62%,
+    transparent 100%
+  );
+  transition: opacity 0.4s ease;
+}
+
+.conversation-field[data-phase="gone"][data-pointing="true"]
+  .conversation-recovered,
+.conversation-field[data-phase="fading"][data-pointing="true"]
+  .conversation-recovered {
+  opacity: 1;
+}
+
+/* Revealed in full: no mask, no spotlight hunting. */
+.conversation-field[data-revealed="true"] .conversation-recovered {
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* With the headline behind it, the recovered text needs the contrast. */
+.conversation-field[data-phase="gone"][data-pointing="true"] .conversation-return,
+.conversation-field[data-phase="fading"][data-pointing="true"] .conversation-return,
+.conversation-field[data-revealed="true"][data-phase] .conversation-return {
+  opacity: 0.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-paragraph span,
+  .conversation-losing,
+  .conversation-return,
+  .conversation-recovered {
+    transition: none;
+  }
+  .conversation-losing {
+    opacity: 0;
+  }
+  .conversation-recovered {
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .conversation-return {
+    opacity: 1;
+  }
 }
