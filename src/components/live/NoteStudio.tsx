@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import {
   AlertTriangle,
-  CornerDownLeft,
   Highlighter,
   Pause,
   Play,
+  Search,
   Sigma,
   Volume2,
 } from "lucide-react";
@@ -12,23 +12,29 @@ import { useReducedMotion } from "./useOnScreen";
 import { CycleDiagram } from "./deck/slide-visuals";
 
 /**
- * The note a student actually gets, and the two things it can do.
+ * Two things a note can do that a transcript cannot, demonstrated one at a
+ * time instead of side by side.
  *
- * Everywhere else on the site a note is described. Here it is on the page:
- * the explanation, the diagram the teacher drew, the definitions, the line
- * she stressed and the mistake half the room made. Then the two capabilities
- * that make it more than a transcript —
+ * The first version put the note in one column and its controls in another.
+ * On anything narrower than a desktop that stacks, so the play button ended
+ * up a screen below the thing it moves: you pressed it, and the effect
+ * happened off-screen above. The demonstration was there and nobody could
+ * see it happen.
  *
- *   **It teaches itself back.** Press play and the note walks its own parts,
- *   marking each one and explaining it. Not reading the page aloud: pointing
- *   at it. Every beat is anchored to an element that exists.
+ * So each capability is now a panel of its own, with a heading saying what
+ * to do, and the control that starts it sits in the same frame as the thing
+ * it changes. The lecture's toolbar is sticky inside the note, so the play
+ * button and the beat it is speaking stay visible however far the note has
+ * scrolled itself.
  *
- *   **The course answers.** A question is answered from the material and
- *   cited back to the class and minute it came from — and when the course
- *   does not cover it, that is the answer, rather than a plausible guess.
+ *   **It teaches itself back.** The note walks its own parts, marking each
+ *   one and explaining it. Not reading the page aloud: pointing at it.
+ *   Every beat is anchored to an element that exists.
  *
- * The refusal is on the page deliberately. A tutor that quietly fills gaps
- * is worse than none at all when a student is being examined on the output.
+ *   **The course answers.** Cited back to the class and minute it came
+ *   from — and when the course does not cover it, that is the answer. A
+ *   tutor that quietly fills gaps is worse than none at all when a student
+ *   is being examined on the output, so the refusal is on the page.
  */
 
 type Anchor = "explain" | "diagram" | "define" | "stress" | "wrong";
@@ -118,8 +124,7 @@ export function NoteStudio() {
    * The note moves to the part being explained, as it would for a reader.
    *
    * Scrolled by hand rather than with scrollIntoView, which also scrolls the
-   * page: pressing play in the side panel would yank the whole window back
-   * up to the document every beat.
+   * page and would yank the window every beat.
    */
   useEffect(() => {
     if (beat < 0 || reduced) return;
@@ -137,103 +142,23 @@ export function NoteStudio() {
   const live = (anchor: Anchor) => beat >= 0 && BEATS[beat]!.anchor === anchor;
   const answer = ASKS[asked]!;
 
+  function toggle() {
+    if (playing) return setPlaying(false);
+    if (beat + 1 >= BEATS.length) setBeat(-1);
+    setPlaying(true);
+  }
+
   return (
-    <div className="note-studio">
-      <article className="note-doc" ref={noteRef} aria-label="Class note">
-        <header className="note-doc-head">
-          <span>BIO-101 · Class 7 · 11 March</span>
-          <h3>Why it is called a cycle</h3>
-        </header>
-
-        <p data-anchor="explain" data-live={live("explain")}>
-          Across three turns, three CO₂ enter and six G3P are made. The thing to
-          follow is the carbon, not any one molecule — the molecules are
-          rearranged constantly, and the count is the only part that stays
-          honest.
-        </p>
-
-        <figure data-anchor="diagram" data-live={live("diagram")}>
-          <CycleDiagram />
-          <figcaption>
-            Drawn in class at 09:14, and again at 17:02 with the regeneration
-            arrow added.
-          </figcaption>
-        </figure>
-
-        <dl data-anchor="define" data-live={live("define")}>
-          <dt>Regeneration</dt>
-          <dd>
-            Rebuilding RuBP from five of the six G3P, so the next turn has
-            something to start from.
-          </dd>
-          <dt>Net product</dt>
-          <dd>The single G3P that leaves the cycle per three turns.</dd>
-        </dl>
-
-        <p className="note-formula">
-          <Sigma size={14} aria-hidden /> 3 CO₂ + 9 ATP + 6 NADPH → 1 G3P
-        </p>
-
-        <p
-          className="note-stress"
-          data-anchor="stress"
-          data-live={live("stress")}
-        >
-          <Highlighter size={14} aria-hidden />
-          <span>
-            <strong>She stressed this:</strong> follow the carbon, not the
-            molecule.
-          </span>
-        </p>
-
-        <p className="note-wrong" data-anchor="wrong" data-live={live("wrong")}>
-          <AlertTriangle size={14} aria-hidden />
-          <span>
-            <strong>Commonly got wrong:</strong> that all six G3P leave the
-            cycle. Five of them never go anywhere.
-          </span>
-        </p>
-      </article>
-
-      <div className="note-side">
-        <section className="note-panel" aria-labelledby={`${id}-lecture`}>
-          <h4 id={`${id}-lecture`}>
-            <Volume2 size={15} aria-hidden /> The note teaches it back
-          </h4>
-          <p className="note-panel-lede">
-            It moves to each part of the page and explains it, the way a teacher
-            points at a board. It doesn’t read the note aloud.
-          </p>
-          <div className="note-controls">
-            <button
-              type="button"
-              className="btn-base btn-solid note-play"
-              onClick={() => {
-                if (playing) return setPlaying(false);
-                if (beat + 1 >= BEATS.length) setBeat(-1);
-                setPlaying(true);
-              }}
-            >
-              {playing ? (
-                <>
-                  <Pause size={14} aria-hidden /> Pause
-                </>
-              ) : (
-                <>
-                  <Play size={14} aria-hidden /> Play the lecture
-                </>
-              )}
-            </button>
-            <span className="note-beat-count">
-              {beat < 0
-                ? `${BEATS.length} beats`
-                : `Beat ${beat + 1} of ${BEATS.length}`}
-            </span>
-          </div>
-          <p className="note-saying" aria-live="polite">
-            {beat < 0
-              ? "Press play. The note will walk itself."
-              : BEATS[beat]!.say}
+    <div className="note-demos">
+      {/* ------------------------------------------------ the note, teaching */}
+      <section className="note-demo" aria-labelledby={`${id}-lecture`}>
+        <div className="note-demo-intro">
+          <p className="note-demo-step">One</p>
+          <h3 id={`${id}-lecture`}>Press play. The note teaches the class.</h3>
+          <p>
+            It moves to each part of the page, marks it, and explains that part
+            — the way a teacher points at a board. It never reads the note aloud
+            to you.
           </p>
           <div className="note-chip-row" role="group" aria-label="Voice">
             {VOICES.map((v, index) => (
@@ -263,16 +188,118 @@ export function NoteStudio() {
               </button>
             ))}
           </div>
-        </section>
+        </div>
 
-        <section className="note-panel" aria-labelledby={`${id}-ask`}>
-          <h4 id={`${id}-ask`}>
-            <CornerDownLeft size={15} aria-hidden /> Ask the whole course
-          </h4>
-          <p className="note-panel-lede">
-            Seven classes, the slides and the syllabus — searched together, and
-            cited back to where the answer came from.
+        <div className="note-player">
+          <div className="note-player-bar">
+            <button type="button" className="note-play" onClick={toggle}>
+              {playing ? (
+                <>
+                  <Pause size={14} aria-hidden /> Pause
+                </>
+              ) : (
+                <>
+                  <Play size={14} aria-hidden />{" "}
+                  {beat < 0 ? "Play the lecture" : "Resume"}
+                </>
+              )}
+            </button>
+            <span className="note-beat-count">
+              {beat < 0
+                ? `BIO-101 · Class 7 · ${BEATS.length} beats`
+                : `Beat ${beat + 1} of ${BEATS.length}`}
+            </span>
+          </div>
+
+          <p className="note-saying" aria-live="polite" data-idle={beat < 0}>
+            <Volume2 size={15} aria-hidden />
+            <span>
+              {beat < 0
+                ? "Nothing is being said yet. Press play and watch the page move."
+                : BEATS[beat]!.say}
+            </span>
           </p>
+
+          <article className="note-doc" ref={noteRef} aria-label="Class note">
+            <header className="note-doc-head">
+              <span>BIO-101 · Class 7 · 11 March</span>
+              <h4>Why it is called a cycle</h4>
+            </header>
+
+            <p data-anchor="explain" data-live={live("explain")}>
+              Across three turns, three CO₂ enter and six G3P are made. The
+              thing to follow is the carbon, not any one molecule — the
+              molecules are rearranged constantly, and the count is the only
+              part that stays honest.
+            </p>
+
+            <figure data-anchor="diagram" data-live={live("diagram")}>
+              <CycleDiagram />
+              <figcaption>
+                Drawn in class at 09:14, and again at 17:02 with the
+                regeneration arrow added.
+              </figcaption>
+            </figure>
+
+            <dl data-anchor="define" data-live={live("define")}>
+              <dt>Regeneration</dt>
+              <dd>
+                Rebuilding RuBP from five of the six G3P, so the next turn has
+                something to start from.
+              </dd>
+              <dt>Net product</dt>
+              <dd>The single G3P that leaves the cycle per three turns.</dd>
+            </dl>
+
+            <p className="note-formula">
+              <Sigma size={14} aria-hidden /> 3 CO₂ + 9 ATP + 6 NADPH → 1 G3P
+            </p>
+
+            <p
+              className="note-stress"
+              data-anchor="stress"
+              data-live={live("stress")}
+            >
+              <Highlighter size={14} aria-hidden />
+              <span>
+                <strong>She stressed this:</strong> follow the carbon, not the
+                molecule.
+              </span>
+            </p>
+
+            <p
+              className="note-wrong"
+              data-anchor="wrong"
+              data-live={live("wrong")}
+            >
+              <AlertTriangle size={14} aria-hidden />
+              <span>
+                <strong>Commonly got wrong:</strong> that all six G3P leave the
+                cycle. Five of them never go anywhere.
+              </span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ the course, asked */}
+      <section className="note-demo" aria-labelledby={`${id}-ask`}>
+        <div className="note-demo-intro">
+          <p className="note-demo-step">Two</p>
+          <h3 id={`${id}-ask`}>
+            Ask the course. Check where it answered from.
+          </h3>
+          <p>
+            Seven classes, the slides and the syllabus, searched together. Every
+            answer cites the class and the minute, so a student can go back and
+            hear it said.
+          </p>
+          <p className="note-demo-nudge">
+            Try the last one. The course doesn’t cover it.
+          </p>
+        </div>
+
+        <div className="note-asker">
           <div className="note-ask-list" role="group" aria-label="Questions">
             {ASKS.map((item, index) => (
               <button
@@ -281,6 +308,7 @@ export function NoteStudio() {
                 aria-pressed={asked === index}
                 onClick={() => setAsked(index)}
               >
+                <Search size={13} aria-hidden />
                 {item.q}
               </button>
             ))}
@@ -299,13 +327,13 @@ export function NoteStudio() {
               </ul>
             ) : (
               <p className="note-refusal-note">
-                No source. Nothing in the course covers it, so nothing is
-                invented to fill the gap.
+                No source, and no answer invented to fill the gap. That is the
+                behaviour, not a failure of it.
               </p>
             )}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -54,7 +54,7 @@ function MinutesPage() {
                 Request a demo
               </a>
               <a href="#classroom" className="btn-base btn-ghost">
-                See a class, after the class
+                See what a note can do
               </a>
             </div>
             <p className="hero-note">
@@ -105,17 +105,19 @@ function MinutesPage() {
 
       <Section
         id="classroom"
-        eyebrow="A class, after the class"
+        eyebrow="What the note can do"
         tone="cream"
         className="launch-section"
       >
         <div className="section-heading">
-          <h2 className="display-lg">Not a transcript. The room, kept.</h2>
+          <h2 className="display-lg">
+            A note that does two things a transcript cannot.
+          </h2>
           <p>
-            The lecture becomes a note with the diagram she drew, the words she
-            defined and the line she said twice. Then press play: the note walks
-            its own parts and explains them. Ask it anything from the course —
-            and watch what it does when the course has no answer.
+            Below is a real class note — the explanation, the diagram she drew,
+            the words she defined, the line she said twice. Then the two things
+            it can do that a recording and a PDF cannot. Both are live; press
+            the buttons.
           </p>
         </div>
         <NoteStudio />
