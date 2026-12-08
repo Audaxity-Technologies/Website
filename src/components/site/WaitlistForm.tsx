@@ -1,16 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { submitWaitlist } from "@/lib/waitlist";
+import { SubmissionPanel } from "./SubmissionPanel";
 
 /**
  * One form, three jobs: the Minutes pilot waitlist, a Minutes demo or pilot
  * request, and the band waitlist.
  *
- * The `waitlist` table has four columns (name, email, interest, message), and
- * adding more would mean a migration nobody can run from here. So the extra
- * answers the playbook asks for — a phone number and who the band is for —
- * are written into `message` as labelled lines. They arrive readable, and the
- * schema is untouched.
+ * Optional phone and audience answers are stored as labelled lines in the
+ * message, alongside the visitor's note.
  */
 
 export type WaitlistFormProps = {
@@ -80,7 +78,6 @@ export function WaitlistForm({
     });
 
     if (result.ok) {
-      form.reset();
       setState("sent");
     } else {
       setError(result.error);
@@ -88,20 +85,17 @@ export function WaitlistForm({
     }
   }
 
-  if (state === "sent") {
-    return (
-      <div className="form-panel">
-        <div role="status">
+  return (
+    <SubmissionPanel
+      submitted={state === "sent"}
+      confirmation={
+        <>
           <CheckCircle2 size={30} aria-hidden className="text-signal mb-5" />
           <h3 className="display-md">{successTitle}</h3>
           <p className="mt-4 text-muted-foreground">{successBody}</p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="form-panel">
+        </>
+      }
+    >
       <h3 className="text-2xl font-medium">{heading}</h3>
 
       <form
@@ -223,6 +217,6 @@ export function WaitlistForm({
 
         <p className="text-xs text-muted-foreground">{footnote}</p>
       </form>
-    </div>
+    </SubmissionPanel>
   );
 }

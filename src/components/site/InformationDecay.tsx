@@ -8,24 +8,7 @@ import {
 } from "react";
 import { useOnScreen, useReducedMotion } from "@/components/live/useOnScreen";
 
-/**
- * A paragraph you are not given long enough to finish.
- *
- * The section used to announce that conversations disappear. This makes it
- * happen to you instead: a real classroom moment, written out at reading
- * size, starts vanishing a word at a time before you reach the end — and
- * the words go in scattered order, the way a memory actually fails, rather
- * than fading evenly. The headline only arrives once the paragraph is gone,
- * so it reads as the conclusion you have just drawn yourself.
- *
- * Moving the cursor brings the words back under the light. That is the
- * product, in one gesture.
- */
-
-/**
- * Deliberately a few seconds longer than the time available. If you could
- * comfortably finish it, nothing would be lost and the point would not land.
- */
+/** A fleeting paragraph gives way to a different message under the cursor. */
 const PARAGRAPH =
   "At 9:14 on Tuesday she explained why the Calvin cycle is called a cycle — that RuBP is remade at the end, which is the only reason it can run again. She said next week's exam depends on it. Someone asked why only one G3P leaves, and she drew the regeneration arrow twice. Three students wrote it down. Two wrote it down wrong.";
 
@@ -56,16 +39,16 @@ export function InformationDecay() {
     if (intersecting && phase === "waiting") setPhase("showing");
   }, [intersecting, phase]);
 
-  // Long enough to be drawn in, short enough that you do not finish.
+  // The complete paragraph is gone about 1.6 seconds after entering view.
   useEffect(() => {
     if (!intersecting || reduced || revealed || phase !== "showing") return;
-    const timeout = window.setTimeout(() => setPhase("fading"), 3400);
+    const timeout = window.setTimeout(() => setPhase("fading"), 1200);
     return () => window.clearTimeout(timeout);
   }, [intersecting, reduced, revealed, phase]);
 
   useEffect(() => {
     if (phase !== "fading") return;
-    const timeout = window.setTimeout(() => setPhase("gone"), 2600);
+    const timeout = window.setTimeout(() => setPhase("gone"), 400);
     return () => window.clearTimeout(timeout);
   }, [phase]);
 
@@ -104,7 +87,7 @@ export function InformationDecay() {
       (event.target instanceof Element && event.target.closest("button"))
     )
       return;
-    setRevealed(true);
+    if (phase === "gone") setRevealed(true);
   }
 
   function toggleReveal() {
@@ -115,21 +98,6 @@ export function InformationDecay() {
       setRevealed(true);
     }
   }
-
-  const Words = ({ lost }: { lost: boolean }) => (
-    <p className="conversation-paragraph">
-      {words.map((w, i) => (
-        <span
-          key={`${w}-${i}`}
-          style={
-            lost ? { transitionDelay: `${(delays[i] ?? 0) * 2.1}s` } : undefined
-          }
-        >
-          {w}{" "}
-        </span>
-      ))}
-    </p>
-  );
 
   return (
     <section
@@ -160,35 +128,38 @@ export function InformationDecay() {
       <div className="conversation-light" aria-hidden="true" />
 
       <div className="shell conversation-type-stage" aria-hidden="true">
-        {/* 1 — the conversation, going */}
         <div className="conversation-losing">
-          <Words lost />
+          <p className="conversation-paragraph">
+            {words.map((word, i) => (
+              <span
+                key={`${word}-${i}`}
+                style={{
+                  transitionDelay: `${Math.round((delays[i] ?? 0) * 120)}ms`,
+                }}
+              >
+                {word}{" "}
+              </span>
+            ))}
+          </p>
         </div>
-
-        {/* 2 — what you are left with */}
-        <div className="conversation-return">
-          <span>Don’t let</span>
-          <span>conversations</span>
-          <span>disappear.</span>
-        </div>
-
-        {/* 3 — and what brings it back */}
         <div
           ref={revealRef}
           id={`${headingId}-words`}
-          className="conversation-recovered"
+          className="conversation-return"
         >
-          <Words lost={false} />
+          <span>Don’t let</span>
+          <span>conversations</span>
+          <span>disappear.</span>
         </div>
       </div>
 
       <div className="shell conversation-field-footer">
         <p>
           <span className="conversation-mouse-hint">
-            Move your cursor. Bring the words back.
+            Move your cursor to reveal the message.
           </span>
           <span className="conversation-touch-hint">
-            Touch to bring the words back.
+            Tap to reveal the message.
           </span>
           <span className="conversation-static-hint">Keep what matters.</span>
         </p>
@@ -199,7 +170,7 @@ export function InformationDecay() {
           onClick={toggleReveal}
           className="conversation-reveal-control"
         >
-          {revealed ? "Let it fade again" : "Bring it all back"}
+          {revealed ? "Replay fade" : "Reveal message"}
         </button>
       </div>
     </section>

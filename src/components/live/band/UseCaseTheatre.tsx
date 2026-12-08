@@ -157,9 +157,8 @@ const SCENES: Scene[] = [
       sub: "Nothing is said out loud for you",
     },
     takeaway:
-      "This one is on the roadmap, not in the product. There is no web search in Audaxity today, and we would rather show you the plan than let you assume it already works.",
+      "Compare an offer with other listings, quietly on your phone. Price comparison is a future feature.",
     status: "proposed",
-    statusLabel: "Planned · not built",
   },
 ];
 
@@ -293,7 +292,9 @@ export function UseCaseTheatre() {
           <p className="theatre-takeaway">{scene.takeaway}</p>
 
           <div className="theatre-foot">
-            <StatusToken status={scene.status} label={scene.statusLabel} />
+            {scene.status !== "proposed" && (
+              <StatusToken status={scene.status} label={scene.statusLabel} />
+            )}
             <button type="button" className="theatre-replay" onClick={play}>
               Play again
             </button>

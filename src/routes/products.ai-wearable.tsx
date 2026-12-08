@@ -67,10 +67,6 @@ function WearablePage() {
                 See what it does
               </a>
             </div>
-            <p className="hero-note">
-              No deposit, no price, no shipping date. The app works today; the
-              band has not been built.
-            </p>
           </div>
         </div>
         <BandStage />
@@ -91,9 +87,8 @@ function WearablePage() {
         <div className="section-heading">
           <h2 className="display-lg">You stop holding it all in your head.</h2>
           <p>
-            Every scene below is a real sentence and what would arrive on your
-            phone afterwards. Four of them run today on the phone prototype. One
-            is on the roadmap, and says so.
+            See how spoken details become reminders, calendar entries and
+            answers on your phone.
           </p>
         </div>
         <UseCaseTheatre />
@@ -128,9 +123,9 @@ function WearablePage() {
           views={[
             {
               label: "Conversation memory",
-              title: "Monday’s promise, still there on Friday.",
+              title: "Separate conversations. One clear next step.",
               description:
-                "Follow one commitment across three conversations. Ask what changed and check the source.",
+                "Ask what’s left to do. Audaxity connects the promise, the change and the original words.",
               content: <MemoryGraph />,
             },
             {
@@ -196,8 +191,7 @@ function WearablePage() {
               The band follows.
             </h2>
             <p className="lead mt-5">
-              Get updates about the phone beta and hardware progress. No
-              deposit, reservation or announced shipping date.
+              Get updates about the phone beta and hardware progress.
             </p>
           </div>
           <WaitlistForm

@@ -145,8 +145,8 @@ function MinutesPage() {
               For colleges, departments and coaching institutes.
             </p>
             <p className="demo-expectation">
-              A founder replies, usually within a couple of days, to arrange the
-              demo.
+              Our team will reply, usually within a couple of days, to arrange
+              the demo.
             </p>
           </div>
           <WaitlistForm
@@ -156,7 +156,7 @@ function MinutesPage() {
             messageHint="(optional)"
             submitLabel="Request a demo"
             successTitle="Your request is in."
-            successBody="Pulkit will reply to arrange a demo, usually within a couple of days."
+            successBody="Our team will reply to arrange a demo, usually within a couple of days."
             footnote="Your details are used only to respond about Minutes."
           />
         </div>

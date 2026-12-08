@@ -2751,28 +2751,15 @@
 
 /* The intro eases down by the same amount, so the two sit together. */
 
-/* ---------------------------------------------------------------------------
- * A paragraph you do not get to finish
- *
- * Three layers stacked in the same grid cell:
- *
- *   losing     the conversation, at reading size, going a word at a time
- *   return     the headline, arriving only once the words are gone
- *   recovered  the same paragraph again, painted back in under the cursor
- *
- * The scatter comes from per-word transition delays set in the component,
- * so the text fails the way a memory does rather than fading evenly.
- * ------------------------------------------------------------------------- */
-
-.conversation-losing,
-.conversation-recovered {
+/* A short reading window, followed by a cursor-only message. */
+.conversation-losing {
   grid-area: 1 / 1;
   align-self: center;
   justify-self: center;
   width: min(62rem, 100%);
   padding-inline: clamp(0.5rem, 2vw, 2rem);
+  opacity: 1;
 }
-
 .conversation-paragraph {
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 3.1vw, 2.6rem);
@@ -2781,57 +2768,32 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-
 .conversation-paragraph span {
   transition:
-    opacity 0.9s ease,
-    filter 0.9s ease;
+    opacity 0.28s ease,
+    filter 0.28s ease;
 }
-
-/* Showing: all there, and readable. */
-.conversation-losing {
-  opacity: 1;
-  transition: opacity 0.5s ease;
-}
-
-/* Fading: words leave in scattered order. */
-.conversation-field[data-phase="fading"] .conversation-losing .conversation-paragraph span,
-.conversation-field[data-phase="gone"] .conversation-losing .conversation-paragraph span {
+.conversation-field[data-phase="fading"]
+  .conversation-losing
+  .conversation-paragraph
+  span,
+.conversation-field[data-phase="gone"]
+  .conversation-losing
+  .conversation-paragraph
+  span {
   opacity: 0;
-  filter: blur(6px);
+  filter: blur(4px);
 }
-
-/* Gone: the layer itself steps out of the way of the headline. */
-.conversation-field[data-phase="gone"] .conversation-losing {
-  opacity: 0;
-}
-
+.conversation-field[data-phase="gone"] .conversation-losing,
 .conversation-field[data-revealed="true"] .conversation-losing {
   opacity: 0;
-  transition: none;
 }
-
-/* The headline waits until the words have actually gone. */
 .conversation-return {
   grid-area: 1 / 1;
-  position: static;
-  inset: auto;
-  padding: 0;
-  opacity: 0;
-  mask-image: none;
-  -webkit-mask-image: none;
-  transition: opacity 1s ease 0.2s;
-}
-
-.conversation-field[data-phase="gone"] .conversation-return,
-.conversation-field[data-revealed="true"] .conversation-return {
-  opacity: 1;
-}
-
-/* Under the cursor, the paragraph comes back. */
-.conversation-recovered {
   position: relative;
+  inset: auto;
   z-index: 2;
+  padding: 0;
   opacity: 0;
   color: var(--foreground);
   pointer-events: none;
@@ -2849,46 +2811,329 @@
     #000a 62%,
     transparent 100%
   );
-  transition: opacity 0.4s ease;
+  transition: opacity 0.16s ease;
 }
-
 .conversation-field[data-phase="gone"][data-pointing="true"]
-  .conversation-recovered,
-.conversation-field[data-phase="fading"][data-pointing="true"]
-  .conversation-recovered {
+  .conversation-return {
   opacity: 1;
 }
-
-/* Revealed in full: no mask, no spotlight hunting. */
-.conversation-field[data-revealed="true"] .conversation-recovered {
+.conversation-field[data-revealed="true"] .conversation-return {
   opacity: 1;
   -webkit-mask-image: none;
   mask-image: none;
 }
-
-/* With the headline behind it, the recovered text needs the contrast. */
-.conversation-field[data-phase="gone"][data-pointing="true"] .conversation-return,
-.conversation-field[data-phase="fading"][data-pointing="true"] .conversation-return,
-.conversation-field[data-revealed="true"][data-phase] .conversation-return {
-  opacity: 0.1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .conversation-paragraph span,
-  .conversation-losing,
-  .conversation-return,
-  .conversation-recovered {
+  .conversation-return {
     transition: none;
   }
   .conversation-losing {
     opacity: 0;
   }
-  .conversation-recovered {
+  .conversation-field .conversation-return {
     opacity: 1;
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .conversation-return {
-    opacity: 1;
+}
+/* Conversation memory: the source and its useful answer are visible together. */
+.memory-demo {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+}
+
+.memory-demo-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.memory-demo-heading svg,
+.memory-question-options svg {
+  flex-shrink: 0;
+}
+
+.memory-conversations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.memory-conversation {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--background);
+  scroll-margin-top: 7rem;
+  transition: border-color 180ms ease;
+}
+
+.memory-conversation[data-referenced="true"] {
+  border-color: color-mix(in srgb, var(--foreground) 30%, var(--border));
+}
+
+.memory-conversation:target,
+.memory-conversation:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.memory-conversation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.memory-conversation-meta span {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.memory-conversation blockquote {
+  margin: 1.25rem 0 1rem;
+  color: var(--foreground);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.memory-conversation-detail,
+.memory-question-hint {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.memory-connection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.memory-connection svg {
+  flex-shrink: 0;
+}
+
+.memory-recall {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  border-top: 1px solid var(--border);
+}
+
+.memory-questions,
+.memory-answer {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.memory-label {
+  margin-bottom: 1rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.memory-question-options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.memory-question-options button {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  color: var(--foreground);
+  background: var(--background);
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.memory-question-options button svg {
+  margin-top: 0.2rem;
+}
+
+.memory-question-options button:hover,
+.memory-question-options button[aria-pressed="true"] {
+  border-color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, var(--background));
+}
+
+.memory-question-options button:focus-visible,
+.memory-sources a:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.memory-question-hint {
+  margin-top: 0.8rem;
+}
+
+.memory-answer {
+  border-left: 1px solid var(--border);
+  background: color-mix(in srgb, var(--signal) 5%, var(--paper));
+}
+
+.memory-answer-copy {
+  min-height: 8.5rem;
+}
+
+.memory-answer-copy h4 {
+  max-width: 24ch;
+  color: var(--foreground);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+
+.memory-answer-copy > p {
+  max-width: 48ch;
+  margin-top: 0.85rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.memory-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.memory-sources > p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  color: var(--muted-foreground);
+}
+
+.memory-sources a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.memory-demo-note {
+  padding: 0.9rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 639px) {
+  .memory-conversations,
+  .memory-recall {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-conversations {
+    padding: 1rem 1rem 0;
+  }
+
+  .memory-demo-heading,
+  .memory-questions,
+  .memory-answer,
+  .memory-demo-note {
+    padding: 1rem;
+  }
+
+  .memory-answer {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .memory-answer-copy {
+    min-height: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-conversation,
+  .memory-question-options button {
+    transition: none;
+  }
+}
+
+/* A saved enquiry fades away before its confirmation comes into focus. */
+.submission-panel {
+  display: grid;
+  isolation: isolate;
+}
+
+.submission-fields,
+.submission-confirmation {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.submission-fields {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity 240ms ease,
+    filter 240ms ease;
+}
+
+.submission-panel[data-submitted="true"] .submission-fields {
+  opacity: 0;
+  filter: blur(5px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.submission-confirmation {
+  align-self: center;
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(4px);
+  outline: none;
+  transition:
+    opacity 360ms ease,
+    filter 360ms ease,
+    visibility 0s 360ms;
+}
+
+.submission-panel[data-submitted="true"] .submission-confirmation {
+  visibility: visible;
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity 360ms ease 220ms,
+    filter 360ms ease 220ms,
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submission-panel[data-submitted] .submission-fields,
+  .submission-panel[data-submitted] .submission-confirmation {
+    transition: none;
+    filter: none;
   }
 }

@@ -13,9 +13,9 @@ export type SubmitResult = { ok: true } | { ok: false; error: string };
 /**
  * Single write path for every form on the site.
  *
- * Both the Minutes waitlist and the contact form land in the same `waitlist`
- * table; `interest` is what distinguishes them. Keeping one function means the
- * duplicate-email handling and the error copy stay identical everywhere.
+ * Minutes, wearable and contact submissions share the `waitlist` table.
+ * `interest` distinguishes each request, so one email can sign up for both
+ * products. Duplicate handling and error copy stay consistent across forms.
  */
 export async function submitWaitlist(
   entry: WaitlistEntry,
@@ -42,9 +42,12 @@ export async function submitWaitlist(
     });
 
     if (error) {
-      // 23505 is Postgres' unique-violation code — this email is already in.
+      // The same email may sign up once for each interest.
       if (error.code === "23505") {
-        return { ok: false, error: "You're already on the list." };
+        return {
+          ok: false,
+          error: "We already have your request for this. Thank you!",
+        };
       }
 
       console.error("Supabase error:", error);
