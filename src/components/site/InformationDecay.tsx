@@ -103,6 +103,30 @@ export function InformationDecay() {
         aria-hidden="true"
       />
       <div className="conversation-light" aria-hidden="true" />
+      <div className="conversation-whispers" aria-hidden="true">
+        {[
+          "I have my interview at 6",
+          "we have the exam tomorrow",
+          "bring the lab record on Thursday",
+          "the doctor said twice a day",
+          "he'll send the forms this week",
+          "chapter 8 is in the portion",
+          "move the demo to Friday",
+          "budget sign-off comes first",
+          "call me after the class",
+          "she explained it better the second time",
+          "submit before the 14th",
+          "that was the actual deadline",
+          "ask him where it stands",
+          "no late entries, 9 sharp",
+          "the viva is next Monday",
+          "I'll do it, don't worry",
+        ].map((line, i) => (
+          <span key={line} data-i={i}>
+            {line}
+          </span>
+        ))}
+      </div>
       <div className="shell conversation-type-stage" aria-hidden="true">
         <div className="conversation-intro">
           <span>An idea.</span>
@@ -115,7 +139,8 @@ export function InformationDecay() {
           className="conversation-return"
         >
           <span>Don’t let</span>
-          <span>it vanish.</span>
+          <span>conversations</span>
+          <span>disappear.</span>
         </div>
       </div>
       <div className="shell conversation-field-footer">

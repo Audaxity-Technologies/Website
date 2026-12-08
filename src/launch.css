@@ -2754,3 +2754,154 @@
   color: var(--muted-foreground);
   text-align: center;
 }
+
+/* ---------------------------------------------------------------------------
+ * Whispered conversations, behind the type
+ *
+ * Fragments of the kind of thing that gets said once and lost. They sit
+ * under the headline in a muted grey at a small size, purely as texture —
+ * absolutely positioned so they take no part in layout, and never bright
+ * enough to compete with the line in front of them.
+ * ------------------------------------------------------------------------- */
+
+.conversation-whispers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.conversation-whispers span {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6rem, 0.9vw, 0.8125rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  opacity: 0.26;
+}
+
+[data-theme="dark"] .conversation-whispers span {
+  opacity: 0.22;
+}
+
+/* Scattered by hand so the field looks overheard rather than tiled. */
+.conversation-whispers span[data-i="0"] {
+  top: 7%;
+  left: 4%;
+}
+.conversation-whispers span[data-i="1"] {
+  top: 13%;
+  left: 63%;
+}
+.conversation-whispers span[data-i="2"] {
+  top: 21%;
+  left: 27%;
+}
+.conversation-whispers span[data-i="3"] {
+  top: 30%;
+  left: 78%;
+}
+.conversation-whispers span[data-i="4"] {
+  top: 37%;
+  left: 9%;
+}
+.conversation-whispers span[data-i="5"] {
+  top: 45%;
+  left: 55%;
+}
+.conversation-whispers span[data-i="6"] {
+  top: 52%;
+  left: 18%;
+}
+.conversation-whispers span[data-i="7"] {
+  top: 59%;
+  left: 71%;
+}
+.conversation-whispers span[data-i="8"] {
+  top: 66%;
+  left: 36%;
+}
+.conversation-whispers span[data-i="9"] {
+  top: 73%;
+  left: 6%;
+}
+.conversation-whispers span[data-i="10"] {
+  top: 80%;
+  left: 60%;
+}
+.conversation-whispers span[data-i="11"] {
+  top: 87%;
+  left: 24%;
+}
+.conversation-whispers span[data-i="12"] {
+  top: 93%;
+  left: 74%;
+}
+.conversation-whispers span[data-i="13"] {
+  top: 17%;
+  left: 44%;
+}
+.conversation-whispers span[data-i="14"] {
+  top: 62%;
+  left: 88%;
+}
+.conversation-whispers span[data-i="15"] {
+  top: 34%;
+  left: 40%;
+}
+
+@media (max-width: 48rem) {
+  /* Fewer, so small screens do not turn into noise behind the headline. */
+  .conversation-whispers span[data-i="3"],
+  .conversation-whispers span[data-i="7"],
+  .conversation-whispers span[data-i="10"],
+  .conversation-whispers span[data-i="12"],
+  .conversation-whispers span[data-i="14"],
+  .conversation-whispers span[data-i="15"] {
+    display: none;
+  }
+}
+
+/* The headline keeps its own layer above the whispers. */
+.conversation-type-stage {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * Back to the full sentence, a little smaller
+ * ------------------------------------------------------------------------- */
+
+.conversation-return {
+  justify-content: center;
+  gap: 0;
+}
+
+.conversation-return span:nth-child(1) {
+  font-size: clamp(2.5rem, 18.5vw, 17rem);
+}
+
+.conversation-return span:nth-child(2) {
+  font-size: clamp(1.8rem, 12.8vw, 11.5rem);
+  text-align: left;
+}
+
+.conversation-return span:nth-child(3) {
+  display: block;
+  font-size: clamp(2.2rem, 16.4vw, 15rem);
+  text-align: right;
+}
+
+/* The intro eases down by the same amount, so the two sit together. */
+.conversation-intro span:nth-child(1) {
+  font-size: clamp(2.4rem, 19.5vw, 18rem);
+}
+.conversation-intro span:nth-child(2) {
+  font-size: clamp(2.1rem, 16.4vw, 15rem);
+}
+.conversation-intro span:nth-child(3) {
+  font-size: clamp(1.75rem, 11.3vw, 10.5rem);
+}

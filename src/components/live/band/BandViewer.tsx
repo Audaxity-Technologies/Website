@@ -174,12 +174,6 @@ function SceneReady({ onReady }: { onReady: () => void }) {
   return null;
 }
 
-const STATUS = {
-  specified: "Specified component",
-  integration: "Integration choice",
-  design: "Proposed mechanical design",
-};
-
 export default function BandViewer({
   active = true,
   onFailure,
@@ -201,7 +195,6 @@ export default function BandViewer({
   const controls = useRef<OrbitControlsImpl>(null);
   const studio = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const current = BAND_PARTS.find((p) => p.key === (hovered ?? selected));
   useEffect(() => {
     const update = () =>
       setFullscreen(document.fullscreenElement === studio.current);
@@ -416,59 +409,6 @@ export default function BandViewer({
               <RotateCcw size={16} aria-hidden />
             </button>
           </div>
-        </div>
-      </div>
-      <div className="band-studio-components">
-        <p className="band-components-label">Inside the band</p>
-        <div
-          className="band-component-list"
-          role="group"
-          aria-label="Explore assembly components"
-        >
-          {BAND_PARTS.map((p) => (
-            <button
-              type="button"
-              key={p.key}
-              onClick={() => selectPart(p.key)}
-              aria-pressed={selected === p.key}
-            >
-              {p.shortLabel}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="band-component-detail" aria-live="polite">
-        <div>
-          <span className="band-component-status">
-            {current
-              ? STATUS[current.status]
-              : "Source-informed packaging study"}
-          </span>
-          <h3>{current?.label ?? "A closer look at what makes it work."}</h3>
-          <p>
-            {current?.role ??
-              "Select a component in the model or the list above to inspect its job in the assembly."}
-          </p>
-        </div>
-        <div>
-          {current ? (
-            <>
-              <p>{current.detail}</p>
-              <a
-                href={current.source}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                View component reference
-              </a>
-            </>
-          ) : (
-            <p>
-              The components come from the project brief. Board selection,
-              enclosure geometry and their physical integration are proposed
-              here and still need engineering validation.
-            </p>
-          )}
         </div>
       </div>
       {fullscreenError && (
