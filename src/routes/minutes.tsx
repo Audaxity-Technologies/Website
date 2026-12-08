@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ogImage, SITE_URL } from "@/lib/seo";
 import { Section } from "@/components/site/blocks";
-import { CoursePreview } from "@/components/live/CoursePreview";
+import { ClassroomLive } from "@/components/live/ClassroomLive";
+import { NoteStudio } from "@/components/live/NoteStudio";
 import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
 import { StudentNotes } from "@/components/live/deck/StudentNotes";
 import { ThreeProblems } from "@/components/live/deck/ThreeProblems";
@@ -31,36 +32,41 @@ export const Route = createFileRoute("/minutes")({
 function MinutesPage() {
   return (
     <>
-      <header className="shell page-intro launch-product-hero">
-        <div>
-          <p className="section-label">Minutes / For colleges & coaching</p>
-          <h1 className="hero-title">
-            Your next class.
-            <br />
-            <span className="hero-emphasis">Already prepared.</span>
-          </h1>
-          <p className="lead">
-            Upload your syllabus. Get a plan that fits your timetable, slides
-            for every class, and a clear view of what you’ve taught.
-          </p>
-          <div className="mt-6">
-            <StatusToken status="building" label="In pilot development" />
+      <header className="shell page-intro launch-classroom-hero">
+        <div className="classroom-hero-copy">
+          <div>
+            <p className="section-label">Minutes / For colleges & coaching</p>
+            <h1 className="hero-title">
+              The class is over.
+              <br />
+              <span className="hero-emphasis">The class is still there.</span>
+            </h1>
           </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#demo" className="btn-base btn-solid">
-              Request a demo
-            </a>
-            <a href="#see-it" className="btn-base btn-ghost">
-              Explore the workflow
-            </a>
+          <div>
+            <p className="lead">
+              Minutes records the lecture and turns it into a note with the
+              diagram, the definitions and the line she stressed — a note that
+              will teach it back to you out loud, answer a question from
+              anywhere in the course, and say so when the material doesn’t cover
+              it.
+            </p>
+            <div className="mt-6">
+              <StatusToken status="building" label="In pilot development" />
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#demo" className="btn-base btn-solid">
+                Request a demo
+              </a>
+              <a href="#classroom" className="btn-base btn-ghost">
+                See a class, after the class
+              </a>
+            </div>
+            <p className="hero-note">
+              Ask for a demo on your course. Public sign-up isn’t open yet.
+            </p>
           </div>
-          <p className="hero-note">
-            Ask for a demo on your course. Public sign-up isn’t open yet.
-          </p>
         </div>
-        <div className="hero-product">
-          <CoursePreview />
-        </div>
+        <ClassroomLive />
       </header>
       <Section eyebrow="The problem" className="launch-section">
         <div className="section-heading">
@@ -78,9 +84,26 @@ function MinutesPage() {
       </Section>
 
       <Section
+        id="classroom"
+        eyebrow="A class, after the class"
+        tone="cream"
+        className="launch-section"
+      >
+        <div className="section-heading">
+          <h2 className="display-lg">Not a transcript. The room, kept.</h2>
+          <p>
+            The lecture becomes a note with the diagram she drew, the words she
+            defined and the line she said twice. Then press play: the note walks
+            its own parts and explains them. Ask it anything from the course —
+            and watch what it does when the course has no answer.
+          </p>
+        </div>
+        <NoteStudio />
+      </Section>
+
+      <Section
         id="see-it"
         eyebrow="One connected course"
-        tone="cream"
         className="launch-section"
       >
         <div className="section-heading">
