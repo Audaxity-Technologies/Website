@@ -42,32 +42,11 @@ function MinutesPage() {
               <br />
               <span className="hero-emphasis">The class is still there.</span>
             </h1>
-          </div>
-          <div>
-            <dl className="hero-audiences">
-              <div>
-                <dt>Students get</dt>
-                <dd>
-                  the class back — a note that explains itself out loud and
-                  answers questions from the whole course.
-                </dd>
-              </div>
-              <div>
-                <dt>Teachers get</dt>
-                <dd>
-                  a plan that fits the timetable, slides for every class, and
-                  the record of what was taught.
-                </dd>
-              </div>
-              <div>
-                <dt>Institutions get</dt>
-                <dd>
-                  syllabus coverage measured against the plan, course by course,
-                  with the evidence attached.
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-6">
+            <p className="brand-tagline hero-tagline">
+              <span>The Universe Holds Every Word.</span>
+              <span>Audaxity Holds Yours.</span>
+            </p>
+            <div className="mt-7">
               <StatusToken status="building" label="In pilot development" />
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -82,8 +61,32 @@ function MinutesPage() {
               Ask for a demo on your course. Public sign-up isn’t open yet.
             </p>
           </div>
+          <ClassroomLive narrow />
         </div>
-        <ClassroomLive />
+
+        <dl className="hero-audiences">
+          <div>
+            <dt>Students get</dt>
+            <dd>
+              the class back — a note that explains itself out loud and answers
+              questions from the whole course.
+            </dd>
+          </div>
+          <div>
+            <dt>Teachers get</dt>
+            <dd>
+              a plan that fits the timetable, slides for every class, and the
+              record of what was taught.
+            </dd>
+          </div>
+          <div>
+            <dt>Institutions get</dt>
+            <dd>
+              syllabus coverage measured against the plan, course by course,
+              with the evidence attached.
+            </dd>
+          </div>
+        </dl>
       </header>
       <Section eyebrow="The problem" className="launch-section">
         <div className="section-heading">

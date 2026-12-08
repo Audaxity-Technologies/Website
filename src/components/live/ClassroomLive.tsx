@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Mic, FileText, Volume2, MessagesSquare } from "lucide-react";
 import { useOnScreen, useReducedMotion } from "./useOnScreen";
 import { CycleDiagram } from "./deck/slide-visuals";
@@ -21,6 +21,7 @@ type StageKey = "record" | "note" | "lecture" | "ask";
 const STAGES: {
   key: StageKey;
   label: string;
+  short: string;
   caption: string;
   Icon: typeof Mic;
   /** Items revealed one at a time before the stage hands on. */
@@ -28,6 +29,7 @@ const STAGES: {
 }[] = [
   {
     key: "record",
+    short: "The class",
     label: "The class happens",
     caption: "Recorded in the room, with the timings kept.",
     Icon: Mic,
@@ -35,6 +37,7 @@ const STAGES: {
   },
   {
     key: "note",
+    short: "The note",
     label: "It becomes a note",
     caption: "Explanation, definitions, the diagram, what she stressed.",
     Icon: FileText,
@@ -42,6 +45,7 @@ const STAGES: {
   },
   {
     key: "lecture",
+    short: "The lecture",
     label: "The note teaches it back",
     caption: "It moves to each part and explains it out loud.",
     Icon: Volume2,
@@ -49,6 +53,7 @@ const STAGES: {
   },
   {
     key: "ask",
+    short: "The answer",
     label: "Ask the whole course",
     caption: "Answered from your material, with the class it came from.",
     Icon: MessagesSquare,
@@ -89,14 +94,12 @@ const SOURCES = [
   "Unit 2 syllabus · point 4",
 ];
 
-export function ClassroomLive() {
+export function ClassroomLive({ narrow = false }: { narrow?: boolean }) {
   const id = useId();
   const { ref, intersecting } = useOnScreen<HTMLDivElement>(0.25);
   const reduced = useReducedMotion();
   const [stage, setStage] = useState(0);
   const [tick, setTick] = useState(0);
-  /** Set when someone picks a stage, so the walkthrough stops arguing. */
-  const held = useRef(false);
 
   const current = STAGES[stage]!;
 
@@ -111,7 +114,6 @@ export function ClassroomLive() {
         const next = previous + 1;
         // Two beats of silence at the end, so the finished state is legible.
         if (next > current.steps + 2) {
-          if (held.current) return current.steps + 2;
           setStage((s) => (s + 1) % STAGES.length);
           return 0;
         }
@@ -121,8 +123,8 @@ export function ClassroomLive() {
     return () => window.clearInterval(timer);
   }, [intersecting, reduced, current.steps]);
 
+  /* Picking a stage moves the story there; it keeps running from that point. */
   function choose(index: number) {
-    held.current = true;
     setStage(index);
     setTick(0);
   }
@@ -132,7 +134,7 @@ export function ClassroomLive() {
   const beat = Math.min(Math.max(tick, 1), BEATS.length);
 
   return (
-    <div className="classroom-live" ref={ref}>
+    <div className="classroom-live" data-narrow={narrow} ref={ref}>
       <div
         className="classroom-rail"
         role="tablist"
@@ -152,12 +154,24 @@ export function ClassroomLive() {
           >
             <s.Icon size={15} aria-hidden />
             <span>
-              <strong>{s.label}</strong>
+              <strong>{narrow ? s.short : s.label}</strong>
               <small>{s.caption}</small>
             </span>
           </button>
         ))}
       </div>
+
+      <div
+        className="classroom-progress"
+        aria-hidden="true"
+        style={{
+          ["--story-progress" as string]: `${
+            ((stage + Math.min(tick, current.steps + 2) / (current.steps + 2)) /
+              STAGES.length) *
+            100
+          }%`,
+        }}
+      />
 
       <div
         className="classroom-stage"
