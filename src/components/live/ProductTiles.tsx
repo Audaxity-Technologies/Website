@@ -190,15 +190,38 @@ export function ProductTiles() {
           <h3>Minutes</h3>
           <p className="tile-who">For colleges and coaching institutes</p>
           <p className="product-lead-line">
-            Give it your syllabus once. It plans every week around your real
-            timetable, builds the slides for each class, and keeps count of how
-            much you have actually taught.
+            One syllabus in. A plan for the teacher, material for the student,
+            and an honest number for the department — all from the same classes
+            you already run.
           </p>
-          <ul className="tile-points">
-            <li>A class-by-class plan that fits the weeks you really have</li>
-            <li>Projector-ready slides, exported as an editable PowerPoint</li>
-            <li>Coverage measured from the lecture, not from attendance</li>
-            <li>Notes, flashcards and answers for your students</li>
+
+          {/*
+            Three audiences, three reasons to care. This spoke only to the
+            teacher, which left the person who approves the budget and the
+            person who uses it daily with nothing to read.
+          */}
+          <ul className="tile-audiences">
+            <li>
+              <span className="tile-audience-who">Teachers</span>
+              <span>
+                A class-by-class plan that fits your real timetable, and
+                projector-ready slides for every class
+              </span>
+            </li>
+            <li>
+              <span className="tile-audience-who">Students</span>
+              <span>
+                Notes, flashcards and answers built from exactly what was taught
+                — not from what was supposed to be
+              </span>
+            </li>
+            <li>
+              <span className="tile-audience-who">Departments</span>
+              <span>
+                Two honest numbers per course: classes held, and syllabus
+                actually taught, with the lecture as evidence
+              </span>
+            </li>
           </ul>
           <Link to="/minutes" className="btn-base btn-solid">
             Explore Minutes

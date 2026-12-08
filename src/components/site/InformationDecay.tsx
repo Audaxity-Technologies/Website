@@ -115,8 +115,7 @@ export function InformationDecay() {
           className="conversation-return"
         >
           <span>Don’t let</span>
-          <span>conversations</span>
-          <span>disappear.</span>
+          <span>it vanish.</span>
         </div>
       </div>
       <div className="shell conversation-field-footer">

@@ -4,6 +4,7 @@ import { Section } from "@/components/site/blocks";
 import { CoursePreview } from "@/components/live/CoursePreview";
 import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
 import { StudentNotes } from "@/components/live/deck/StudentNotes";
+import { ThreeProblems } from "@/components/live/deck/ThreeProblems";
 import { HODDashboard } from "@/components/site/HODDashboard";
 import { SyllabusToDeck } from "@/components/live/SyllabusToDeck";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
@@ -61,6 +62,21 @@ function MinutesPage() {
           <CoursePreview />
         </div>
       </header>
+      <Section eyebrow="The problem" className="launch-section">
+        <div className="section-heading">
+          <h2 className="display-lg">
+            At 9:14 this morning, someone explained it better than the textbook
+            does.
+          </h2>
+          <p>
+            By lunch it existed in four students’ memories, and three of them
+            wrote it down wrong. That is not a classroom problem — it is the
+            shape of almost everything important that happens in an institution.
+          </p>
+        </div>
+        <ThreeProblems />
+      </Section>
+
       <Section
         id="see-it"
         eyebrow="One connected course"
