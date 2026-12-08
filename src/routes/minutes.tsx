@@ -44,13 +44,29 @@ function MinutesPage() {
             </h1>
           </div>
           <div>
-            <p className="lead">
-              Minutes records the lecture and turns it into a note with the
-              diagram, the definitions and the line she stressed — a note that
-              will teach it back to you out loud, answer a question from
-              anywhere in the course, and say so when the material doesn’t cover
-              it.
-            </p>
+            <dl className="hero-audiences">
+              <div>
+                <dt>Students get</dt>
+                <dd>
+                  the class back — a note that explains itself out loud and
+                  answers questions from the whole course.
+                </dd>
+              </div>
+              <div>
+                <dt>Teachers get</dt>
+                <dd>
+                  a plan that fits the timetable, slides for every class, and
+                  the record of what was taught.
+                </dd>
+              </div>
+              <div>
+                <dt>Institutions get</dt>
+                <dd>
+                  syllabus coverage measured against the plan, course by course,
+                  with the evidence attached.
+                </dd>
+              </div>
+            </dl>
             <div className="mt-6">
               <StatusToken status="building" label="In pilot development" />
             </div>
