@@ -1,349 +1,468 @@
-import { useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useReducedMotion } from "../useOnScreen";
 import {
+  ArrowUpRight,
+  BookOpen,
   CalendarOff,
   Check,
+  CheckCircle2,
   CircleHelp,
+  Clock3,
   FileText,
   Highlighter,
-  Minus,
-  Quote,
+  Layers,
+  Lightbulb,
+  Target,
   Volume2,
 } from "lucide-react";
 
-/**
- * The student's whole course, rather than one more copy of one note.
- *
- * The note itself now lives in its own section, so this answers the three
- * questions a student actually arrives with, and each one is shaped by a
- * rule the product refuses to break:
- *
- *   **I missed Tuesday.** The student supplies the dates. Nothing here
- *   infers that anyone was absent — there are no attendance records, and a
- *   screen that said "you missed this" from a lecture's timestamp would be
- *   inventing a fact about a person. The claim stays theirs.
- *
- *   **The exam is tomorrow.** One sheet for the whole course, assembled by
- *   rearranging approved notes. Nothing is generated: on the evening before
- *   a paper, a plausible invented formula does the most damage of anything
- *   this product could do. Nothing is ranked "high yield" either, because
- *   that would be a claim about an exam nobody here has seen.
- *
- *   **Do I actually know this?** Coverage and understanding are shown side
- *   by side and never added together. Being taught a topic is not knowing
- *   it, and a topic nobody has been asked about is not a weak one.
- */
-
-type Tab = "away" | "revise" | "know";
-
-const TABS: { key: Tab; label: string; Icon: typeof CalendarOff }[] = [
-  { key: "away", label: "I was away", Icon: CalendarOff },
-  { key: "revise", label: "Revision sheet", Icon: FileText },
-  { key: "know", label: "What I know", Icon: CircleHelp },
-];
-
-const MISSED = [
+type Tab = "catchup" | "revision" | "practice";
+const TABS = [
   {
-    cls: "Class 6 · 9 March",
-    title: "Light reactions, part two",
+    key: "catchup",
+    label: "Catch up",
+    description: "Find the classes you missed.",
+    Icon: CalendarOff,
+  },
+  {
+    key: "revision",
+    label: "Quick revision",
+    description: "Keep the essentials together.",
+    Icon: FileText,
+  },
+  {
+    key: "practice",
+    label: "What to practise",
+    description: "Choose what to work on next.",
+    Icon: Target,
+  },
+] as const;
+const CLASSES = [
+  {
+    date: "2026-03-09",
+    label: "Class 6 · 9 March",
+    title: "Light reactions",
     minutes: 14,
-    stressed: "The products are ATP and NADPH. No sugar yet.",
-    wrong: "That the light reactions make glucose.",
-    lecture: true,
+    takeaway: "Light reactions produce ATP and NADPH. Sugar is made later.",
+    mistake: "Light reactions do not directly make glucose.",
+    audio: true,
     cards: 8,
   },
   {
-    cls: "Class 7 · 11 March",
+    date: "2026-03-11",
+    label: "Class 7 · 11 March",
     title: "The Calvin cycle",
     minutes: 22,
-    stressed: "Follow the carbon, not the molecule.",
-    wrong: "That all six G3P leave the cycle.",
-    lecture: true,
+    takeaway: "Five G3P rebuild RuBP. One leaves as the net product.",
+    mistake: "All six G3P do not leave the cycle.",
+    audio: true,
     cards: 12,
   },
   {
-    cls: "Class 8 · 12 March",
-    title: "Problem set walkthrough",
+    date: "2026-03-12",
+    label: "Class 8 · 12 March",
+    title: "Working through problems",
     minutes: 9,
-    stressed: "Show the turn count in the working, or lose the method marks.",
-    wrong: "Counting molecules instead of carbons.",
-    lecture: false,
+    takeaway: "Show the number of turns and account for every carbon.",
+    mistake: "Count carbon atoms, rather than just the number of molecules.",
+    audio: false,
     cards: 0,
   },
 ];
-
 const FORMULAS = [
+  { formula: "3 CO₂ + 9 ATP + 6 NADPH → 1 net G3P", source: "Classes 7 and 8" },
   {
-    f: "3 CO₂ + 9 ATP + 6 NADPH → 1 G3P",
-    from: ["Class 7", "Class 8"],
+    formula: "2 net G3P → 1 glucose equivalent",
+    source: "Class 8 · six turns in total",
   },
-  { f: "6 CO₂ → 1 glucose (two turns of the above)", from: ["Class 8"] },
-  { f: "ATP : NADPH spent = 3 : 2", from: ["Class 7"] },
+  { formula: "ATP : NADPH = 3 : 2", source: "Class 7" },
 ];
-
-const STRESSED = [
-  { line: "Follow the carbon, not the molecule.", from: "Class 7 · 17:02" },
+const EMPHASIS = [
   {
-    line: "Next week's exam depends on the Calvin cycle specifically.",
-    from: "Class 7 · 31:14",
+    text: "Follow the carbon, not one individual molecule.",
+    source: "Class 7 · 17:02",
   },
   {
-    line: "Show the turn count in the working, or you lose the method marks.",
-    from: "Class 8 · 06:20",
+    text: "Revise the Calvin cycle and the Chapter 8 flowcharts.",
+    source: "Class 7 · 31:14",
   },
+  { text: "Show the turn count in your working.", source: "Class 8 · 06:20" },
 ];
-
 const TOPICS = [
   {
-    topic: "Light reactions",
-    taught: true,
-    level: "Strong",
-    evidence: "9 of 10 across two papers",
+    id: "carbon",
+    title: "Carbon accounting",
+    correct: 2,
+    total: 6,
+    label: "Start here",
+
+    next: "Review where the carbon goes, then try another question.",
+    question:
+      "Across three turns, how many G3P molecules leave as the net product?",
+    options: ["One", "Five", "Six"],
+    answer: 0,
+    explanation: "Six G3P form. Five regenerate RuBP, leaving one net G3P.",
   },
   {
-    topic: "Calvin cycle — the three stages",
-    taught: true,
-    level: "Developing",
-    evidence: "4 of 7, last attempted 11 March",
+    id: "cycle",
+    title: "The three stages",
+    correct: 4,
+    total: 7,
+    label: "Keep practising",
+
+    next: "Go over fixation, reduction and regeneration in order.",
+    question: "Which stage rebuilds RuBP for the next turn?",
+    options: ["Fixation", "Reduction", "Regeneration"],
+    answer: 2,
+    explanation: "Regeneration rebuilds RuBP so the cycle can start again.",
   },
   {
-    topic: "Carbon accounting across turns",
-    taught: true,
-    level: "Learning",
-    evidence: "2 of 6, the same mistake three times",
-  },
-  {
-    topic: "Photorespiration",
-    taught: true,
-    level: "Not assessed",
-    evidence: "Taught on 12 March. You haven’t been asked about it.",
-  },
-  {
-    topic: "C4 and CAM pathways",
-    taught: false,
-    level: "Not assessed",
-    evidence: "Not taught yet. Unit 2, point 7.",
+    id: "light",
+    title: "Light reactions",
+    correct: 9,
+    total: 10,
+    label: "Looking good",
+
+    next: "Try a quick question to check you still remember it.",
+    question: "Which products of the light reactions power the Calvin cycle?",
+    options: ["Glucose and oxygen", "ATP and NADPH", "RuBP and glucose"],
+    answer: 1,
+    explanation: "ATP provides energy and NADPH provides reducing power.",
   },
 ];
 
 export function StudentCourse() {
   const id = useId();
-  const [tab, setTab] = useState<Tab>("away");
+  const [tab, setTab] = useState<Tab>("catchup");
   const [from, setFrom] = useState("2026-03-09");
   const [to, setTo] = useState("2026-03-12");
+  const [practice, setPractice] = useState<string | null>(null);
+  const [choice, setChoice] = useState<number | null>(null);
+  const exerciseRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const validRange = Boolean(from && to && from <= to);
+  const classes = validRange
+    ? CLASSES.filter((item) => item.date >= from && item.date <= to)
+    : [];
+  const total = classes.reduce((sum, item) => sum + item.minutes, 0);
+  const exercise = TOPICS.find((item) => item.id === practice);
 
-  function moveTab(event: KeyboardEvent<HTMLButtonElement>, key: Tab) {
-    const current = TABS.findIndex((t) => t.key === key);
+  useEffect(() => {
+    if (!practice || tab !== "practice") return;
+    exerciseRef.current?.focus({ preventScroll: true });
+    exerciseRef.current?.scrollIntoView({
+      behavior: reduced ? "instant" : "smooth",
+      block: "nearest",
+    });
+  }, [practice, tab, reduced]);
+
+  function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next =
       event.key === "ArrowRight"
-        ? (current + 1) % TABS.length
+        ? (index + 1) % 3
         : event.key === "ArrowLeft"
-          ? (current + TABS.length - 1) % TABS.length
+          ? (index + 2) % 3
           : event.key === "Home"
             ? 0
             : event.key === "End"
-              ? TABS.length - 1
+              ? 2
               : undefined;
     if (next === undefined) return;
     event.preventDefault();
-    const key2 = TABS[next]!.key;
-    setTab(key2);
-    document.getElementById(`${id}-${key2}`)?.focus();
+    setTab(TABS[next]!.key);
+    document.getElementById(`${id}-${TABS[next]!.key}`)?.focus();
   }
 
-  const total = MISSED.reduce((sum, m) => sum + m.minutes, 0);
-
   return (
-    <div className="demo-window">
-      <div className="demo-toolbar">
-        <strong>Minutes · BIO-101</strong>
-        <span className="text-muted-foreground">Photosynthesis · week 4</span>
-      </div>
-
-      <div className="notes-tabs" role="tablist" aria-label="Your course">
-        {TABS.map(({ key, label, Icon }) => (
+    <div className="student-course">
+      <header className="student-course-header">
+        <div>
+          <p>BIO-101 · Your study space</p>
+          <h4>Photosynthesis</h4>
+        </div>
+        <span>Sample student workspace</span>
+      </header>
+      <div
+        className="student-navigation"
+        role="tablist"
+        aria-label="Student learning tools"
+      >
+        {TABS.map((item, index) => (
           <button
-            key={key}
+            key={item.key}
             role="tab"
-            id={`${id}-${key}`}
-            aria-controls={`${id}-panel`}
-            tabIndex={tab === key ? 0 : -1}
-            onKeyDown={(event) => moveTab(event, key)}
             type="button"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
+            id={`${id}-${item.key}`}
+            aria-controls={`${id}-panel`}
+            tabIndex={tab === item.key ? 0 : -1}
+            aria-selected={tab === item.key}
+
+            onClick={() => setTab(item.key)}
+            onKeyDown={(event) => moveTab(event, index)}
           >
-            <Icon size={14} aria-hidden />
-            {label}
+            <item.Icon size={21} aria-hidden />
+            <strong>{item.label}</strong>
+            <span>{item.description}</span>
           </button>
         ))}
       </div>
-
       <div
-        className="demo-content"
+        className="student-panel"
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-${tab}`}
         tabIndex={0}
       >
-        {tab === "away" && (
-          <div className="away-body">
-            <div className="away-dates">
+        {tab === "catchup" && (
+          <div className="student-catchup">
+            <div className="student-panel-intro">
+              <h5>Missed a few classes?</h5>
+              <p>Choose the dates. See what to read, listen to and revise.</p>
+            </div>
+            <div className="student-date-row">
               <label>
-                Away from
+                From
                 <input
                   type="date"
                   value={from}
+                  onInput={(event) => setFrom(event.currentTarget.value)}
                   onChange={(event) => setFrom(event.target.value)}
                 />
               </label>
               <label>
-                to
+                To
                 <input
                   type="date"
                   value={to}
+                  onInput={(event) => setTo(event.currentTarget.value)}
                   onChange={(event) => setTo(event.target.value)}
                 />
               </label>
             </div>
-            <p className="away-rule">
-              You say when you were away. Minutes holds no attendance records
-              and never decides you missed something.
-            </p>
+            {!validRange ? (
+              <p className="student-empty" role="alert">
+                Choose a start date and an end date after it.
+              </p>
+            ) : classes.length === 0 ? (
+              <p className="student-empty" role="status">
+                No sample classes in this range. Try 9–12 March 2026.
+              </p>
+            ) : (
+              <>
+                <div className="student-catchup-summary" role="status">
+                  <span>
+                    <BookOpen size={16} aria-hidden />
+                    <strong>
+                      {classes.length}{" "}
+                      {classes.length === 1 ? "class" : "classes"}
+                    </strong>{" "}
+                    to catch up on
+                  </span>
+                  <span>
+                    <Clock3 size={16} aria-hidden />
+                    <strong>{total} min</strong> estimated reading
+                  </span>
+                </div>
+                <div className="student-class-grid">
+                  {classes.map((item) => (
+                    <article
+                      className="student-class-card"
 
-            <p className="away-total">
-              <strong>{total} minutes</strong> of reading across {MISSED.length}{" "}
-              classes — counted from the words in the notes, so you can tell
-              whether this fits in the evening you have.
-            </p>
-
-            <ol className="away-list">
-              {MISSED.map((m) => (
-                <li key={m.cls}>
-                  <div className="away-head">
-                    <span>{m.cls}</span>
-                    <strong>{m.title}</strong>
-                    <em>{m.minutes} min</em>
-                  </div>
-                  <p className="away-trap">
-                    <Highlighter size={13} aria-hidden />
-                    <span>
-                      <strong>She stressed:</strong> {m.stressed}
-                    </span>
-                  </p>
-                  <p className="away-trap">
-                    <Quote size={13} aria-hidden />
-                    <span>
-                      <strong>Students get wrong:</strong> {m.wrong}
-                    </span>
-                  </p>
-                  <ol className="away-route">
-                    <li data-ready="true">
-                      <Check size={12} aria-hidden /> Read the note
-                    </li>
-                    <li data-ready={m.lecture}>
-                      {m.lecture ? (
-                        <Check size={12} aria-hidden />
-                      ) : (
-                        <Minus size={12} aria-hidden />
-                      )}
-                      <Volume2 size={12} aria-hidden /> Hear it explained
-                      {m.lecture ? "" : " — not written yet"}
-                    </li>
-                    <li data-ready={m.cards > 0}>
-                      {m.cards > 0 ? (
-                        <Check size={12} aria-hidden />
-                      ) : (
-                        <Minus size={12} aria-hidden />
-                      )}
-                      {m.cards > 0
-                        ? `Test yourself · ${m.cards} cards`
-                        : "Test yourself — no cards yet"}
-                    </li>
-                  </ol>
-                </li>
-              ))}
-            </ol>
+                      key={item.date}
+                    >
+                      <div className="student-card-meta">
+                        <span>{item.label}</span>
+                        <span>{item.minutes} min read</span>
+                      </div>
+                      <h5>{item.title}</h5>
+                      <p className="student-card-takeaway">
+                        <Lightbulb size={16} aria-hidden />
+                        <span>{item.takeaway}</span>
+                      </p>
+                      <div className="student-card-mistake">
+                        <strong>Watch out for</strong>
+                        <p>{item.mistake}</p>
+                      </div>
+                      <ul
+                        className="student-materials"
+                        aria-label={`Materials for ${item.title}`}
+                      >
+                        <li>
+                          <Check size={13} aria-hidden />
+                          Notes ready
+                        </li>
+                        {item.audio && (
+                          <li>
+                            <Volume2 size={13} aria-hidden />
+                            Audio lesson
+                          </li>
+                        )}
+                        {item.cards > 0 && (
+                          <li>
+                            <Layers size={13} aria-hidden />
+                            {item.cards} flashcards
+                          </li>
+                        )}
+                        {!item.audio && (
+                          <li data-pending="true">More material to come</li>
+                        )}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+                <a href="#classroom" className="student-note-link">
+                  Explore the interactive sample note
+                  <ArrowUpRight size={15} aria-hidden />
+                </a>
+              </>
+            )}
           </div>
         )}
-
-        {tab === "revise" && (
-          <div className="revise-body">
-            <p className="revise-rule">
-              One sheet for the whole course, built by rearranging your
-              teacher’s approved notes. Nothing here is written by a model —
-              every line is quoted, and says which class it came from.
-            </p>
-
-            <h5>Every formula in the unit</h5>
-            <ul className="revise-formulas">
-              {FORMULAS.map((item) => (
-                <li key={item.f}>
-                  <code>{item.f}</code>
-                  <span>{item.from.join(" · ")}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="revise-note">
-              Taught twice, listed once, citing both classes.
-            </p>
-
-            <h5>What your teacher stressed</h5>
-            <ul className="revise-stressed">
-              {STRESSED.map((item) => (
-                <li key={item.line}>
-                  <p>{item.line}</p>
-                  <span>{item.from}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="revise-note">
-              Kept separate from the rest, and never marked “high yield”. That
-              would be a guess about a paper nobody here has seen.
-            </p>
-          </div>
-        )}
-
-        {tab === "know" && (
-          <div className="know-body">
-            <div className="know-legend">
-              <span>
-                <b>Taught</b> is your department’s record of the class.
-              </span>
-              <span>
-                <b>You</b> is what your own answers show. They are never added
-                together.
-              </span>
+        {tab === "revision" && (
+          <div className="student-revision">
+            <div className="student-panel-intro">
+              <h5>The essentials, in one place.</h5>
+              <p>
+                Key formulas and teacher highlights from the approved class
+                notes.
+              </p>
             </div>
-            <ul className="know-list">
-              {TOPICS.map((t) => (
-                <li key={t.topic}>
-                  <p className="know-topic">{t.topic}</p>
-                  <span
-                    className="know-taught"
-                    data-on={t.taught}
-                    title={t.taught ? "Taught" : "Not taught yet"}
-                  >
-                    {t.taught ? "Taught" : "Not taught"}
+            <div className="student-revision-grid">
+              <article className="student-revision-card">
+                <h5>
+                  <FileText size={19} aria-hidden />
+                  Key formulas
+                </h5>
+                <ul>
+                  {FORMULAS.map((item) => (
+                    <li key={item.formula}>
+                      <p className="student-formula">{item.formula}</p>
+                      <span className="student-source">{item.source}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <article className="student-revision-card">
+                <h5>
+                  <Highlighter size={19} aria-hidden />
+                  Your teacher highlighted
+                </h5>
+                <ul>
+                  {EMPHASIS.map((item) => (
+                    <li key={item.text}>
+                      <p>{item.text}</p>
+                      <span className="student-source">{item.source}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+            <p className="student-help">
+              Each point shows the class it came from, so you can check the
+              explanation.
+            </p>
+          </div>
+        )}
+        {tab === "practice" && (
+          <div className="student-practice">
+            <div className="student-panel-intro">
+              <h5>What should I practise next?</h5>
+              <p>
+                Start with the topic where your practice answers need the most
+                work.
+              </p>
+            </div>
+            <div className="student-topic-grid">
+              {TOPICS.map((item) => (
+                <article className="student-topic-card" key={item.id}>
+                  <span className="student-topic-status">
+                    {item.id === "light" ? (
+                      <CheckCircle2 size={15} aria-hidden />
+                    ) : (
+                      <Target size={15} aria-hidden />
+                    )}
+                    {item.label}
                   </span>
-                  <span
-                    className="know-level"
-                    data-level={t.level.toLowerCase().replace(" ", "-")}
+                  <h5>{item.title}</h5>
+                  <p className="student-score">
+                    <strong>
+                      {item.correct}
+                      <span> / {item.total}</span>
+                    </strong>
+                    <span>answers correct</span>
+                  </p>
+                  <p className="student-topic-next">{item.next}</p>
+                  <button
+                    type="button"
+                    aria-expanded={practice === item.id}
+                    aria-controls={`${id}-exercise`}
+                    onClick={() => {
+                      setPractice(item.id);
+                      setChoice(null);
+                    }}
                   >
-                    {t.level}
-                  </span>
-                  <p className="know-evidence">{t.evidence}</p>
-                </li>
+                    Try a question
+                    <ArrowUpRight size={14} aria-hidden />
+                  </button>
+                </article>
               ))}
-            </ul>
-            <p className="revise-note">
-              “Not assessed” is not a weak score. It means nobody has asked you
-              yet, and it sits outside the scale for that reason.
+            </div>
+            {exercise && (
+              <section
+                id={`${id}-exercise`}
+                className="student-exercise"
+                aria-labelledby={`${id}-exercise-title`}
+                ref={exerciseRef}
+                tabIndex={-1}
+              >
+                <p className="student-help">
+                  Quick practice · {exercise.title}
+                </p>
+                <h5 id={`${id}-exercise-title`}>{exercise.question}</h5>
+                <div role="group" aria-label="Answer options">
+                  {exercise.options.map((option, index) => (
+                    <button
+                      type="button"
+                      key={option}
+                      aria-pressed={choice === index}
+                      onClick={() => setChoice(index)}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+                {choice !== null && (
+                  <p
+                    className="student-feedback"
+                    role="status"
+                    data-correct={choice === exercise.answer}
+                  >
+                    <strong>
+                      {choice === exercise.answer
+                        ? "Correct."
+                        : "Not quite. Try again."}
+                    </strong>{" "}
+                    {exercise.explanation}
+                  </p>
+                )}
+              </section>
+            )}
+            <div className="student-untried">
+              <CircleHelp size={20} aria-hidden />
+              <div>
+                <h5>Not tried yet: Photorespiration</h5>
+                <p>No practice answers yet, so there’s no result to show.</p>
+              </div>
+            </div>
+            <p className="student-help">
+              Coming up in class: C4 and CAM pathways.
             </p>
           </div>
         )}
       </div>
-
-      <p className="demo-caption">Example screen with sample course data.</p>
+      <p className="student-course-footer">
+        Interactive preview · sample classes and practice results
+      </p>
     </div>
   );
 }

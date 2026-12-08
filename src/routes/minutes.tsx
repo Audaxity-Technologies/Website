@@ -110,14 +110,11 @@ function MinutesPage() {
         className="launch-section"
       >
         <div className="section-heading">
-          <h2 className="display-lg">
-            A note that does two things a transcript cannot.
-          </h2>
+          <h2 className="display-lg">Read it. Hear it. Talk it through.</h2>
           <p>
-            Below is a real class note — the explanation, the diagram she drew,
-            the words she defined, the line she said twice. Then the two things
-            it can do that a recording and a PDF cannot. Both are live; press
-            the buttons.
+            Your notes explain the lesson in English or Hindi. Ask a question
+            and hear an answer, voice to voice, as you would with your teacher.
+            Try the interactive sample below.
           </p>
         </div>
         <NoteStudio />
@@ -157,9 +154,9 @@ function MinutesPage() {
             },
             {
               label: "Students",
-              title: "The course, from where you are standing.",
+              title: "Catch up. Revise. Know what to practise.",
               description:
-                "What you missed, one revision sheet, and what you actually know.",
+                "Find missed classes, review the essentials, and choose your next practice topic.",
               content: <StudentCourse />,
             },
             {
