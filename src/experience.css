@@ -774,42 +774,6 @@ h4 {
   border-color: var(--foreground);
   color: var(--background);
 }
-.design-preview {
-  position: fixed;
-  z-index: 60;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  max-width: calc(100% - 1.5rem);
-  padding: 0.5rem 0.6rem 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--paper);
-  box-shadow: 0 8px 32px #00000020;
-  font-family: var(--font-sans);
-}
-.design-preview > span {
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  white-space: nowrap;
-}
-.design-preview > div {
-  display: flex;
-  gap: 0.25rem;
-}
-.design-preview button {
-  border-radius: 0.65rem;
-  padding: 0.65rem 0.875rem;
-  font-size: 0.8125rem;
-  white-space: nowrap;
-}
-.design-preview button[aria-pressed="true"] {
-  background: var(--foreground);
-  color: var(--background);
-}
 .faq-list {
   margin-top: 2rem;
   border-top: 1px solid var(--border);
@@ -941,17 +905,6 @@ h4 {
   .audience-tabs button {
     padding: 0.875rem 0.75rem;
     font-size: 0.875rem;
-  }
-  .design-preview {
-    gap: 0.5rem;
-    padding-left: 0.6rem;
-    bottom: 0.625rem;
-  }
-  .design-preview > span {
-    display: none;
-  }
-  .design-preview button {
-    padding: 0.65rem 1rem;
   }
   .check-list {
     font-size: 0.9375rem;
