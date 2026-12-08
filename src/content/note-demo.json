@@ -1,0 +1,185 @@
+{
+  "languages": [
+    {
+      "id": "en",
+      "label": "English",
+      "locale": "en-IN",
+      "synthesisLanguage": "en-US",
+      "voice": "af_heart"
+    },
+    {
+      "id": "hi",
+      "label": "हिन्दी",
+      "locale": "hi-IN",
+      "synthesisLanguage": "hi",
+      "voice": "hf_alpha"
+    }
+  ],
+  "beats": [
+    {
+      "anchor": "explain",
+      "title": {
+        "en": "Follow the carbon",
+        "hi": "कार्बन का हिसाब"
+      },
+      "speech": {
+        "en": "Let’s start with the big picture. The Calvin cycle uses carbon dioxide to build sugar. Across three turns, six molecules of G three P are formed. Follow the carbon through the diagram, and the rest becomes easier.",
+        "hi": "पहले पूरी बात समझते हैं। कैल्विन चक्र में कार्बन डाइऑक्साइड से शर्करा बनती है। तीन चक्करों में जी थ्री पी के छह अणु बनते हैं। अब चित्र में कार्बन का रास्ता देखिए। इससे पूरी प्रक्रिया समझना आसान हो जाएगा।"
+      },
+      "audio": {
+        "en": "/audio/notes/en-lecture-explain.mp3",
+        "hi": "/audio/notes/hi-lecture-explain.mp3"
+      }
+    },
+    {
+      "anchor": "diagram",
+      "title": {
+        "en": "Why it is a cycle",
+        "hi": "इसे चक्र क्यों कहते हैं"
+      },
+      "speech": {
+        "en": "Now look at the arrow that comes back to the beginning. Most of the G three P is used to rebuild R U B P, the molecule that receives carbon dioxide. Because this starting molecule is made again, the process can keep going. That is why we call it a cycle.",
+        "hi": "अब उस तीर को देखिए जो वापस शुरुआत की ओर आता है। ज़्यादातर जी थ्री पी से आर यू बी पी दोबारा बनता है। यही अणु कार्बन डाइऑक्साइड को ग्रहण करता है। शुरुआत वाला अणु फिर बन जाता है, इसलिए प्रक्रिया चलती रहती है। इसी कारण इसे चक्र कहते हैं।"
+      },
+      "audio": {
+        "en": "/audio/notes/en-lecture-diagram.mp3",
+        "hi": "/audio/notes/hi-lecture-diagram.mp3"
+      }
+    },
+    {
+      "anchor": "define",
+      "title": {
+        "en": "Five stay. One leaves.",
+        "hi": "पाँच रुकते हैं, एक निकलता है"
+      },
+      "speech": {
+        "en": "Here is the key distinction. Five of the six G three P molecules stay to regenerate R U B P. One leaves as the net product. Think of setting aside enough ingredients to start the next batch. Only what is left over is yours to use.",
+        "hi": "अब सबसे ज़रूरी अंतर समझिए। छह में से पाँच जी थ्री पी अणु आर यू बी पी को दोबारा बनाने में लगते हैं। केवल एक अणु शुद्ध उत्पाद के रूप में बाहर निकलता है। जैसे अगली बार बनाने के लिए कुछ सामग्री बचानी पड़ती है, वैसे ही पाँच अणु अगला चक्कर चलाते हैं।"
+      },
+      "audio": {
+        "en": "/audio/notes/en-lecture-define.mp3",
+        "hi": "/audio/notes/hi-lecture-define.mp3"
+      }
+    },
+    {
+      "anchor": "stress",
+      "title": {
+        "en": "The line to remember",
+        "hi": "याद रखने वाली बात"
+      },
+      "speech": {
+        "en": "Your teacher stressed this idea: follow the carbon, not one individual molecule. The molecules are rearranged, but the carbon is accounted for. For one net G three P, the cycle uses three carbon dioxide, nine A T P, and six N A D P H.",
+        "hi": "आपकी शिक्षिका ने इस बात पर ज़ोर दिया था। किसी एक अणु के बजाय कार्बन का हिसाब रखिए। अणुओं का रूप बदलता है, लेकिन कार्बन गायब नहीं होता। एक जी थ्री पी के शुद्ध उत्पादन के लिए तीन कार्बन डाइऑक्साइड, नौ ए टी पी और छह एन ए डी पी एच लगते हैं।"
+      },
+      "audio": {
+        "en": "/audio/notes/en-lecture-stress.mp3",
+        "hi": "/audio/notes/hi-lecture-stress.mp3"
+      }
+    },
+    {
+      "anchor": "wrong",
+      "title": {
+        "en": "Avoid this common mistake",
+        "hi": "यह गलती मत कीजिए"
+      },
+      "speech": {
+        "en": "Before we finish, check this common mistake. Six G three P molecules are formed, but all six do not leave. Five are needed to rebuild the starting molecule. Say it once with me: six are formed, five regenerate, one is the net product.",
+        "hi": "अंत में यह आम गलती जाँच लीजिए। जी थ्री पी के छह अणु बनते हैं, लेकिन छहों बाहर नहीं जाते। पाँच अणु शुरुआती पदार्थ को फिर बनाने के लिए चाहिए। एक बार दोहराइए। छह बनते हैं, पाँच पुनर्जनन में लगते हैं, और एक शुद्ध उत्पाद होता है।"
+      },
+      "audio": {
+        "en": "/audio/notes/en-lecture-wrong.mp3",
+        "hi": "/audio/notes/hi-lecture-wrong.mp3"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "g3p",
+      "question": {
+        "en": "Why does only one G3P leave?",
+        "hi": "केवल एक जी थ्री पी बाहर क्यों जाता है?"
+      },
+      "answer": {
+        "en": "Six G3P molecules form across three turns. Five regenerate RuBP so the cycle can continue. The sixth leaves as the net product.",
+        "hi": "तीन चक्करों में जी थ्री पी के छह अणु बनते हैं। पाँच से आर यू बी पी दोबारा बनता है, ताकि चक्र चलता रहे। केवल छठा अणु शुद्ध उत्पाद के रूप में निकलता है।"
+      },
+      "speech": {
+        "en": "Across three turns, six G three P molecules are formed. Five are needed to rebuild R U B P, so the next turn can start. Only the sixth is available as the net product. That is why only one leaves.",
+        "hi": "तीन चक्करों में जी थ्री पी के छह अणु बनते हैं। पाँच से आर यू बी पी दोबारा बनता है, ताकि चक्र चलता रहे। केवल छठा अणु शुद्ध उत्पाद के रूप में निकलता है।"
+      },
+      "sources": ["Class 7 · 24:10", "Chapter 8 · figure 8.4"],
+      "anchor": "define",
+      "refused": false,
+      "audio": {
+        "en": "/audio/notes/en-answer-g3p.mp3",
+        "hi": "/audio/notes/hi-answer-g3p.mp3"
+      }
+    },
+    {
+      "id": "exam",
+      "question": {
+        "en": "What should I revise for the exam?",
+        "hi": "परीक्षा के लिए क्या दोहराऊँ?"
+      },
+      "answer": {
+        "en": "Start with the Calvin cycle and Chapter 8 flowcharts. Your teacher highlighted both for the next exam. Practise explaining why five G3P molecules stay in the cycle.",
+        "hi": "पहले कैल्विन चक्र और अध्याय आठ के प्रवाह चित्र दोहराइए। आपकी शिक्षिका ने अगली परीक्षा के लिए इन दोनों पर ज़ोर दिया था। यह भी समझाइए कि पाँच जी थ्री पी अणु चक्र में क्यों रुकते हैं।"
+      },
+      "speech": {
+        "en": "Start with the Calvin cycle and the flowcharts in Chapter eight. Your teacher highlighted both for the next exam. Then practise explaining, in your own words, why five G three P molecules must stay in the cycle.",
+        "hi": "पहले कैल्विन चक्र और अध्याय आठ के प्रवाह चित्र दोहराइए। आपकी शिक्षिका ने अगली परीक्षा के लिए इन दोनों पर ज़ोर दिया था। यह भी समझाइए कि पाँच जी थ्री पी अणु चक्र में क्यों रुकते हैं।"
+      },
+      "sources": ["Class 7 · 31:14", "Unit 2 syllabus · point 4"],
+      "anchor": "stress",
+      "refused": false,
+      "audio": {
+        "en": "/audio/notes/en-answer-exam.mp3",
+        "hi": "/audio/notes/hi-answer-exam.mp3"
+      }
+    },
+    {
+      "id": "light",
+      "question": {
+        "en": "How do the light reactions connect?",
+        "hi": "प्रकाश अभिक्रियाएँ इससे कैसे जुड़ती हैं?"
+      },
+      "answer": {
+        "en": "Light reactions supply ATP and NADPH. The Calvin cycle uses that energy to fix carbon dioxide. Light reactions do not directly produce sugar.",
+        "hi": "प्रकाश अभिक्रियाओं से ए टी पी और एन ए डी पी एच मिलते हैं। कैल्विन चक्र इसी ऊर्जा से कार्बन डाइऑक्साइड को स्थिर करता है। प्रकाश अभिक्रियाओं में सीधे शर्करा नहीं बनती।"
+      },
+      "speech": {
+        "en": "Think of the light reactions as charging the batteries. They supply A T P and N A D P H. The Calvin cycle then spends that stored energy to fix carbon dioxide. The light reactions do not directly make sugar.",
+        "hi": "प्रकाश अभिक्रियाओं से ए टी पी और एन ए डी पी एच मिलते हैं। कैल्विन चक्र इसी ऊर्जा से कार्बन डाइऑक्साइड को स्थिर करता है। प्रकाश अभिक्रियाओं में सीधे शर्करा नहीं बनती।"
+      },
+      "sources": ["Class 5 · 11:38", "Class 7 · 02:40"],
+      "anchor": "explain",
+      "refused": false,
+      "audio": {
+        "en": "/audio/notes/en-answer-light.mp3",
+        "hi": "/audio/notes/hi-answer-light.mp3"
+      }
+    },
+    {
+      "id": "practical",
+      "question": {
+        "en": "Will this be in the practical exam?",
+        "hi": "क्या यह प्रैक्टिकल परीक्षा में आएगा?"
+      },
+      "answer": {
+        "en": "These sample notes do not say what is in the practical exam. Check with your teacher; I cannot confirm it from the course sources.",
+        "hi": "इन नमूना नोट्स में प्रैक्टिकल परीक्षा के विषय नहीं दिए गए हैं। अपनी शिक्षिका से पुष्टि कीजिए। पाठ्य सामग्री के आधार पर मैं इसका पक्का उत्तर नहीं दे सकती।"
+      },
+      "speech": {
+        "en": "These notes do not include the practical exam requirements. I cannot confirm that from the course sources. Please check with your teacher rather than relying on a guess.",
+        "hi": "इन नमूना नोट्स में प्रैक्टिकल परीक्षा के विषय नहीं दिए गए हैं। अपनी शिक्षिका से पुष्टि कीजिए। पाठ्य सामग्री के आधार पर मैं इसका पक्का उत्तर नहीं दे सकती।"
+      },
+      "sources": [],
+      "anchor": null,
+      "refused": true,
+      "audio": {
+        "en": "/audio/notes/en-answer-practical.mp3",
+        "hi": "/audio/notes/hi-answer-practical.mp3"
+      }
+    }
+  ]
+}

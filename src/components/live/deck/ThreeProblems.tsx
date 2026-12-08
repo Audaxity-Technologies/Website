@@ -8,6 +8,12 @@ import { useState } from "react";
  * written from the point of view of the person who has that problem, and
  * carries the number that makes it concrete — four answers, 45 into 36, and
  * a department that can count classes but not coverage.
+ *
+ * All three start closed, so the row reads as three symptoms of one problem
+ * before it reads as an article. That puts the whole weight on the collapsed
+ * line, which therefore has to state the problem rather than allude to it:
+ * "Four students, four different portions" is a phrase you only understand
+ * once you have read the panel underneath it.
  */
 
 type Side = {
@@ -25,7 +31,8 @@ const SIDES: Side[] = [
   {
     key: "student",
     who: "The student",
-    headline: "Four students, four different portions.",
+    headline:
+      "Nobody can tell a student what was actually taught in that room.",
     body: [
       "Ask four students three days before an exam what is actually in the portion and you will get four different answers.",
       "One is going by the official syllabus. One by a senior's notes from last year. One by a WhatsApp forward. One by what they think the teacher stressed — usually the thing said twice rather than the thing that matters.",
@@ -38,7 +45,8 @@ const SIDES: Side[] = [
   {
     key: "teacher",
     who: "The teacher",
-    headline: "45 hours of syllabus. 36 classes to teach it in.",
+    headline:
+      "The syllabus does not fit the timetable, and nobody does that sum for the teacher.",
     body: [
       "They were handed a syllabus written for 45 hours of teaching and a timetable that will realistically give them 36. Nobody reconciles those two numbers for them.",
       "So the arithmetic happens alone, in the first week, usually at night: which topics get a full class, which get fifteen minutes, which quietly disappear by March.",
@@ -51,7 +59,8 @@ const SIDES: Side[] = [
   {
     key: "institution",
     who: "The institution",
-    headline: "It can count classes. It cannot count teaching.",
+    headline:
+      "A department can count classes held. It cannot see how much was taught.",
     body: [
       "A department can tell you how many classes were held. It cannot tell you how much of the syllabus was actually taught.",
       "Which is why that gap surfaces three weeks before the exams, instead of in week four when it could still be fixed.",
@@ -64,7 +73,10 @@ const SIDES: Side[] = [
 ];
 
 export function ThreeProblems() {
-  const [open, setOpen] = useState("teacher");
+  /* All three closed to begin with: one pane open by default made the row
+     look broken rather than inviting, with two short cards beside a long
+     one. The reader opens the perspective that is theirs. */
+  const [open, setOpen] = useState("");
 
   return (
     <div className="problems">

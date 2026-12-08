@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ogImage, SITE_URL } from "@/lib/seo";
 import { Section } from "@/components/site/blocks";
-import { CoursePreview } from "@/components/live/CoursePreview";
+import { ClassroomLive } from "@/components/live/ClassroomLive";
+import { NoteStudio } from "@/components/live/NoteStudio";
 import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
-import { StudentNotes } from "@/components/live/deck/StudentNotes";
+import { StudentCourse } from "@/components/live/deck/StudentCourse";
 import { ThreeProblems } from "@/components/live/deck/ThreeProblems";
 import { HODDashboard } from "@/components/site/HODDashboard";
+import { DeliveryTriage } from "@/components/site/DeliveryTriage";
 import { SyllabusToDeck } from "@/components/live/SyllabusToDeck";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { StatusToken } from "@/components/live/StatusToken";
@@ -31,36 +33,60 @@ export const Route = createFileRoute("/minutes")({
 function MinutesPage() {
   return (
     <>
-      <header className="shell page-intro launch-product-hero">
-        <div>
-          <p className="section-label">Minutes / For colleges & coaching</p>
-          <h1 className="hero-title">
-            Your next class.
-            <br />
-            <span className="hero-emphasis">Already prepared.</span>
-          </h1>
-          <p className="lead">
-            Upload your syllabus. Get a plan that fits your timetable, slides
-            for every class, and a clear view of what you’ve taught.
-          </p>
-          <div className="mt-6">
-            <StatusToken status="building" label="In pilot development" />
+      <header className="shell page-intro launch-classroom-hero">
+        <div className="classroom-hero-copy">
+          <div>
+            <p className="section-label">Minutes / For colleges & coaching</p>
+            <h1 className="hero-title">
+              The class is over.
+              <br />
+              <span className="hero-emphasis">The class is still there.</span>
+            </h1>
+            <p className="brand-tagline hero-tagline">
+              <span>The Universe Holds Every Word.</span>
+              <span>Audaxity Holds Yours.</span>
+            </p>
+            <div className="mt-7">
+              <StatusToken status="building" label="In pilot development" />
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#demo" className="btn-base btn-solid">
+                Request a demo
+              </a>
+              <a href="#classroom" className="btn-base btn-ghost">
+                See what a note can do
+              </a>
+            </div>
+            <p className="hero-note">
+              Ask for a demo on your course. Public sign-up isn’t open yet.
+            </p>
           </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#demo" className="btn-base btn-solid">
-              Request a demo
-            </a>
-            <a href="#see-it" className="btn-base btn-ghost">
-              Explore the workflow
-            </a>
+          <ClassroomLive narrow />
+        </div>
+
+        <dl className="hero-audiences">
+          <div>
+            <dt>Students get</dt>
+            <dd>
+              the class back — a note that explains itself out loud and answers
+              questions from the whole course.
+            </dd>
           </div>
-          <p className="hero-note">
-            Ask for a demo on your course. Public sign-up isn’t open yet.
-          </p>
-        </div>
-        <div className="hero-product">
-          <CoursePreview />
-        </div>
+          <div>
+            <dt>Teachers get</dt>
+            <dd>
+              a plan that fits the timetable, slides for every class, and the
+              record of what was taught.
+            </dd>
+          </div>
+          <div>
+            <dt>Institutions get</dt>
+            <dd>
+              syllabus coverage measured against the plan, course by course,
+              with the evidence attached.
+            </dd>
+          </div>
+        </dl>
       </header>
       <Section eyebrow="The problem" className="launch-section">
         <div className="section-heading">
@@ -78,9 +104,25 @@ function MinutesPage() {
       </Section>
 
       <Section
+        id="classroom"
+        eyebrow="What the note can do"
+        tone="cream"
+        className="launch-section"
+      >
+        <div className="section-heading">
+          <h2 className="display-lg">Read it. Hear it. Talk it through.</h2>
+          <p>
+            Your notes explain the lesson in English or Hindi. Ask a question
+            and hear an answer, voice to voice, as you would with your teacher.
+            Try the interactive sample below.
+          </p>
+        </div>
+        <NoteStudio />
+      </Section>
+
+      <Section
         id="see-it"
         eyebrow="One connected course"
-        tone="cream"
         className="launch-section"
       >
         <div className="section-heading">
@@ -112,17 +154,22 @@ function MinutesPage() {
             },
             {
               label: "Students",
-              title: "Return to the class you missed.",
+              title: "Catch up. Revise. Know what to practise.",
               description:
-                "Notes, flashcards and answers connected to the lesson.",
-              content: <StudentNotes />,
+                "Find missed classes, review the essentials, and choose your next practice topic.",
+              content: <StudentCourse />,
             },
             {
               label: "Departments",
               title: "See where teaching needs attention.",
               description:
                 "Compare syllabus coverage with the plan. Open a course for the detail.",
-              content: <HODDashboard />,
+              content: (
+                <>
+                  <DeliveryTriage />
+                  <HODDashboard />
+                </>
+              ),
             },
           ]}
         />
