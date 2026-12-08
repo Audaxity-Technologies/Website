@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
-          title: "Audaxity — Making messy human knowledge actionable",
+          title: "Audaxity — Making messy human conversations actionable",
         },
         {
           name: "description",

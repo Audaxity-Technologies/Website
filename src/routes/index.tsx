@@ -7,7 +7,7 @@ import { ProductTiles } from "@/components/live/ProductTiles";
 import { Recognition } from "@/components/site/Recognition";
 import { InformationDecay } from "@/components/site/InformationDecay";
 
-const title = "Audaxity — Making messy human knowledge actionable";
+const title = "Audaxity — Making messy human conversations actionable";
 const description =
   "Audaxity turns conversations into useful knowledge and next steps you review. Explore Minutes for education and our AI Wearable Band concept.";
 export const Route = createFileRoute("/")({

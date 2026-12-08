@@ -170,57 +170,71 @@ function MinutesVisual() {
   );
 }
 
+/**
+ * Minutes leads; the band follows.
+ *
+ * The two were side by side and read as equal bets, which they are not. One
+ * is in pilot with real colleges; the other is a design with a waitlist. The
+ * layout now says so: Minutes takes the full width with its detail, and the
+ * band sits underneath as a single quieter strip.
+ */
 export function ProductTiles() {
   return (
-    <div className="product-grid">
-      <article className="product-card">
-        <div className="product-card-visual">
-          <MinutesVisual />
-        </div>
-        <div className="product-card-copy">
+    <div className="product-stack">
+      <article className="product-lead">
+        <div className="product-lead-copy">
           <div className="tile-top">
-            <span className="tile-index">Education software</span>
-            <StatusToken status="building" label="Pilot development" />
+            <span className="tile-index">Product 01 · Education software</span>
+            <StatusToken status="building" label="In pilot with colleges" />
           </div>
           <h3>Minutes</h3>
           <p className="tile-who">For colleges and coaching institutes</p>
-          <p>
-            A plan for every class. Slides ready to teach. A record of the
-            syllabus you’ve covered.
+          <p className="product-lead-line">
+            Give it your syllabus once. It plans every week around your real
+            timetable, builds the slides for each class, and keeps count of how
+            much you have actually taught.
           </p>
-          <Link to="/minutes" className="product-link">
+          <ul className="tile-points">
+            <li>A class-by-class plan that fits the weeks you really have</li>
+            <li>Projector-ready slides, exported as an editable PowerPoint</li>
+            <li>Coverage measured from the lecture, not from attendance</li>
+            <li>Notes, flashcards and answers for your students</li>
+          </ul>
+          <Link to="/minutes" className="btn-base btn-solid">
             Explore Minutes
           </Link>
         </div>
+        <div className="product-lead-visual">
+          <MinutesVisual />
+        </div>
       </article>
 
-      <article className="product-card">
-        <div className="product-card-visual band-card-visual">
+      <Link to="/products/ai-wearable" className="product-aside">
+        <div className="product-aside-visual">
           <img
             src="/brand/band-poster.png"
-            alt="The proposed Audaxity band: a graphite body on a curved wrist strap, with microphone ports, a side button and a recording light"
+            alt="The proposed Audaxity band: a graphite body on a curved wrist strap"
             width="1168"
             height="651"
             loading="lazy"
             decoding="async"
           />
         </div>
-        <div className="product-card-copy">
+        <div className="product-aside-copy">
           <div className="tile-top">
-            <span className="tile-index">Conversation capture</span>
-            <StatusToken status="proposed" label="Hardware concept" />
+            <span className="tile-index">Product 02 · Coming soon</span>
+            <StatusToken status="proposed" label="Waitlist open" />
           </div>
           <h3>AI Wearable Band</h3>
-          <p className="tile-who">For conversations worth returning to</p>
           <p>
-            A proposed recorder for your wrist, paired with a phone app that
-            keeps commitments and prepares actions for review.
+            A device that remembers what you don’t. In development — join the
+            waitlist and see what it will do.
           </p>
-          <Link to="/products/ai-wearable" className="product-link">
-            Explore the band
-          </Link>
         </div>
-      </article>
+        <span className="product-aside-cue" aria-hidden>
+          →
+        </span>
+      </Link>
     </div>
   );
 }

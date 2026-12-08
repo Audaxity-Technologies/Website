@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ogImage, SITE_URL } from "@/lib/seo";
 import { Section } from "@/components/site/blocks";
 import { BandStage } from "@/components/live/BandStage";
+import { UseCaseTheatre } from "@/components/live/band/UseCaseTheatre";
 import { MemoryGraph } from "@/components/live/MemoryGraph";
 import { TaskApprovalDeck } from "@/components/live/TaskApprovalDeck";
 import { StatusToken } from "@/components/live/StatusToken";
@@ -9,9 +10,9 @@ import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { ProductWorkspace } from "@/components/site/ProductWorkspace";
 
 const title =
-  "AI Wearable Band — Keep the conversation. Review the next step. | Audaxity";
+  "AI Wearable Band — The device that remembers what you don’t | Audaxity";
 const description =
-  "Explore Audaxity’s wrist-worn recorder concept in an interactive engineering view. Paired with software for searchable conversation memory and actions you review.";
+  "A wrist-worn device that keeps what was said, remembers who promised what, and prepares the next step for you to approve. In development — join the waitlist.";
 export const Route = createFileRoute("/products/ai-wearable")({
   head: () => ({
     links: [{ rel: "canonical", href: `${SITE_URL}/products/ai-wearable` }],
@@ -31,25 +32,45 @@ function WearablePage() {
       <header className="shell wearable-hero wearable-engineering-hero launch-band-hero">
         <div className="band-intro">
           <div>
-            <p className="section-label mb-4">Audaxity AI Wearable Band</p>
+            <p className="coming-badge">
+              <span className="coming-dot" aria-hidden /> In development ·
+              Waitlist open
+            </p>
             <h1 className="hero-title">
-              Be present.
+              The device that
               <br />
-              <span className="hero-emphasis">Keep the details.</span>
+              <span className="hero-emphasis">remembers what you don’t.</span>
             </h1>
+            <p className="brand-tagline hero-tagline">
+              <span>The Universe Holds Every Word.</span>
+              <span>Audaxity Holds Yours.</span>
+            </p>
           </div>
           <div>
             <p className="lead">
-              A wrist-worn recorder concept. Capture a conversation, revisit a
-              commitment, and review the next step on your phone.
+              Wear it, talk normally, and stop carrying the details. It keeps
+              what was said, works out who owes what, and brings the next step
+              to your phone for you to approve.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <StatusToken status="working" label="Software prototype" />
-              <StatusToken status="proposed" label="Hardware concept" />
+              <StatusToken
+                status="working"
+                label="Software running on a phone"
+              />
+              <StatusToken status="proposed" label="Band still in design" />
             </div>
-            <a href="#waitlist" className="btn-base btn-solid mt-6">
-              Follow the build
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#waitlist" className="btn-base btn-solid">
+                Join the waitlist
+              </a>
+              <a href="#what-it-does" className="btn-base btn-ghost">
+                See what it does
+              </a>
+            </div>
+            <p className="hero-note">
+              No deposit, no price, no shipping date. The app works today; the
+              band has not been built.
+            </p>
           </div>
         </div>
         <BandStage />
@@ -59,6 +80,25 @@ function WearablePage() {
           source.
         </p>
       </header>
+
+      {/* What it does, before anything else is asked of the visitor. */}
+      <Section
+        id="what-it-does"
+        eyebrow="Five moments"
+        tone="cream"
+        className="launch-section"
+      >
+        <div className="section-heading">
+          <h2 className="display-lg">You stop holding it all in your head.</h2>
+          <p>
+            Every scene below is a real sentence and what would arrive on your
+            phone afterwards. Four of them run today on the phone prototype. One
+            is on the roadmap, and says so.
+          </p>
+        </div>
+        <UseCaseTheatre />
+      </Section>
+
       <Section
         id="wearable-workflow"
         eyebrow="Capture. Remember. Review."

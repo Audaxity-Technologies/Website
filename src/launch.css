@@ -1594,3 +1594,684 @@
     gap: 2rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Conversation field: fill the panel
+ *
+ * One font size across three lines of different lengths leaves a ragged
+ * block floating in the middle of the section. Each line is sized so it
+ * spans the width instead — roughly inversely to its character count — so
+ * the type reads as a filled field both before the words fade and after
+ * they return.
+ * ------------------------------------------------------------------------- */
+
+.conversation-field {
+  min-height: min(86vh, 46rem);
+  padding-block: clamp(1.5rem, 3vw, 3rem) 1.25rem;
+}
+
+.conversation-type-stage {
+  padding-inline: clamp(0.75rem, 1.6vw, 1.75rem);
+  height: 100%;
+}
+
+.conversation-intro,
+.conversation-return {
+  align-items: stretch;
+  justify-content: space-between;
+  height: 100%;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+/* Lines stretch to the edges rather than sitting centred. */
+.conversation-intro span,
+.conversation-return span {
+  display: block;
+  width: 100%;
+  align-self: stretch !important;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* "An idea." / "A promise." / "A conversation." */
+.conversation-intro span:nth-child(1) {
+  font-size: clamp(2.6rem, 22vw, 20rem);
+}
+.conversation-intro span:nth-child(2) {
+  font-size: clamp(2.3rem, 18.4vw, 17rem);
+  text-align: right;
+}
+.conversation-intro span:nth-child(3) {
+  font-size: clamp(1.9rem, 12.6vw, 12rem);
+}
+
+/* "Don't let" / "conversations" / "disappear." */
+.conversation-return span:nth-child(1) {
+  font-size: clamp(2.7rem, 21vw, 19rem);
+}
+.conversation-return span:nth-child(2) {
+  font-size: clamp(1.95rem, 14.2vw, 13rem);
+}
+.conversation-return span:nth-child(3) {
+  font-size: clamp(2.4rem, 18.6vw, 17rem);
+  text-align: right;
+}
+
+@media (max-width: 40rem) {
+  .conversation-field {
+    min-height: min(72vh, 34rem);
+  }
+
+  .conversation-intro,
+  .conversation-return {
+    line-height: 0.95;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Product stack: Minutes leads, the band follows
+ * ------------------------------------------------------------------------- */
+
+.product-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.product-lead {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+@media (min-width: 56rem) {
+  .product-lead {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+  }
+}
+
+.product-lead-copy {
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.product-lead h3 {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.product-lead-line {
+  margin-top: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.product-lead .tile-points {
+  margin-bottom: 1.75rem;
+}
+
+.product-lead-visual {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 56rem) {
+  .product-lead-visual {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+
+/* The band: one quiet strip, deliberately lighter than the block above. */
+.product-aside {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding: 1rem clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--cream);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.product-aside:hover {
+  border-color: var(--signal);
+  background: var(--paper);
+}
+
+.product-aside-visual {
+  width: clamp(5rem, 11vw, 8.5rem);
+}
+
+.product-aside-visual img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 16px #00000033);
+}
+
+.product-aside-copy h3 {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.product-aside-copy p {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  max-width: 34rem;
+}
+
+.product-aside-cue {
+  font-size: 1.1rem;
+  color: var(--muted-foreground);
+  transition: transform 0.2s ease;
+}
+
+.product-aside:hover .product-aside-cue {
+  color: var(--signal);
+  transform: translateX(3px);
+}
+
+@media (max-width: 40rem) {
+  .product-aside {
+    grid-template-columns: auto 1fr;
+  }
+
+  .product-aside-cue {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Use-case theatre
+ * ------------------------------------------------------------------------- */
+
+.theatre {
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.theatre-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.theatre-tabs button {
+  flex: 1 0 auto;
+  min-width: 9.5rem;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  background: var(--paper);
+}
+
+.theatre-tabs button span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+
+.theatre-tabs button:hover {
+  background: var(--cream);
+  color: var(--foreground);
+}
+
+.theatre-tabs button[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--foreground);
+  box-shadow: inset 0 2px 0 var(--signal);
+}
+
+.theatre-stage {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 54rem) {
+  .theatre-stage {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.theatre-scene {
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.theatre-scene h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.theatre-said {
+  margin: 0.3rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 2px solid var(--signal);
+  background: var(--ember-soft);
+  width: 100%;
+}
+
+.theatre-said blockquote {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.theatre-said figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.theatre-takeaway {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  max-width: 34rem;
+}
+
+/* --- The phone -------------------------------------------------------- */
+
+.theatre-phone {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 50% 0%,
+      var(--ember-soft),
+      transparent 70%
+    ),
+    var(--cream);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 54rem) {
+  .theatre-phone {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+
+.phone-frame {
+  position: relative;
+  width: min(17rem, 100%);
+  aspect-ratio: 9 / 18.5;
+  padding: 0.55rem;
+  border-radius: 2.1rem;
+  background: #161512;
+  box-shadow:
+    0 0 0 1px #ffffff14 inset,
+    0 26px 50px -24px #000000b8;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 32%;
+  height: 1.1rem;
+  border-radius: 0 0 0.7rem 0.7rem;
+  background: #161512;
+  z-index: 2;
+}
+
+.phone-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.6rem 0.65rem 0.8rem;
+  border-radius: 1.65rem;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.3rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.phone-cards {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phone-card {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-card[data-shown="yes"] {
+  opacity: 1;
+  transform: none;
+}
+
+.phone-card.is-alert {
+  border-color: var(--signal);
+  background: var(--ember-soft);
+}
+
+.phone-card-title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.phone-card-body {
+  margin-top: 0.2rem;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.phone-card-quote {
+  margin-top: 0.35rem;
+  padding-left: 0.45rem;
+  border-left: 1.5px solid var(--signal);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+.phone-card-actions {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.phone-card-actions button {
+  flex: 1;
+  padding: 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: var(--signal);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 500;
+}
+
+.phone-card-actions button.is-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.phone-approved {
+  flex: 1;
+  font-size: 0.625rem;
+  color: var(--signal);
+}
+
+.phone-foot {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-card {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Coming soon badge --------------------------------------------------- */
+
+.coming-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--signal);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+  background: var(--ember-soft);
+}
+
+.coming-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--signal);
+  animation: coming-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes coming-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coming-dot {
+    animation: none;
+  }
+}
+
+/* --- Retention timeline -------------------------------------------------- */
+
+.retention {
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+}
+
+.retention-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.retention-hint {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.retention-track {
+  position: relative;
+  height: 2px;
+  margin: 2.75rem 1.25rem 3.25rem;
+  background: var(--border);
+}
+
+.retention-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--signal);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.retention-stop {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--muted-foreground);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    scale 0.25s ease;
+}
+
+.retention-stop.is-passed {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.retention-stop.is-here {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff;
+  scale: 1.12;
+}
+
+.retention-detail {
+  min-height: 7rem;
+  max-width: 44rem;
+}
+
+.retention-when {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.retention-kept {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.retention-note {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* --- Kept / never ledger ------------------------------------------------- */
+
+.ledger {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .ledger {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ledger-side {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--paper);
+}
+
+.ledger-side.is-never {
+  background: var(--cream);
+}
+
+.ledger-side ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger-side li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.ledger-side.is-kept li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.7rem;
+  height: 1px;
+  background: var(--signal);
+}
+
+/* A struck-through marker, so "never" reads as a refusal at a glance. */
+.ledger-side.is-never li {
+  color: var(--muted-foreground);
+}
+
+.ledger-side.is-never li::before {
+  content: "×";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--steel);
+}

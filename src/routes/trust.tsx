@@ -13,6 +13,7 @@ import {
 import { Section } from "@/components/site/blocks";
 import { StatusToken } from "@/components/live/StatusToken";
 import { TrustReview } from "@/components/site/TrustReview";
+import { KeptOrNever, RetentionTimeline } from "@/components/site/TrustLedger";
 import { SITE_URL } from "@/lib/seo";
 
 const title =
@@ -161,6 +162,29 @@ function TrustPage() {
           </p>
           <Link to="/contact">Discuss your setup</Link>
         </div>
+      </Section>
+
+      <Section eyebrow="What happens to a recording" className="launch-section">
+        <div className="section-heading">
+          <h2 className="display-lg">Follow one conversation through.</h2>
+          <p>From the moment you press record to the moment you delete it.</p>
+        </div>
+        <RetentionTimeline />
+      </Section>
+
+      <Section
+        eyebrow="Kept, and never kept"
+        tone="cream"
+        className="launch-section"
+      >
+        <div className="section-heading">
+          <h2 className="display-lg">The second list matters more.</h2>
+          <p>
+            Most privacy pages tell you what they store. This is also what we do
+            not.
+          </p>
+        </div>
+        <KeptOrNever />
       </Section>
 
       <Section
