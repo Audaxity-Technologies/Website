@@ -392,6 +392,21 @@ function Dashboard({ email, signOut }: { email: string; signOut: () => void }) {
               <>
                 <div className="admin-metrics">
                   <Metric
+                    title="Unique users"
+                    value={overview.unique_users}
+                    hint="Distinct email addresses · all time"
+                  />
+                  <Metric
+                    title="Total requests"
+                    value={overview.total_requests}
+                    hint="All saved forms, including repeat users · all time"
+                  />
+                  <Metric
+                    title="Additional requests"
+                    value={overview.repeat_requests}
+                    hint="Requests beyond each email’s first · all time"
+                  />
+                  <Metric
                     title="Visits"
                     value={overview.visits}
                     hint="Browser sessions in this period"

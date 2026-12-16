@@ -36,6 +36,9 @@ export type Overview = {
   submissions: number;
   form_errors: number;
   total_responses: number;
+  unique_users: number;
+  total_requests: number;
+  repeat_requests: number;
   new_responses: number;
   first_event: string | null;
   daily: { day: string; views: number }[];
