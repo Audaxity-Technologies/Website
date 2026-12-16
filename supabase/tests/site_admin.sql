@@ -76,6 +76,10 @@ do $$ declare result jsonb; begin
   if (result->>'total')::integer <> 0 then raise exception 'Search not treated literally'; end if;
   result := public.admin_overview(7);
   if jsonb_array_length(result->'daily') <> 7 then raise exception 'Invalid daily series'; end if;
+  perform public.record_site_visit_event('00000000-0000-4000-8000-000000000171','00000000-0000-4000-8000-000000000170','page_view','/');
+  perform public.record_site_visit_event('00000000-0000-4000-8000-000000000172','00000000-0000-4000-8000-000000000170','page_view','/minutes');
+  if (public.admin_overview(7)->>'unique_visitors')::integer <> (result->>'unique_visitors')::integer + 1 then raise exception 'Returning visitor counted twice'; end if;
+  if (public.admin_overview(7)->>'views')::integer <> (result->>'views')::integer + 2 then raise exception 'Repeat visitor page requests missing'; end if;
   if not exists(select 1 from public.site_events where session_id='00000000-0000-4000-8000-000000000161') then raise exception 'Activity not saved'; end if;
   if (select count(*) from public.site_events where session_id='00000000-0000-4000-8000-000000000164') <> 40 then raise exception 'Event rate bound failed'; end if;
 end $$;

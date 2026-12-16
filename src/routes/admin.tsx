@@ -392,19 +392,9 @@ function Dashboard({ email, signOut }: { email: string; signOut: () => void }) {
               <>
                 <div className="admin-metrics">
                   <Metric
-                    title="Unique users"
-                    value={overview.unique_users}
-                    hint="Distinct email addresses · all time"
-                  />
-                  <Metric
-                    title="Total requests"
-                    value={overview.total_requests}
-                    hint="All saved forms, including repeat users · all time"
-                  />
-                  <Metric
-                    title="Additional requests"
-                    value={overview.repeat_requests}
-                    hint="Requests beyond each email’s first · all time"
+                    title="Unique site visitors"
+                    value={overview.unique_visitors}
+                    hint="Distinct browsers in this period"
                   />
                   <Metric
                     title="Visits"
@@ -412,14 +402,29 @@ function Dashboard({ email, signOut }: { email: string; signOut: () => void }) {
                     hint="Browser sessions in this period"
                   />
                   <Metric
-                    title="Page views"
+                    title="Total page requests"
                     value={overview.views}
-                    hint="Public pages opened"
+                    hint="Page views, including refreshes and repeat visitors"
                   />
                   <Metric
                     title="Forms submitted"
                     value={overview.submissions}
                     hint="Successful, measured submissions"
+                  />
+                  <Metric
+                    title="People who submitted forms"
+                    value={overview.unique_users}
+                    hint="Distinct email addresses · all time"
+                  />
+                  <Metric
+                    title="Total form requests"
+                    value={overview.total_requests}
+                    hint="All saved forms, including repeat users · all time"
+                  />
+                  <Metric
+                    title="Additional form requests"
+                    value={overview.repeat_requests}
+                    hint="Requests beyond each email’s first · all time"
                   />
                   <button
                     className="admin-metric admin-metric-link"
@@ -569,8 +574,10 @@ function Dashboard({ email, signOut }: { email: string; signOut: () => void }) {
                     Existing form responses are available in the inbox.
                   </p>
                   <p>
-                    These are website interactions, not server request or uptime
-                    logs. Admin visits and Do Not Track browsers are excluded.
+                    Returning browsers are recognised for up to 90 days. Older
+                    traffic without a visitor ID is counted by session. These
+                    are website interactions, not server request or uptime logs.
+                    Admin visits and Do Not Track browsers are excluded.
                   </p>
                 </div>
               </>

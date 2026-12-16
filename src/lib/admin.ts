@@ -37,6 +37,7 @@ export type Overview = {
   form_errors: number;
   total_responses: number;
   unique_users: number;
+  unique_visitors: number;
   total_requests: number;
   repeat_requests: number;
   new_responses: number;

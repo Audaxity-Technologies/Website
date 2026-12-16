@@ -16,6 +16,7 @@ const paths = new Set([
   "/changelog",
 ]);
 let memorySession: string | undefined;
+let memoryVisitor: string | undefined;
 
 /** Minimal first-party counts: no query strings, message contents or personal identifiers. */
 export function trackSiteEvent(event: SiteEvent, action = ""): void {
@@ -42,6 +43,32 @@ export function trackSiteEvent(event: SiteEvent, action = ""): void {
       memorySession = session;
     }
     let referrer = "";
+    let visitor = memoryVisitor;
+    if (!visitor) {
+      visitor = crypto.randomUUID();
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem("audaxity_visitor") || "null",
+        ) as { id?: string; expires?: number } | null;
+        if (
+          saved?.id &&
+          /^[0-9a-f-]{36}$/i.test(saved.id) &&
+          (saved.expires || 0) > Date.now()
+        )
+          visitor = saved.id;
+        else
+          localStorage.setItem(
+            "audaxity_visitor",
+            JSON.stringify({
+              id: visitor,
+              expires: Date.now() + 90 * 86400000,
+            }),
+          );
+      } catch {
+        /* A temporary identifier is sufficient when storage is blocked. */
+      }
+      memoryVisitor = visitor;
+    }
     if (document.referrer) {
       const host = new URL(document.referrer).hostname;
       if (host !== location.hostname) referrer = host;
@@ -51,7 +78,7 @@ export function trackSiteEvent(event: SiteEvent, action = ""): void {
         ? "mobile"
         : "tablet"
       : "desktop";
-    void fetch(`${url}/rest/v1/rpc/record_site_event`, {
+    void fetch(`${url}/rest/v1/rpc/record_site_visit_event`, {
       method: "POST",
       keepalive: true,
       headers: {
@@ -61,6 +88,7 @@ export function trackSiteEvent(event: SiteEvent, action = ""): void {
       },
       body: JSON.stringify({
         p_session_id: session,
+        p_visitor_id: visitor,
         p_event_name: event,
         p_path: path,
         p_action: action,

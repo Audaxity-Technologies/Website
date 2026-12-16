@@ -110,6 +110,16 @@ Referrers use the first recorded page in the chosen period. The chart uses UTC
 calendar days including today; record timestamps use the admin device timezone.
 Refresh fetches current data; there is no claim of continuous live streaming.
 
+`202612160003_site_visitors.sql` adds distinct browser visitors separately from
+form submitters. A random local-storage identifier lasts up to 90 days and is
+shared across tab sessions on the same origin. No fingerprinting is used.
+Cleared storage, another device/browser or another origin counts separately.
+Older events without a visitor identifier count by session; historic unique
+people cannot be reconstructed. The dashboard's total page requests count
+page views, including reloads and repeat visitors, rather than assets or all
+server HTTP requests. These traffic cards follow the selected date range;
+form counts are explicitly labelled all time.
+
 The activity endpoint validates paths, actions and lengths and limits each
 session to 40 events per minute. Anonymous analytics can still be spoofed with
 invented session IDs; use hosting controls for broader abuse protection. Review

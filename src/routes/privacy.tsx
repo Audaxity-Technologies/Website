@@ -67,11 +67,13 @@ function PrivacyPage() {
             We also count public page views, selected link clicks, successful
             form submissions and form issues. These activity records contain the
             page path, referring website’s domain, broad device category and a
-            random browser-tab session identifier. We do not include form
-            contents, email addresses, full referring URLs or URL query strings
-            in these records. We honour your browser’s Do Not Track setting. The
-            identifier is kept in session storage; it does not follow you across
-            websites.
+            random browser-tab session identifier and a random browser visitor
+            identifier. We do not include form contents, email addresses, full
+            referring URLs or URL query strings in these records. We honour your
+            browser’s Do Not Track setting. The session identifier is kept in
+            session storage. The visitor identifier is kept in local storage for
+            up to 90 days to recognise returning browsers; clearing site data
+            resets it. Neither follows you across websites.
           </p>
           <p>
             Our hosting provider processes ordinary web request data, such as

@@ -69,6 +69,7 @@ function analyticsHarness({
   host = "www.audaxity.in",
   dnt = "0",
   storageFails = false,
+  visitorStorage = new Map(),
 } = {}) {
   const sent = [];
   const storage = new Map();
@@ -96,6 +97,13 @@ function analyticsHarness({
         return storage.get(key);
       },
       setItem: (key, value) => storage.set(key, value),
+    },
+    localStorage: {
+      getItem: (key) => {
+        if (storageFails) throw new Error("Blocked storage");
+        return visitorStorage.get(key);
+      },
+      setItem: (key, value) => visitorStorage.set(key, value),
     },
     fetch: (_url, options) => {
       sent.push(JSON.parse(options.body));
@@ -125,6 +133,25 @@ assert.equal(harness.sent[0].p_path, "/minutes");
 assert.equal(harness.sent[0].p_session_id, harness.sent[1].p_session_id);
 assert.equal(harness.sent[1].p_action, "minutes");
 assert.ok(!JSON.stringify(harness.sent).includes("private"));
+const savedId = "00000000-0000-4000-8000-000000000199";
+const visitorStorage = new Map([
+  [
+    "audaxity_visitor",
+    JSON.stringify({ id: savedId, expires: Date.now() + 86400000 }),
+  ],
+]);
+for (let i = 0; i < 2; i++) {
+  const returning = analyticsHarness({ visitorStorage });
+  returning.track("page_view");
+  assert.equal(returning.sent[0].p_visitor_id, savedId);
+}
+visitorStorage.set(
+  "audaxity_visitor",
+  JSON.stringify({ id: savedId, expires: Date.now() - 1 }),
+);
+const expired = analyticsHarness({ visitorStorage });
+expired.track("page_view");
+assert.notEqual(expired.sent[0].p_visitor_id, savedId);
 console.log(
   "PASS: analytics exclude admin, local pages and Do Not Track; omit query data; tolerate blocked storage",
 );
