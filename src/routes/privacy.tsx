@@ -18,7 +18,7 @@ export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
 });
 
-const UPDATED = "6 December 2026";
+const UPDATED = "16 December 2026";
 
 function PrivacyPage() {
   return (
@@ -32,7 +32,7 @@ function PrivacyPage() {
       <Section eyebrow="The short version" tone="cream">
         <ul className="check-list">
           {[
-            "The only personal data this site collects is what you type into a form.",
+            "We collect the details you submit in forms and basic website activity to understand which pages are useful.",
             "There is no advertising, no tracking pixel and no third-party analytics on this website.",
             "We use your details to reply to you. We do not sell or share them.",
             "Ask us to delete your details and we will, within 30 days.",
@@ -59,10 +59,19 @@ function PrivacyPage() {
 
           <h2>What we collect</h2>
           <p>
-            Only what you give us. The forms on this site ask for a name and an
-            email address, and depending on the form a phone number, your
-            institution, what you are interested in, and a message. Nothing else
-            is collected about you.
+            The forms on this site ask for a name and an email address, and
+            depending on the form a phone number, your institution, what you are
+            interested in, and a message.
+          </p>
+          <p>
+            We also count public page views, selected link clicks, successful
+            form submissions and form issues. These activity records contain the
+            page path, referring website’s domain, broad device category and a
+            random browser-tab session identifier. We do not include form
+            contents, email addresses, full referring URLs or URL query strings
+            in these records. We honour your browser’s Do Not Track setting. The
+            identifier is kept in session storage; it does not follow you across
+            websites.
           </p>
           <p>
             Our hosting provider processes ordinary web request data, such as
@@ -74,24 +83,26 @@ function PrivacyPage() {
           <p>
             This site carries no advertising network, no social or marketing
             pixel, and no third-party analytics. We do not set cookies for
-            tracking. The site stores your theme choice in your own browser,
-            which never leaves your device and is not personal data.
+            tracking. Our basic activity counts are stored in our own database.
+            The site stores your theme choice in your own browser, which never
+            leaves your device and is not personal data.
           </p>
 
           <h2>Why we hold it</h2>
           <p>
             To reply to you, to talk to you about a demo or a pilot, and to let
-            you know when something you asked about is ready. That is the whole
-            list. We do not sell your details, and we do not share them with
-            anyone for their own purposes.
+            you know when something you asked about is ready. Website activity
+            helps us understand which pages people use and whether forms work.
+            We do not sell your details, and we do not share them with anyone
+            for their own purposes.
           </p>
 
           <h2>Where it goes</h2>
           <p>
-            Form submissions are stored with Supabase, our database provider,
-            which processes the data on our behalf under its own terms. Email
-            you send us sits in our mail provider's systems. Both may store data
-            outside India.
+            Form submissions and basic activity records are stored with
+            Supabase, our database provider, which processes the data on our
+            behalf under its own terms. Email you send us sits in our mail
+            provider's systems. Both may store data outside India.
           </p>
 
           <h2>How long we keep it</h2>

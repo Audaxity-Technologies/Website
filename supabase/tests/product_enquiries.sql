@@ -24,14 +24,20 @@ begin
     raise exception 'FAIL: anonymous reads exposed data';
   end if;
 
-  update public.waitlist set message = 'Should not change'
-    where email = 'setup-20261208@example.invalid';
-  get diagnostics changed = row_count;
-  if changed <> 0 then raise exception 'FAIL: anonymous update allowed'; end if;
+  begin
+    update public.waitlist set message = 'Should not change'
+      where email = 'setup-20261208@example.invalid';
+    get diagnostics changed = row_count;
+    if changed <> 0 then raise exception 'FAIL: anonymous update allowed'; end if;
+  exception when insufficient_privilege then null;
+  end;
 
-  delete from public.waitlist where email = 'setup-20261208@example.invalid';
-  get diagnostics changed = row_count;
-  if changed <> 0 then raise exception 'FAIL: anonymous delete allowed'; end if;
+  begin
+    delete from public.waitlist where email = 'setup-20261208@example.invalid';
+    get diagnostics changed = row_count;
+    if changed <> 0 then raise exception 'FAIL: anonymous delete allowed'; end if;
+  exception when insufficient_privilege then null;
+  end;
 end $$;
 
 reset role;

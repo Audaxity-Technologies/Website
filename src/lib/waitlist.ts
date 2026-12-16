@@ -1,5 +1,6 @@
 import { getSupabase } from "./supabase";
 import { EMAIL } from "./contact";
+import { trackSiteEvent } from "./site-analytics";
 
 export type WaitlistEntry = {
   name: string;
@@ -44,6 +45,7 @@ export async function submitWaitlist(
     if (error) {
       // The same email may sign up once for each interest.
       if (error.code === "23505") {
+        trackSiteEvent("form_error", "duplicate");
         return {
           ok: false,
           error: "We already have your request for this. Thank you!",
@@ -51,6 +53,7 @@ export async function submitWaitlist(
       }
 
       console.error("Supabase error:", error);
+      trackSiteEvent("form_error", "save_failed");
 
       return {
         ok: false,
@@ -58,9 +61,18 @@ export async function submitWaitlist(
       };
     }
 
+    trackSiteEvent(
+      "form_submit",
+      /minutes/i.test(entry.interest)
+        ? "minutes"
+        : /wearable/i.test(entry.interest)
+          ? "wearable"
+          : "contact",
+    );
     return { ok: true };
   } catch (err) {
     console.error("Form submission error:", err);
+    trackSiteEvent("form_error", "connection_failed");
 
     return {
       ok: false,
