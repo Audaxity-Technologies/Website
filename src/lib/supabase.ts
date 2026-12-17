@@ -1,9 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
- * Supabase is ~250 KB of client JavaScript and is used by exactly one thing:
- * the waitlist insert. It is imported dynamically so it never lands in a route
- * chunk — the module is fetched the first time someone actually submits a form.
+ * Load the SDK only when a visitor submits a form or opens the admin area.
+ * Public page analytics use a small, write-only HTTP endpoint instead.
  */
 
 let supabaseInstance: SupabaseClient | null = null;
@@ -32,10 +31,15 @@ export const getSupabase = (): Promise<SupabaseClient> => {
     );
   }
 
-  pending = import("@supabase/supabase-js").then(({ createClient }) => {
-    supabaseInstance = createClient(supabaseUrl, supabaseAnonKey);
-    return supabaseInstance;
-  });
+  pending = import("@supabase/supabase-js")
+    .then(({ createClient }) => {
+      supabaseInstance = createClient(supabaseUrl, supabaseAnonKey);
+      return supabaseInstance;
+    })
+    .catch((error: unknown) => {
+      pending = null;
+      throw error;
+    });
 
   return pending;
 };
