@@ -23,20 +23,11 @@ function webglAvailable() {
     return false;
   }
 }
-function Poster({ loading = false }: { loading?: boolean }) {
+/** The stage with nothing on it yet: the same backdrop, and one line or button. */
+function Waiting({ children }: { children?: ReactNode }) {
   return (
-    <div className="band-viewport band-engineering-viewport band-engineering-poster">
-      <img
-        src="/brand/band-poster.png"
-        alt="Proposed Audaxity wrist band with a shaped graphite enclosure, physical record control and adjustable strap."
-        width="1200"
-        height="800"
-      />
-      <span className="band-poster-caption">
-        {loading
-          ? "Preparing the interactive assembly…"
-          : "Audaxity band / Engineering design study"}
-      </span>
+    <div className="band-viewport band-engineering-viewport band-engineering-waiting">
+      {children}
     </div>
   );
 }
@@ -72,47 +63,43 @@ export function BandStage({ className }: { className?: string }) {
     if (ready) setShown(true);
   }, [ready]);
   const fallback = (
-    <>
-      <Poster />
-      <p className="band-fallback-note">
-        3D is unavailable in this browser. The image shows the same proposed
-        design.
-      </p>
-    </>
+    <Waiting>
+      <p className="band-fallback-note">3D is unavailable in this browser.</p>
+    </Waiting>
   );
   return (
     <div
       ref={ref}
       className={cn("band-stage band-engineering-stage", className)}
     >
-      {failed ? (
+      {failed || supported === false ? (
         fallback
       ) : shown || ready ? (
         <ViewerBoundary fallback={fallback}>
-          <Suspense fallback={<Poster loading />}>
+          <Suspense
+            fallback={
+              <Waiting>
+                <span className="band-poster-caption" role="status">
+                  Preparing the 3D band…
+                </span>
+              </Waiting>
+            }
+          >
             <BandViewer active={onScreen} onFailure={fail} />
           </Suspense>
         </ViewerBoundary>
       ) : (
-        <>
-          <Poster />
-          <div className="band-poster-entry">
-            <p>
-              {supported === false
-                ? "Static view / 3D is unavailable in this browser."
-                : "Open the enclosure and inspect the components."}
-            </p>
-            {supported === true && (
-              <button
-                type="button"
-                className="btn-base btn-solid"
-                onClick={() => setAccepted(true)}
-              >
-                Explore the assembly in 3D
-              </button>
-            )}
-          </div>
-        </>
+        <Waiting>
+          {supported === true && gate && (
+            <button
+              type="button"
+              className="btn-base btn-solid"
+              onClick={() => setAccepted(true)}
+            >
+              Explore the band in 3D
+            </button>
+          )}
+        </Waiting>
       )}
     </div>
   );

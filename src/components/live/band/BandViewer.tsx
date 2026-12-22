@@ -223,9 +223,7 @@ export default function BandViewer({
       <div className="band-studio-topline">
         <div>
           <span className="band-studio-eyebrow">Audaxity band</span>
-          <span className="band-studio-subtitle">
-            Explore the proposed assembly
-          </span>
+          <span className="band-studio-subtitle">Explore the assembly</span>
         </div>
         <button
           type="button"
@@ -242,7 +240,7 @@ export default function BandViewer({
       </div>
       <div
         className="band-viewport band-engineering-viewport"
-        aria-label="Interactive engineering study of the proposed Audaxity wrist band"
+        aria-label="Interactive 3D model of the Audaxity wrist band"
       >
         <Canvas
           shadows
@@ -328,8 +326,7 @@ export default function BandViewer({
         </Canvas>
         {!ready && (
           <div className="band-studio-loading">
-            <img src="/brand/band-poster.png" alt="" />
-            <span role="status">Preparing the assembly…</span>
+            <span role="status">Preparing the 3D band…</span>
           </div>
         )}
         <span className="band-studio-gesture">
