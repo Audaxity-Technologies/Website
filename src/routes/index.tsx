@@ -42,10 +42,6 @@ function Home() {
               <br />
               <span className="hero-emphasis">actionable.</span>
             </h1>
-            <p className="lead">
-              Turn what’s said into knowledge you can return to, and next steps
-              you choose. In class, at work, and through your day.
-            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#products" className="btn-base btn-solid">
                 Explore the products
