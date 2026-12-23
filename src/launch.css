@@ -7251,26 +7251,24 @@
   opacity: 1;
 }
 
-/* The band's own stage: a warm room, where the rest of the page is night. */
+/* The band's own stage: no box. It sits on the page, as in the light theme,
+   with only a soft light behind it and a faint one on the floor. */
 
 [data-theme="dark"]
   .soon-page
   .band-engineering-stage
   .band-viewport.band-engineering-viewport {
-  border: 1px solid color-mix(in oklab, var(--p-butter) 16%, transparent);
-  border-radius: 2rem;
   background:
     radial-gradient(
-      ellipse 44% 40% at 50% 47%,
-      rgb(255 168 108 / 0.3),
+      ellipse 44% 42% at 50% 42%,
+      rgb(255 255 255 / 0.075),
       transparent 72%
     ),
     radial-gradient(
-      ellipse 85% 60% at 50% 104%,
-      color-mix(in oklab, var(--p-coral) 34%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(180deg, #211a15, #14100d);
+      ellipse 34% 8% at 50% 85%,
+      rgb(255 255 255 / 0.07),
+      transparent 72%
+    );
 }
 [data-theme="dark"] .soon-page .band-engineering-studio,
 [data-theme="dark"] .soon-page .band-studio-loading {
