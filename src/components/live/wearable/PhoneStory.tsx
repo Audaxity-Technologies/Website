@@ -24,10 +24,10 @@ import { useOnScreen, useReducedMotion } from "@/components/live/useOnScreen";
  */
 
 const CHAPTERS = [
-  { key: "listen", label: "It listens", ms: 5200, tab: "home" },
-  { key: "caught", label: "It catches", ms: 5200, tab: "home" },
-  { key: "yes", label: "You say yes", ms: 8200, tab: "approvals" },
-  { key: "day", label: "Your day, kept", ms: 6400, tab: "lifeline" },
+  { key: "listen", label: "It listens", ms: 3150, tab: "home" },
+  { key: "caught", label: "It catches", ms: 3600, tab: "home" },
+  { key: "yes", label: "You say yes", ms: 5400, tab: "approvals" },
+  { key: "day", label: "Your day, kept", ms: 4050, tab: "lifeline" },
 ] as const;
 
 type ChapterKey = (typeof CHAPTERS)[number]["key"];
@@ -40,7 +40,7 @@ const TABS = [
   { key: "approvals", Icon: Inbox },
 ] as const;
 
-const BEAT_MS = 650;
+const BEAT_MS = 450;
 
 function Listen({ beat }: { beat: number }) {
   const seconds = String(8 + beat).padStart(2, "0");

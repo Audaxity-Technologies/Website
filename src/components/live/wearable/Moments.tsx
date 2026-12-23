@@ -137,9 +137,9 @@ const NAV = [
 ] as const;
 
 /** How long the phone waits for a tap before tapping for you. */
-const AUTO_MS = 2600;
+const AUTO_MS = 1500;
 /** How long a finished moment stays up before the next one starts. */
-const HOLD_MS = 3800;
+const HOLD_MS = 2800;
 
 function ResultCard({ result }: { result: Result }) {
   if (result.kind === "alarm") {
@@ -240,14 +240,14 @@ export function Moments() {
       return;
     }
 
-    const step = Math.min(2200, length * 34) / length;
+    const step = Math.min(1300, length * 22) / length;
 
     for (let i = 1; i <= length; i += 1) {
       after(i * step, () => setTyped(i));
     }
 
-    after(length * step + 600, () => setPhase("ask"));
-    after(length * step + 600 + AUTO_MS, finish);
+    after(length * step + 350, () => setPhase("ask"));
+    after(length * step + 350 + AUTO_MS, finish);
   }, [scene, reduced, after, clear, finish]);
 
   /* Start a moment once, when it is first on screen or first picked. */
