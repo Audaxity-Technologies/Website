@@ -9,10 +9,11 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { isMissingFile, reloadForNewVersion } from "../lib/missing-files";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/blocks";
 import { ogImage } from "../lib/seo";
@@ -48,9 +49,16 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const missingFile = isMissingFile(error);
+  const [reloading, setReloading] = useState(missingFile);
   useEffect(() => {
+    if (missingFile && reloadForNewVersion()) return;
+    setReloading(false);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  }, [error, missingFile]);
+
+  // A plain page for the moment it takes, rather than a flash of the error.
+  if (reloading) return <div className="min-h-screen bg-background" />;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -65,6 +73,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
+              if (missingFile) {
+                window.location.reload();
+                return;
+              }
               router.invalidate();
               reset();
             }}
