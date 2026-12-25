@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
+import { EMAIL, SOCIAL } from "@/lib/contact";
 import { Reveal } from "./Reveal";
 import { Brand } from "./Brand";
 
@@ -241,6 +242,22 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Audaxity Technologies</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a
+              href={`mailto:${EMAIL.founders}`}
+              className="py-1 transition-colors hover:text-signal"
+            >
+              {EMAIL.founders}
+            </a>
+            <a
+              href={SOCIAL.linkedin}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="py-1 transition-colors hover:text-signal"
+            >
+              LinkedIn
+            </a>
+          </div>
         </div>
       </div>
     </footer>

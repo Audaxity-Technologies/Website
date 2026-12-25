@@ -24,7 +24,12 @@ export const Route = createFileRoute("/contact")({
 
 const DIRECT = [
   {
-    label: "Email",
+    label: "The founders",
+    value: EMAIL.founders,
+    href: `mailto:${EMAIL.founders}`,
+  },
+  {
+    label: "General enquiries",
     value: EMAIL.general,
     href: `mailto:${EMAIL.general}`,
   },
