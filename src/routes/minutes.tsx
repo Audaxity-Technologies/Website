@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ogImage, SITE_URL } from "@/lib/seo";
 import { Section } from "@/components/site/blocks";
 import { ClassroomLive } from "@/components/live/ClassroomLive";
+import { FilmTheatre } from "@/components/live/FilmTheatre";
 import { NoteStudio } from "@/components/live/NoteStudio";
 import { SemesterCalendar } from "@/components/live/deck/SemesterCalendar";
 import { StudentCourse } from "@/components/live/deck/StudentCourse";
@@ -57,6 +58,12 @@ function MinutesPage() {
                 See what a note can do
               </a>
             </div>
+            <FilmTheatre
+              src="/video/minutes-film-1min.mp4"
+              poster="/video/minutes-film-1min.jpg"
+              label="Watch the film, 1 minute"
+              title="Minutes by Audaxity, a one-minute film"
+            />
             <p className="hero-note">
               Ask for a demo on your course. Public sign-up isn’t open yet.
             </p>

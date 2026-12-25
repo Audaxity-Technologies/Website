@@ -5345,20 +5345,26 @@
   right: -1rem;
   width: 12rem;
   --tone-bg: var(--p-sky);
-  animation-delay: 0.5s, -2s;
+  animation-delay:
+    0.5s,
+    -2s;
 }
 .soon-float.is-week {
   right: -0.5rem;
   bottom: 12%;
   width: 11rem;
   --tone-bg: #fffaf0;
-  animation-delay: 0.8s, -4s;
+  animation-delay:
+    0.8s,
+    -4s;
 }
 .soon-float.is-nudge {
   bottom: 3%;
   left: -0.5rem;
   --tone-bg: var(--p-mint);
-  animation-delay: 1.1s, -1s;
+  animation-delay:
+    1.1s,
+    -1s;
 }
 .soon-float-kicker {
   display: flex;
@@ -7591,5 +7597,260 @@
     width: auto;
     margin-top: 0.4rem;
     box-shadow: none;
+  }
+}
+
+/* Short silent product recordings (LoopVideo). */
+/* Every clip is 4:3, and never taller than the space under the menu, so the
+   whole picture is visible at once on a short laptop screen. */
+.loop-video {
+  /* Where the pointer is, from -1 to 1 each way. */
+  --px: 0;
+  --py: 0;
+  /* Compressed white is a shade under white; this lifts it all the way. */
+  --clip-light: 1.035;
+  --lamp: rgb(255 255 255 / 0.5);
+  position: relative;
+  width: 100%;
+  max-width: max(18rem, calc((100svh - var(--loop-room, 10rem)) * 4 / 3));
+  margin-inline: auto;
+  /* No frame. The day clips are white at every edge and the night clips are
+     black, so each page keeps only the picture: multiply drops the white,
+     lighten drops the black. It sits on the outermost element because a
+     transform further in would cut the blend off from the page. */
+  mix-blend-mode: multiply;
+  perspective: 1200px;
+}
+[data-theme="dark"] .loop-video {
+  --clip-light: 1.18;
+  --lamp: rgb(255 214 178 / 0.17);
+  mix-blend-mode: lighten;
+}
+/* The step tabs share the screen with these clips. */
+.audience-workspace .loop-video {
+  --loop-room: 12rem;
+  margin-right: 0;
+}
+.loop-video-picture {
+  position: relative;
+  filter: brightness(var(--clip-light));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.6s ease;
+}
+.loop-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  /* All four sides fade, so the glow never stops at a straight line. */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 9%, #000 92%, transparent),
+    linear-gradient(transparent, #000 5%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+/* A soft lamp that follows the pointer. */
+.loop-video-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at calc(50% + var(--px) * 50%) calc(50% + var(--py) * 50%),
+    var(--lamp),
+    transparent 38%
+  );
+  mix-blend-mode: soft-light;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  transition: opacity 0.5s ease;
+}
+[data-theme="dark"] .loop-video-light {
+  mix-blend-mode: screen;
+}
+/* The tap area stays 44px; the visible circle is smaller, clear of captions. */
+.loop-video button {
+  position: absolute;
+  right: 4%;
+  bottom: 3%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--foreground);
+  transition: opacity 0.3s ease;
+}
+.loop-video button svg {
+  box-sizing: content-box;
+  padding: 0.45rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.loop-video button:hover svg {
+  background: color-mix(in oklab, var(--foreground) 26%, transparent);
+}
+.loop-video button:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* The control waits until it is wanted; when paused it always shows. */
+  .loop-video:not(:hover, :focus-within, [data-paused]) button {
+    opacity: 0;
+  }
+  .loop-video:hover .loop-video-light {
+    opacity: 1;
+  }
+  .loop-video:hover .loop-video-picture {
+    filter: brightness(calc(var(--clip-light) * 1.12));
+  }
+  /* The day clips are already at full white; colour deepens instead. */
+  :root:not([data-theme="dark"]) .loop-video:hover .loop-video-picture {
+    filter: brightness(var(--clip-light)) saturate(1.25) contrast(1.05);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .loop-video:hover .loop-video-picture {
+    transform: rotateX(calc(var(--py) * -3.5deg))
+      rotateY(calc(var(--px) * 4.5deg)) scale(1.025);
+    transition-duration: 0.25s, 0.6s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loop-video video {
+    animation: loop-surface 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @supports (animation-timeline: view()) {
+    .loop-video {
+      animation: loop-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes loop-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes loop-surface {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: scale(0.97);
+  }
+}
+@keyframes loop-rise {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(3rem) rotateX(14deg) scale(0.92);
+  }
+}
+
+/* --- the full film, with the lights down --------------------------------- */
+.film-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.film-open-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding-left: 0.12rem;
+  border-radius: 50%;
+  color: var(--signal);
+  background: var(--signal-soft);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.film-open:hover .film-open-icon {
+  color: var(--background);
+  background: var(--signal);
+  transform: scale(1.12);
+}
+.film-open:focus-visible,
+.film-close:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+.film-theatre {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: #f3f1ee;
+}
+.film-theatre[open] {
+  display: grid;
+  place-items: center;
+}
+.film-theatre::backdrop {
+  background: rgb(6 6 5 / 0.95);
+}
+.film-screen {
+  position: relative;
+  width: min(100%, 76rem, calc((100dvh - 7rem) * 16 / 9));
+}
+.film-screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  background: #0d0f0f;
+  box-shadow: 0 0 9rem 1rem rgb(217 122 63 / 0.13);
+}
+.film-after {
+  /* Under the film, so its last picture stays whole. */
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.film-after .btn-solid {
+  color: #0f0e0d;
+  background: #f3f1ee;
+}
+.film-after .btn-ghost {
+  color: #f3f1ee;
+  border-color: rgb(243 241 238 / 0.4);
+}
+.film-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: #f3f1ee;
+  background: rgb(243 241 238 / 0.12);
+}
+.film-close:hover {
+  background: rgb(243 241 238 / 0.24);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-theatre[open]::backdrop {
+    animation: loop-fade 0.45s ease-out;
+  }
+  .film-theatre[open] .film-screen {
+    animation: loop-surface 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }

@@ -3,6 +3,7 @@ import { CTABand, PageHeader, Section } from "@/components/site/blocks";
 import { Recognition } from "@/components/site/Recognition";
 import { GuidingPrinciples } from "@/components/site/GuidingPrinciples";
 import { StatusToken } from "@/components/live/StatusToken";
+import { EMAIL } from "@/lib/contact";
 
 const title = "About Audaxity — Make the conversation useful";
 const description =
@@ -68,6 +69,7 @@ function AboutPage() {
               photo: "/team/pulkit-taneja.jpg",
               bio: "Works on the product and the people it is for: teachers, departments and the first colleges we pilot with.",
               href: "https://www.linkedin.com/in/pulkit-taneja-627437366/",
+              email: EMAIL.pulkit,
             },
             {
               name: "Manan Dudeja",
@@ -75,6 +77,7 @@ function AboutPage() {
               photo: "/team/manan-dudeja.jpg",
               bio: "Builds what sits underneath both products: recording, understanding, memory, and the approval step before anything happens.",
               href: "https://linkedin.com/in/dudejamanan",
+              email: EMAIL.manan,
             },
           ].map((f) => (
             <li key={f.name} className="team-card">
@@ -92,10 +95,16 @@ function AboutPage() {
                 <h3>{f.name}</h3>
                 <p className="text-muted-foreground">{f.bio}</p>
                 <a
+                  href={`mailto:${f.email}`}
+                  className="mt-4 block w-fit max-w-full break-all text-foreground underline-offset-4 hover:underline"
+                >
+                  {f.email}
+                </a>
+                <a
                   href={f.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="mt-4 inline-block text-signal underline underline-offset-4"
+                  className="mt-2 inline-block text-signal underline underline-offset-4"
                 >
                   Connect on LinkedIn
                 </a>
