@@ -259,6 +259,11 @@ export function Footer() {
             </a>
           </div>
         </div>
+        {/* NVIDIA requires this line wherever its name or badge appears. */}
+        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-foreground/70">
+          © 2026 NVIDIA and the NVIDIA logo are trademarks and/or registered
+          trademarks of NVIDIA Corporation in the U.S. and other countries.
+        </p>
       </div>
     </footer>
   );

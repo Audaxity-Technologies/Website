@@ -225,6 +225,21 @@
   mask-image: url("/brand/vnest-mask-compact.png");
   -webkit-mask-image: url("/brand/vnest-mask-compact.png");
 }
+/* Shown exactly as supplied: do not add masks, filters, opacity or effects. */
+.nvidia-badge {
+  flex: 0 0 auto;
+  width: 104px;
+  height: auto;
+}
+/*
+  The header logo shrinks on tablets and the badge may never be larger than it.
+  On phones this also matches the other marks, so the text lines up. Min 92px.
+*/
+@media (max-width: 849px) {
+  .nvidia-badge {
+    width: 96px;
+  }
+}
 .product-card-copy {
   padding: 1.6rem;
 }

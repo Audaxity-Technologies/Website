@@ -121,6 +121,9 @@ function AboutPage() {
         <div className="mt-10">
           <Recognition />
         </div>
+        <p className="mt-6 max-w-2xl text-muted-foreground">
+          Audaxity Technologies is a member of the NVIDIA Inception program.
+        </p>
       </Section>
 
       <Section eyebrow="How we work">
