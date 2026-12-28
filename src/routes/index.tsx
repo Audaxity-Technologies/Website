@@ -61,7 +61,7 @@ function Home() {
         </div>
       </header>
       <div className="shell">
-        <Recognition />
+        <Recognition memberships />
       </div>
 
       <Section
